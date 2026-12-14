@@ -92,6 +92,10 @@ public class MainActivity extends Activity {
     private Ringtone ringtone;
     private PowerManager.WakeLock proximity, cpu;
 
+    private final android.content.BroadcastReceiver unlocked = new android.content.BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) { guard(); }
+    };
+
     static void js(String code) {
         MainActivity a = instance;
         if (a != null) a.run(code);
@@ -108,6 +112,7 @@ public class MainActivity extends Activity {
         vault = new Vault(this);
         prefs = getSharedPreferences("vav", MODE_PRIVATE);
         Notify.channels(this);
+        registerReceiver(unlocked, new android.content.IntentFilter(Intent.ACTION_USER_PRESENT));
         build();
         askPermissions();
         if (prefs.getBoolean("background", true)) link(false, false);
@@ -350,7 +355,7 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         foreground = true;
-        if (!getSystemService(KeyguardManager.class).isKeyguardLocked()) run("document.body && document.body.classList.remove('overlock')");
+        guard();
         if (locked || prefs.getBoolean("lock", false) && leftAt > 0 && System.currentTimeMillis() - leftAt > 30000 && !inCall) unlock();
         leftAt = 0;
         run("window.vavForeground && vavForeground(true)");
@@ -370,6 +375,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         instance = null;
+        unregisterReceiver(unlocked);
         ringStop();
         audio(false, false);
         tunnel.close();
@@ -404,8 +410,12 @@ public class MainActivity extends Activity {
     private void showOverLock(boolean on) {
         setShowWhenLocked(on);
         setTurnScreenOn(on);
-        boolean guarded = on && getSystemService(KeyguardManager.class).isKeyguardLocked();
-        run("document.body && document.body.classList.toggle('overlock'," + guarded + ")");
+        guard();
+    }
+
+    // пока телефон заблокирован, странице оставлен только звонок
+    private void guard() {
+        run("document.body && document.body.classList.toggle('overlock'," + getSystemService(KeyguardManager.class).isKeyguardLocked() + ")");
     }
 
     @SuppressWarnings("deprecation")
@@ -626,6 +636,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void ready() {
             main.post(() -> {
                 ready = true;
+                guard();
                 for (String code : queue) run(code);
                 queue.clear();
                 run("window.vavForeground && vavForeground(" + foreground + ")");

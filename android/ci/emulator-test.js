@@ -72,6 +72,11 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     await pc.fill('#text', 'Ответ с компьютера'); await pc.press('#text', 'Enter');
     await until(() => contacts[current].log.some((m) => m.text === 'Ответ с компьютера'));
   });
+  await check('имя собеседника получено', async () => {
+    await sleep(3000);
+    const state = await phoneDo(() => ({ name: contacts[current].name, conns: (conns[current] || []).map((c) => [c.open, c.pinged]), log: logs.slice(-12) }));
+    if (state.name !== 'Компьютер') throw new Error(JSON.stringify(state) + ' | пк: ' + JSON.stringify(await pc.evaluate(() => ({ me: cfg.name, log: logs.slice(-12), conns: Object.values(conns).map((l) => l.map((c) => [c.open, c.pinged])) }))));
+  });
   await check('файл с компьютера сохраняется на телефоне без искажений', async () => {
     const data = Buffer.alloc(2e6); for (let i = 0; i < data.length; i++) data[i] = (i * 31) % 251;
     await pc.setInputFiles('#file', { name: 'отчёт.bin', mimeType: 'application/octet-stream', buffer: data });
@@ -138,6 +143,8 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
 
   await check('звонок при выключенном экране: окно поверх блокировки, переписка закрыта', async () => {
     adb('shell', 'am', 'start', '-n', PKG + '/app.vav.MainActivity'); await sleep(1500);
+    adb('shell', 'locksettings', 'set-pin', '1111');
+    try {
     adb('shell', 'input', 'keyevent', 'KEYCODE_SLEEP'); await sleep(20000);
     await pc.click('#btnAudio');
     await until(() => !!ringing, null, 30000);
@@ -148,8 +155,12 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     await sleep(1500); await shot('09-locked-call');
     if (await phoneDo(() => getComputedStyle($('cMore')).display !== 'none' || getComputedStyle(document.querySelector('aside')).display !== 'none')) throw new Error('переписка доступна');
     await pc.click('#cEnd'); await until(() => !call);
-    adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'); adb('shell', 'wm', 'dismiss-keyguard'); await sleep(1500);
-    adb('shell', 'am', 'start', '-n', PKG + '/app.vav.MainActivity'); await sleep(2000);
+    } finally {
+      adb('shell', 'locksettings', 'clear', '--old', '1111');
+      adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'); await sleep(1000);
+      adb('shell', 'wm', 'dismiss-keyguard'); await sleep(1500);
+      adb('shell', 'am', 'start', '-n', PKG + '/app.vav.MainActivity'); await sleep(2500);
+    }
     if (await phoneDo(() => document.body.classList.contains('overlock'))) throw new Error('защита не снялась');
   });
   await check('кнопка «Назад» из чата возвращает к списку', async () => {
