@@ -58,9 +58,9 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
   await check('чужой сертификат не принимается', async () => {
     await phoneDo((c) => { cfg.conn = c; restartPeer(); }, 'VAV1:' + Buffer.from(JSON.stringify({ h: '10.0.2.2', p: 9443, k: 'testkey', f: 'sha256/AAAA', u: 'u', w: 'passw0rd', t: 3478 })).toString('base64'));
     await sleep(6000);
-    if (await phoneDo(() => peer.open)) throw new Error('соединился с неверным отпечатком');
+    if (await phoneDo(() => !!peer?.open)) throw new Error('соединился с неверным отпечатком');
     await phoneDo((c) => { cfg.conn = c; save(); restartPeer(); }, conn('10.0.2.2'));
-    await until(() => peer.open, null, 40000);
+    await until(() => peer?.open, null, 40000);
   });
 
   await check('сообщения в обе стороны', async () => {
