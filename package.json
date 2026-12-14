@@ -1,6 +1,6 @@
 {
   "name": "vav",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "VAV: звонки, чат и показ экрана",
   "main": "main.js",
   "scripts": {
@@ -40,6 +40,7 @@
       "media.js",
       "chat.js",
       "call.js",
+      "stage.js",
       "settings.js",
       "icon.png"
     ]

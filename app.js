@@ -7,7 +7,7 @@ const DEFAULTS = {
   unknownCalls: false, autoAnswer: false, front: false, autoRec: false, recSelf: true, ptt: false, layout: 'side', ringtone: '',
   receipts: true, typing: true, spell: true, enter: 'send', autoFile: true, limit: 20, autoReplyOn: false, autoReply: 'Сейчас не могу ответить, напишу позже.',
   mic: '', out: '', ringOut: '', noise: true, echo: true, gain: true,
-  autoUpdate: true, volAll: 100, volVoice: 200, volSys: 100, conn: '',
+  autoUpdate: true, autoSpot: false, mirrorPeer: false, volAll: 100, volVoice: 200, volSys: 100, conn: '',
   cam: '', res: '720', fps: '30', screenFps: '30', codec: '', mirror: true,
   relay: false, server: '', turn: '', turnUser: '', turnPass: ''
 };
@@ -453,6 +453,7 @@ async function toggleVoice() {
 
 // ---------- отрисовка ----------
 function renderContacts() {
+  paintTray();
   $('contacts').replaceChildren(...Object.keys(contacts).map((id) => {
     const li = document.createElement('li'); li.className = id === current ? 'sel' : '';
     const a = document.createElement('div'); paintAva(a, id, nameOf(id), contacts[id].avatar); a.className = 'ava' + (isOnline(id) ? ' on' : '');

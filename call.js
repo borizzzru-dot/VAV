@@ -107,7 +107,7 @@ function makePC(c) {
     clearTimeout(c.lost);
     if (s === 'connected') {
       const first = !c.started;
-      c.started ||= Date.now(); tune(); showSafety(c);
+      c.started ||= Date.now(); tune(); sendView(true); showSafety(c);
       if (first && cfg.autoRec) startRecording();
     } else if (s === 'disconnected' || s === 'failed') {
       $('callStatus').textContent = 'Восстанавливаю связь…';
@@ -117,7 +117,7 @@ function makePC(c) {
   };
   return pc;
 }
-const tracksOf = (c) => [c.mic, c.cam, c.screen, c.sys];
+const tracksOf = (c) => [c.mic, sendCam(c, c.cam), c.screen, c.sys];
 async function restart() {
   const c = call;
   if (!c?.pc || !c.caller || c.pc.signalingState !== 'stable') return;
@@ -134,7 +134,8 @@ async function onCallMessage(id, d) {
   if (d.t === 'accept' && c.caller && !c.pc) {
     clearTimeout(c.timeout);
     const pc = makePC(c);
-    ['audio', 'video', 'video', 'audio'].forEach((kind, i) => pc.addTransceiver(tracksOf(c)[i] || kind, { direction: 'sendrecv' }));
+    const out = tracksOf(c);
+    ['audio', 'video', 'video', 'audio'].forEach((kind, i) => pc.addTransceiver(out[i] || kind, { direction: 'sendrecv' }));
     preferCodec(pc);
     await pc.setLocalDescription();
     send(c.id, { t: 'sdp', cid: c.cid, desc: pc.localDescription.toJSON() });
@@ -144,7 +145,8 @@ async function onCallMessage(id, d) {
     await pc.setRemoteDescription(d.desc);
     if (d.desc.type === 'offer') {
       const tr = pc.getTransceivers();
-      for (let i = 0; i < tr.length; i++) { tr[i].direction = 'sendrecv'; await tr[i].sender.replaceTrack(tracksOf(c)[i]); }
+      const out = tracksOf(c);
+      for (let i = 0; i < tr.length; i++) { tr[i].direction = 'sendrecv'; await tr[i].sender.replaceTrack(out[i]); }
       preferCodec(pc);
       await pc.setLocalDescription();
       send(c.id, { t: 'sdp', cid: c.cid, desc: pc.localDescription.toJSON() });
@@ -155,23 +157,16 @@ async function onCallMessage(id, d) {
     if (c.pc?.remoteDescription) await c.pc.addIceCandidate(d.c).catch(() => {});
     else c.ice.push(d.c);
   } else if (d.t === 'state') { c.remote = { cam: !!d.cam, screen: !!d.screen, rec: !!d.rec }; layout(); }
+  else if (d.t === 'view') {
+    const ok = (v) => (['full', 'grid', 'thumb'].includes(v) ? v : 'full');
+    c.peerView = { cam: ok(d.cam), screen: ok(d.screen) }; tune();
+  }
   else if (d.t === 'end') endCall(false, 'Звонок завершён');
   else if (d.t === 'reject') endCall(false, d.reason === 'unknown' ? 'Собеседник ещё не добавил вас в контакты' : 'Собеседник отклонил вызов');
   else if (d.t === 'busy') endCall(false, 'Собеседник занят');
 }
 function sendState() { if (call) send(call.id, { t: 'state', cid: call.cid, cam: !!call.cam, screen: !!call.screen, rec: !!call.rec }); }
-async function setTrack(i, track) { const s = call?.pc?.getTransceivers()[i]?.sender; if (s) await s.replaceTrack(track); }
-function tune() {
-  const q = HEIGHTS[cfg.res];
-  call?.pc?.getTransceivers().forEach((t, i) => {
-    if (i !== 1 && i !== 2) return;
-    const p = t.sender.getParameters();
-    if (!p.encodings?.length) return;
-    p.encodings[0].maxBitrate = i === 1 ? q.cam : q.screen;
-    p.degradationPreference = i === 1 ? 'maintain-framerate' : 'balanced';
-    t.sender.setParameters(p).catch(() => {});
-  });
-}
+async function setTrack(i, track) { const c = call, s = c?.pc?.getTransceivers()[i]?.sender; if (s) await s.replaceTrack(i === 1 ? sendCam(c, track) : track); }
 async function showSafety(c) {
   const fp = (d) => (d.sdp.match(/a=fingerprint:\S+ (\S+)/) || [])[1];
   const both = [fp(c.pc.localDescription), fp(c.pc.remoteDescription)].sort().join('|');
@@ -184,12 +179,15 @@ function endCall(tell, reason) {
   call = null;
   if (tell) send(c.id, { t: 'end', cid: c.cid });
   clearTimeout(c.timeout); clearTimeout(c.lost);
-  tracksOf(c).forEach((t) => t?.stop());
+  c.mirror?.stop(); c.mirror = null;
+  [c.mic, c.cam, c.screen, c.sys].forEach((t) => t?.stop());
+  spot = null; holdUntil = 0; sentView = '';
   c.pc?.close();
   closePops(); closeMenu(); stopAudio();
   if ($('picker').open) $('picker').close();
   ['rVoice', 'rCam', 'rScreen', 'rSystem', 'myCam'].forEach((e) => ($(e).srcObject = null));
-  document.body.classList.remove('incall', 'calltalk', 'bottom');
+  document.body.classList.remove('incall', 'calltalk', 'bottom', 'callmini');
+  $('cMini').classList.remove('on'); $('cMini').querySelector('small').textContent = 'Свернуть'; $('miniInfo').textContent = '';
   $('chips').replaceChildren(); $('cChat').classList.remove('on'); $('cStats').classList.remove('on');
   $('call').hidden = true; $('safety').textContent = ''; $('stats').hidden = true;
   if (document.fullscreenElement) document.exitFullscreen();
@@ -209,12 +207,13 @@ const camLabel = (who) => (who === 'mine' ? 'Моя камера' : 'Камер�
 function layout() {
   const c = call; if (!c) return;
   const rs = c.remote.screen, rc = c.remote.cam;
-  $('rScreen').style.display = rs ? '' : 'none';
-  const box = $('rCamBox');
-  box.hidden = !rc || view.remote !== 'show';
-  if (box.classList.contains('full') === rs) box.removeAttribute('style');
-  box.classList.toggle('full', !rs);
-  $('noVideo').hidden = rs || (rc && view.remote === 'show'); $('noVideo').textContent = nameOf(c.id);
+  $('rScreenBox').hidden = !rs;
+  // пока у собеседника нет видео, на его месте плитка с именем
+  $('rCamBox').hidden = view.remote !== 'show' || (!rc && rs);
+  $('rCam').style.visibility = rc ? '' : 'hidden';
+  $('noVideo').hidden = rc; $('noVideo').textContent = nameOf(c.id);
+  $('peerTag').textContent = nameOf(c.id);
+  $('autoSpot').checked = cfg.autoSpot;
   if ($('myCam').srcObject?.getVideoTracks()[0] !== c.cam) $('myCam').srcObject = c.cam ? new MediaStream([c.cam]) : null;
   $('myCamBox').hidden = !c.cam || view.mine !== 'show';
   $('myCam').classList.toggle('nomirror', !cfg.mirror);
@@ -231,6 +230,7 @@ function layout() {
     if (view[who] !== 'pop') closePop(who);
     else if (who === 'mine' ? c.cam : rc) fillPop(who);
   }
+  placeTiles(); sendView();
 }
 function setView(who, state) {
   view[who] = state;
@@ -249,6 +249,7 @@ setInterval(() => {
   if (!call?.started || call.pc?.connectionState !== 'connected') return;
   const s = Math.floor((Date.now() - call.started) / 1000);
   $('callStatus').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  $('miniInfo').textContent = nameOf(call.id) + ' · ' + $('callStatus').textContent;
 }, 500);
 
 // ---------- камера, микрофон, «нажми и говори» ----------
@@ -459,6 +460,7 @@ function feedAudio(kind, track) {
   audio.src[kind]?.disconnect();
   audio.src[kind] = audio.ac.createMediaStreamSource(new MediaStream([track]));
   audio.src[kind].connect(audio.gain[kind]);
+  if (kind === 'voice') { audio.meter = audio.ac.createAnalyser(); audio.meter.fftSize = 1024; audio.src[kind].connect(audio.meter); }
 }
 function applyVolume() {
   if (!audio) return;
@@ -481,24 +483,6 @@ function volumeMenu(x, y) {
   openMenu(x, y, [slider('Общая громкость', 'volAll', 200), slider('Голос собеседника', 'volVoice', 500), slider('Звук демонстрации экрана и видео', 'volSys', 400)]);
 }
 
-// ---------- перетаскивание окошек ----------
-for (const box of [$('rCamBox'), $('myCamBox')]) {
-  box.addEventListener('pointerdown', (e) => {
-    if (box.classList.contains('full')) return;
-    const resize = e.target.classList.contains('grip'), st = $('stage');
-    const s = { x: e.clientX, y: e.clientY, l: box.offsetLeft, t: box.offsetTop, w: box.offsetWidth, h: box.offsetHeight };
-    box.setPointerCapture(e.pointerId);
-    const clamp = (v, max) => Math.max(0, Math.min(v, max));
-    box.onpointermove = (m) => {
-      const dx = m.clientX - s.x, dy = m.clientY - s.y;
-      Object.assign(box.style, { right: 'auto', bottom: 'auto', aspectRatio: 'auto', width: s.w + 'px', height: s.h + 'px',
-        left: clamp(s.l + (resize ? 0 : dx), st.clientWidth - box.offsetWidth) + 'px', top: clamp(s.t + (resize ? 0 : dy), st.clientHeight - box.offsetHeight) + 'px' });
-      if (resize) { box.style.width = Math.max(140, Math.min(s.w + dx, st.clientWidth - s.l)) + 'px'; box.style.height = Math.max(100, Math.min(s.h + dy, st.clientHeight - s.t)) + 'px'; }
-    };
-    box.onpointerup = box.onpointercancel = () => (box.onpointermove = null);
-  });
-}
-
 // ---------- кнопки ----------
 $('btnAudio').onclick = () => startCall(false);
 $('btnVideo').onclick = () => startCall(true);
@@ -510,7 +494,7 @@ $('stage').addEventListener('contextmenu', (e) => { e.preventDefault(); volumeMe
 $('cRec').onclick = () => (call?.rec ? stopRecording() : startRecording());
 $('cShot').onclick = snapshot;
 $('cStats').onclick = () => { $('stats').hidden = !$('stats').hidden; $('cStats').classList.toggle('on', !$('stats').hidden); $('stats').textContent = 'Измеряю…'; prevStats = null; };
-$('cChat').onclick = () => { if (!call) return; if (chatWin) { if (current !== call.id) select(call.id); return chatWin.focus(); } clearFresh(); select(call.id); $('cChat').classList.toggle('on', document.body.classList.toggle('calltalk')); document.body.classList.toggle('bottom', cfg.layout === 'bottom'); markRead(call.id); };
+$('cChat').onclick = () => { if (!call) return; if (chatWin) { if (current !== call.id) select(call.id); return chatWin.focus(); } if (document.body.classList.contains('callmini')) return setMini(false); if (uiGet('videoonly')) { uiSet('videoonly', false); applyFrame(); } clearFresh(); select(call.id); $('cChat').classList.toggle('on', document.body.classList.toggle('calltalk')); document.body.classList.toggle('bottom', cfg.layout === 'bottom'); markRead(call.id); };
 $('cFull').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : $('call').requestFullscreen());
 $('cEnd').onclick = () => endCall(true);
 $('pickCancel').onclick = () => $('picker').close();

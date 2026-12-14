@@ -1,5 +1,5 @@
 'use strict';
-const CHECKS = { sUnknown: 'unknownCalls', sAutoAnswer: 'autoAnswer', sFront: 'front', sAutoRec: 'autoRec', sRecSelf: 'recSelf', sPtt: 'ptt', sReceipts: 'receipts', sTyping: 'typing', sSpell: 'spell', sAutoFile: 'autoFile', sAutoReplyOn: 'autoReplyOn', sNoise: 'noise', sEcho: 'echo', sGain: 'gain', sMirror: 'mirror', sBlur: 'blur', sNotify: 'notify', sRelay: 'relay' };
+const CHECKS = { sUnknown: 'unknownCalls', sAutoAnswer: 'autoAnswer', sFront: 'front', sAutoRec: 'autoRec', sRecSelf: 'recSelf', sPtt: 'ptt', sReceipts: 'receipts', sTyping: 'typing', sSpell: 'spell', sAutoFile: 'autoFile', sAutoReplyOn: 'autoReplyOn', sNoise: 'noise', sEcho: 'echo', sGain: 'gain', sMirror: 'mirror', sMirrorPeer: 'mirrorPeer', sBlur: 'blur', sNotify: 'notify', sRelay: 'relay' };
 const VALUES = { sName: 'name', sLayout: 'layout', sEnter: 'enter', sLimit: 'limit', sAutoReply: 'autoReply', sMic: 'mic', sOut: 'out', sRingOut: 'ringOut', sCam: 'cam', sRes: 'res', sFps: 'fps', sScreenFps: 'screenFps', sCodec: 'codec', sTheme: 'theme', sZoom: 'zoom', sConn: 'conn', sServer: 'server', sTurn: 'turn', sTurnUser: 'turnUser', sTurnPass: 'turnPass' };
 let draft = null, preview = null, meter = null;
 
