@@ -1,0 +1,460 @@
+--------- beginning of main
+12-14 12:45:01.328  5037  5037 W HWUI    : Unknown dataspace 0
+12-14 12:45:01.339  5118  5138 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-14 12:45:01.339  5118  5138 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-14 12:45:01.384  1990  4848 W System.err: Seeding context with ref: 220165053
+12-14 12:45:01.424  1990  3387 W System.err: val in interceptor: null
+12-14 12:45:01.510  5037  5053 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-14 12:45:01.749  1366  1366 W JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override in a subclass.
+12-14 12:45:01.761   561   834 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 12:45:01.762   561   834 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 12:45:01.774  1265  2129 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-14 12:45:01.783   561   581 W ziparchive: Unable to open '/data/app/~~dps8bQWsWjL5E_w2iwE9UQ==/app.vav.messenger-KkW3PVDJhmIAA1n3tycHgw==/base.dm': No such file or directory
+12-14 12:45:01.804   914  1017 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@e815a86
+12-14 12:45:01.813   561  1980 W InputManager-JNI: Input channel object 'a0d3c1e Splash Screen app.vav.messenger (client)' was disposed without first being removed with the input manager!
+12-14 12:45:01.942  1169  1169 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.launcher3.uioverrides.QuickstepLauncher$2@b9f7904
+--------- beginning of system
+12-14 12:45:01.962   561   646 W ForegroundServiceTypeLoggerModule: Foreground service start for UID: 10209 does not have any types
+12-14 12:45:02.071   561  2741 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-14 12:45:02.169   561   646 W PackageConfigPersister: App-specific configuration not found for packageName: app.vav.messenger and userId: 0
+12-14 12:45:02.215   561   561 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-14 12:45:02.220  1169  1169 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 12:45:02.226  1489  1840 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-14 12:45:02.228  1169  1169 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-14 12:45:02.375  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk' with 1 weak references
+12-14 12:45:02.375  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-14 12:45:02.375  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-14 12:45:02.375  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIEmulationPixel6/SystemUIEmulationPixel6Overlay.apk' with 1 weak references
+12-14 12:45:02.375  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Maps/Maps.apk' with 1 weak references
+12-14 12:45:02.376  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/WellbeingPrebuilt/WellbeingPrebuilt.apk' with 1 weak references
+12-14 12:45:02.376  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+12-14 12:45:02.376  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk' with 1 weak references
+12-14 12:45:02.376  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTube/YouTube.apk' with 1 weak references
+12-14 12:45:02.376  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+12-14 12:45:02.376  1169  1176 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-14 12:45:02.377  1169  1176 W System  : A resource failed to call release. 
+12-14 12:45:02.377  1169  1176 W System  : A resource failed to call release. 
+12-14 12:45:02.377  1169  1176 W System  : A resource failed to call release. 
+12-14 12:45:02.396  1169  1169 W SplitSelectStateCtor: Missing session instanceIds
+12-14 12:45:02.483   561   561 E DeviceConfig: Parsing int failed for location_mode
+12-14 12:45:02.490   561  1967 W InputManager-JNI: Input channel object '[Gesture Monitor] minus-one (client)' was disposed without first being removed with the input manager!
+12-14 12:45:02.498   561   646 W UserManagerService: Requested status bar icon for non-badged user 0
+12-14 12:45:02.524  5118  5176 W chromium: [WARNING:codec.cc(515)] Explicitly added H264 constrained baseline to list of supported formats.
+12-14 12:45:02.663   561  1980 W UserManagerService: Requested status bar icon for non-badged user 0
+12-14 12:45:02.673   561  1980 W UserManagerService: Requested status bar icon for non-badged user 0
+12-14 12:45:03.305  1489  1728 E SP.Service.AiAi: captions_i18n_v0_mandatory is opened by other clients. It will stay open until all clients close it.
+12-14 12:45:03.357  1990  4848 W System.err: Seeding context with ref: 150749443
+12-14 12:45:03.402  1169  1169 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.launcher3.uioverrides.QuickstepLauncher$2@ee7db8b
+12-14 12:45:03.406   561  1967 W InputManager-JNI: Input channel object '38c337a com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-14 12:45:03.509   561   561 W Looper  : Slow dispatch took 111ms main h=android.os.Handler c=com.android.server.PackageWatchdog$$ExternalSyntheticLambda0@1b41466 m=0
+12-14 12:45:03.624  1169  1169 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 12:45:03.624  1169  1169 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-14 12:45:03.844  1169  1169 W SplitSelectStateCtor: Missing session instanceIds
+12-14 12:45:03.955   561  1780 W InputManager-JNI: Input channel object '[Gesture Monitor] minus-one (client)' was disposed without first being removed with the input manager!
+12-14 12:45:03.969  1265  2156 W .gms.persistent: Long monitor contention with owner highpool[3] (1641) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=1 in boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long) for 174ms
+12-14 12:45:04.046   914   953 W Looper  : Slow dispatch took 63ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@2a106ce m=0
+12-14 12:45:04.047   914   953 W Looper  : Slow delivery took 63ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@6733f85 m=0
+12-14 12:45:04.063   914   953 W Looper  : Drained
+12-14 12:45:04.158   561  1478 W UserManagerService: Requested status bar icon for non-badged user 0
+12-14 12:45:04.158   561  1478 W UserManagerService: Requested status bar icon for non-badged user 0
+12-14 12:45:04.161   561  1478 W UserManagerService: Requested status bar icon for non-badged user 0
+12-14 12:45:04.358   561   561 W Looper  : Slow dispatch took 146ms main h=android.os.Handler c=com.android.server.PackageWatchdog$$ExternalSyntheticLambda0@1b41466 m=0
+12-14 12:45:04.472   914   914 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 12:45:04.709   561  1780 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 12:45:04.712   561  1780 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms [CONTEXT service_id=204 ]
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:04.733  1265  4412 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:04.793  1990  1997 W .android.as.oss: Suspending all threads took: 6.438ms
+12-14 12:45:05.342   561   561 E DeviceConfig: Parsing int failed for location_mode
+12-14 12:45:05.837  1430  1439 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~dps8bQWsWjL5E_w2iwE9UQ==/app.vav.messenger-KkW3PVDJhmIAA1n3tycHgw==/base.apk' with 1 weak references
+12-14 12:45:06.395   561  1967 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 12:45:06.395   561  1967 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms [CONTEXT service_id=204 ]
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:06.506  1265  4381 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.esim [CONTEXT service_id=204 ]
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.esim
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:06.609  1265  4090 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:06.677  4614  4619 W gs.intelligence: Cleared Reference was only reachable from finalizer (only reported once)
+12-14 12:45:06.681  4614  4621 W gs.intelligence: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+12-14 12:45:06.681  4614  4621 W gs.intelligence: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.playintegrityautoprotect#com.google.android.gms [CONTEXT service_id=204 ]
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.playintegrityautoprotect#com.google.android.gms
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:07.422  1265  4800 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.wallet_dynamite#com.google.android.gms [CONTEXT service_id=204 ]
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.wallet_dynamite#com.google.android.gms
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:07.430  1265  4412 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:07.550   561  1771 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.semanticlocation [CONTEXT service_id=204 ]
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.semanticlocation
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:07.573  1265  4586 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.time#com.google.android.gms [CONTEXT service_id=204 ]
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.time#com.google.android.gms
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:07.598  1265  4383 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:07.751  1430  5203 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:07.752  1430  5204 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:07.774  1430  5236 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.auth_api_phone [CONTEXT service_id=204 ]
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.auth_api_phone
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:07.801  1265  4412 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:07.805  1430  5203 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.078  1430  5241 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.078  1430  5235 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.auth_api_proxy [CONTEXT service_id=204 ]
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.auth_api_proxy
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:08.080  1265  4381 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:08.082  1430  5202 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.082  1430  5236 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.123  5118  5176 W chromium: [WARNING:codec.cc(515)] Explicitly added H264 constrained baseline to list of supported formats.
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.reminders [CONTEXT service_id=204 ]
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.reminders
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:08.135  1265  4090 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:08.263  1430  5236 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.264  1430  5238 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.267  1430  5235 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.client_error_logging [CONTEXT service_id=204 ]
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.client_error_logging
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:08.301  1265  5243 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:08.308  1430  5239 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.323  5118  5177 W chromium: [WARNING:stun_port.cc(489)] STUN server address is incompatible.
+12-14 12:45:08.348  1430  5202 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.349  1430  5202 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.354  1430  5238 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.355  1430  5239 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.romanesco [CONTEXT service_id=204 ]
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.romanesco
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:08.369  1265  4090 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:08.381  5118  5177 W chromium: [WARNING:basic_port_allocator.cc(980)] Discarding candidate because port is already done gathering.
+12-14 12:45:08.386  1265  3163 E ctxmgr  : [WorkManager] Ongoing task not found: HandleSystemStateOnReceive [CONTEXT service_id=47 ]
+12-14 12:45:08.389  5118  5177 W chromium: [WARNING:turn_port.cc(500)] Socket is bound to the address:10.0.2.x:57974, rather than an address associated with network:Net[any:0.0.0.x/0:Wildcard:id=0]. Still allowing it since it's the 'any' address, possibly caused by multiple_routes being disabled.
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.cast_dynamite#com.google.android.gms [CONTEXT service_id=204 ]
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.cast_dynamite#com.google.android.gms
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:08.391  1265  5247 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:08.399  5118  5177 W chromium: [WARNING:basic_port_allocator.cc(980)] Discarding candidate because port is already done gathering.
+12-14 12:45:08.415  1430  5242 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.420  1430  5204 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.425  1430  5242 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.platformconfigurator [CONTEXT service_id=204 ]
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.platformconfigurator
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:08.458  1265  4412 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:08.657   561   592 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 12:45:09.383  1265  4412 W .gms.persistent: Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] processing com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener for action com.google.android.gms.phenotype.COMMITTED (4586) at void pkf.run()(:com.google.android.gms@242335041@24.23.35 (190800-646585959):73) waiters=0 in void pkf.run() for 801ms
+12-14 12:45:09.405  1430  2703 W ZappDownloader: No successful Zapp module downloads for requested modules [TfliteDynamiteDynamite.integ:264010405100800:permitMetered].
+12-14 12:45:09.423  5258  5258 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-14 12:45:09.426  5258  5258 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-14 12:45:09.454  1430  2703 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.accountsettings [CONTEXT service_id=204 ]
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.accountsettings
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:09.463  1265  5247 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:09.474   561   575 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+12-14 12:45:09.508   561   575 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+12-14 12:45:09.515   561   575 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+12-14 12:45:09.516   561   575 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk' with 1 weak references
+12-14 12:45:09.516   561   575 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/AccessibilityMenu/AccessibilityMenu.apk' with 1 weak references
+12-14 12:45:09.516   561   575 W system_server: ApkAssets: Deleting an ApkAssets object '/product/overlay/AccessibilityMenu__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-14 12:45:09.516   561   575 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+12-14 12:45:09.517   561   575 W system_server: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+12-14 12:45:09.593   561  1478 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.backup [CONTEXT service_id=204 ]
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.backup
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:09.631  1265  4412 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:09.658  1430  5235 W Backup  : [GmsBackupSchedulerIO] Intent not supported: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.blindauth#com.google.android.gms [CONTEXT service_id=204 ]
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.blindauth#com.google.android.gms
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:09.674  1265  4412 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.geotimezone [CONTEXT service_id=204 ]
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.geotimezone
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:09.691  1265  4412 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:09.704  1265  5247 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:09.762  1430  5242 W ChimeraUtils: Module com.google.android.gms.backup_g1 missing resource null(0)
+12-14 12:45:09.778  1430  5242 W ChimeraUtils: Module com.google.android.gms.backup_g1 missing resource null(0)
+12-14 12:45:09.786  1430  5242 W ChimeraUtils: Module com.google.android.gms.backup_g1 missing resource null(0)
+12-14 12:45:09.920  1430  5239 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:09.920  1430  5239 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.auth_account [CONTEXT service_id=204 ]
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.auth_account
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:09.924  1265  5249 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:09.930  1430  5242 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:09.941  1430  5239 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:09.992  4614  4618 W gs.intelligence: Missing inline cache for boolean bvx.handleMessage(android.os.Message)
+12-14 12:45:10.033  1430  3079 E WakeLock: IntentOp:.chimera.container.InitConfigOperation ** IS FORCE-RELEASED ON TIMEOUT **
+12-14 12:45:10.101  1430  2703 E DowngradeHelper: isModuleDowngradeRequired false
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.mlbenchmark#com.google.android.gms [CONTEXT service_id=204 ]
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.mlbenchmark#com.google.android.gms
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:10.320  1265  5249 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:10.396  1430  1436 W gle.android.gms: Missing inline cache for ptf ptn.a()
+12-14 12:45:10.396  1430  1436 W gle.android.gms: Missing inline cache for ptf ptn.a()
+12-14 12:45:10.396  1430  1436 W gle.android.gms: Missing inline cache for ptf ptn.a()
+12-14 12:45:10.486  1430  5242 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.finder_shared#com.google.android.gms [CONTEXT service_id=231 ]
+12-14 12:45:10.487  1430  5242 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.gms.games [CONTEXT service_id=231 ]
+12-14 12:45:10.487  1430  5276 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:10.487  1430  5276 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:10.488  1430  5240 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.family [CONTEXT service_id=204 ]
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.family
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:10.491  1265  5249 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:10.494  1430  5242 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.gms.maps#com.google.android.gms [CONTEXT service_id=231 ]
+12-14 12:45:10.495  1430  5242 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.gms.mobile_data_plan [CONTEXT service_id=231 ]
+12-14 12:45:10.495  1430  5242 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.libraries.spot#com.google.android.gms [CONTEXT service_id=231 ]
+12-14 12:45:10.496  1430  5242 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.gms.udc [CONTEXT service_id=231 ]
+12-14 12:45:10.546  1430  5276 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-14 12:45:10.557  1430  2703 W ZappDownloader: No successful Zapp module downloads for requested modules [MapsCoreDynamite.integ:264320701100800:permitMetered].
+12-14 12:45:10.590  1430  2703 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 12:45:10.598  1430  1695 W gle.android.gms: Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] processing com.google.android.gms.chimera.container.InitConfigOperation for action com.google.android.chimera.container.REQUESTED_FEATURES_CHANGED (2703) at void pkf.run()(:com.google.android.gms@242335041@24.23.35 (190800-646585959):73) waiters=0 in void pkf.run() for 40.565s
+12-14 12:45:10.700  1430  2703 W ZappDownloader: No successful Zapp module downloads for requested modules [VisionBarcode.optional:242335100800:permitMetered, TfliteDynamiteDynamite.integ:264010405100800:permitMetered, MlkitBarcodeUi.optional:242335100800:permitMetered].
+12-14 12:45:10.703  1430  2703 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 12:45:10.897   561   592 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 12:45:10.898  1430  2703 W ZappDownloader: No successful Zapp module downloads for requested modules [TfliteDynamiteDynamite.integ:264010405100800:permitMetered].
+12-14 12:45:10.922  1430  2703 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 12:45:11.016  5292  5292 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-14 12:45:11.017  5292  5292 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-14 12:45:11.990  1430  2703 W ChimeraUtils: Module com.google.android.gms.container missing resource null(0)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.auth.blockstore [CONTEXT service_id=204 ]
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.auth.blockstore
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:12.041  1265  5243 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.location [CONTEXT service_id=204 ]
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.location
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 12:45:12.121  1265  5249 W PlatformConfigurator: 	at java.lang.Thread.run(Thread.java:1012)

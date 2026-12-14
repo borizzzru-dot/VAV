@@ -1,0 +1,26 @@
+Downloading Electron binary...
+ok: программа на компьютере в сети
+ok: приложение запустилось, WebView Chrome/124.0.6367.219
+ok: свой сервер через туннель с проверкой сертификата
+ok: чужой сертификат не принимается
+ok: сообщения в обе стороны
+ok: файл с компьютера сохраняется на телефоне без искажений
+ok: PDF открывается внутри приложения
+ok: файл с телефона доходит на компьютер
+ok: видеозвонок: картинка в обе стороны
+ok: смена камеры во время звонка
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+ok: картинка в картинке при сворачивании
+ok: завершение звонка
+ok: сообщение в фоне: уведомление
+Warning: Activity not started, its current task has been brought to the front
+ok: входящий звонок в фоне и ответ из уведомления
+ok: данные сохраняются после перезапуска (ключ Android Keystore)
+ok: темы
+ошибки страницы: [
+ "phone console: Failed to load resource: the server responded with a status of 404 (Not found)",
+ "phone console: WebSocket connection to 'ws://127.0.0.1:34817/peerjs?key=testkey&id=ee7j-can7-qvtk&token=n810npzur7p&version=1.5.5' failed: Error during WebSocket handshake: net::ERR_CONNECTION_RESET",
+ "phone console: WebSocket connection to 'ws://127.0.0.1:34817/peerjs?key=testkey&id=ee7j-can7-qvtk&token=n810npzur7p&version=1.5.5' failed: Error during WebSocket handshake: net::ERR_CONNECTION_RESET",
+ "phone console: WebSocket connection to 'ws://127.0.0.1:34817/peerjs?key=testkey&id=ee7j-can7-qvtk&token=n810npzur7p&version=1.5.5' failed: Error during WebSocket handshake: net::ERR_CONNECTION_RESET",
+ "phone console: Failed to load resource: the server responded with a status of 404 (Not found)"
+]
