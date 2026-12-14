@@ -379,7 +379,24 @@ const ringAva = mk('div', 'ava'); $('ring').prepend(ringAva);
 const baseRing = ring;
 ring = function (src) { if (src || cfg.ringtone) return baseRing(src); droid.ring(true); };
 const baseCloseRing = closeRing;
-closeRing = function () { baseCloseRing(); droid.ring(false); droid.incomingDone(); };
+let answering = false;
+closeRing = function () { baseCloseRing(); droid.ring(false); droid.incomingDone(answering); };
+const baseAnswer = answer;
+answer = function (withVideo) { answering = true; const run = baseAnswer(withVideo); answering = false; return run; };
+// кнопки вызова были привязаны к прежним функциям напрямую
+$('ringYes').onclick = () => answer(true); $('ringVoice').onclick = () => answer(false);
+
+// имя собеседника приходит первым сообщением; если оно потерялось, переподключаемся один раз
+const asked = new Set();
+const baseOnline = onPeerOnline;
+onPeerOnline = function (id) {
+  baseOnline(id);
+  setTimeout(() => {
+    if (asked.has(id) || !contacts[id] || contacts[id].name || call || !isOnline(id)) return;
+    if (Object.keys(incoming).concat(Object.keys(outgoing)).some((k) => k.startsWith(id))) return;
+    asked.add(id); (conns[id] || []).forEach((c) => c.close()); delete conns[id]; connect(id);
+  }, 4000);
+};
 $('sRingTest').onclick = () => { ring(draft.ringtone); setTimeout(() => { stopRing(); droid.ring(false); }, 3000); };
 $('settings').addEventListener('close', () => droid.ring(false));
 

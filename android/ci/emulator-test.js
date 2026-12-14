@@ -152,7 +152,9 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     if (!(await phoneDo(() => document.body.classList.contains('overlock')))) throw new Error('нет защиты поверх блокировки');
     await phoneDo(() => answer(false));
     await until(() => call?.pc?.connectionState === 'connected', null, 45000);
-    await sleep(1500); await shot('09-locked-call');
+    await sleep(2500); await shot('09-locked-call');
+    const front = adb('shell', 'dumpsys', 'activity', 'activities').split('\n').filter((l) => /ResumedActivity/.test(l)).join(' ');
+    if (!front.includes(PKG)) throw new Error('экран звонка спрятался за блокировку: ' + front.trim());
     if (await phoneDo(() => getComputedStyle($('cMore')).display !== 'none' || getComputedStyle(document.querySelector('aside')).display !== 'none')) throw new Error('переписка доступна');
     await pc.click('#cEnd'); await until(() => !call);
     } finally {

@@ -653,8 +653,9 @@ public class MainActivity extends Activity {
             main.post(() -> { showOverLock(true); if (!foreground) Notify.incoming(MainActivity.this, name, video); });
         }
 
-        @JavascriptInterface public void incomingDone() {
-            main.post(() -> { Notify.incomingDone(MainActivity.this); ringStop(); if (!inCall) showOverLock(false); });
+        @JavascriptInterface public void incomingDone(boolean answered) {
+            // после ответа окно остаётся поверх блокировки до конца разговора
+            main.post(() -> { Notify.incomingDone(MainActivity.this); ringStop(); if (!inCall && !answered) showOverLock(false); });
         }
 
         @JavascriptInterface public void ring(boolean on) { main.post(() -> { if (on) ringStart(); else ringStop(); }); }
