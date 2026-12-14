@@ -71,7 +71,7 @@
 .screen-head input{flex:1;min-width:0;margin-right:8px;border-radius:22px;padding:10px 16px}
 .screen-body{flex:1;min-height:0;overflow-y:auto;padding-bottom:24px}
 .screen-body h3{margin:14px 16px 4px;font-size:13px;color:var(--accent)}
-@keyframes slide-in{from{transform:translateX(28px);opacity:0}}
+@keyframes slide-in{from{transform:translateX(28px);opacity:.7}}
 @keyframes slide-out{to{transform:translateX(28px);opacity:0}}
 .hero-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 16px 8px;text-align:center}
 .hero-card .ava{width:112px;height:112px;font-size:44px;border-radius:38%}
@@ -149,7 +149,7 @@ body.mobile.inchat main{animation:slide-in var(--t) var(--ease)}
 /* ---------- загрузка и появление ---------- */
 .enter>*{animation:rise var(--t-slow) var(--ease) backwards}
 .enter>:nth-child(2){animation-delay:30ms}.enter>:nth-child(3){animation-delay:60ms}.enter>:nth-child(4){animation-delay:90ms}.enter>:nth-child(n+5){animation-delay:120ms}
-@keyframes rise{from{transform:translateY(10px);opacity:0}}
+@keyframes rise{from{transform:translateY(10px);opacity:.6}}
 .mobile .apptitle .state:not(.on):not(.off){animation:blink 1.2s infinite}
 
 /* ---------- смена темы ---------- */
@@ -172,11 +172,12 @@ body.mobile.inchat main{animation:slide-in var(--t) var(--ease)}
 /* ========== Liquid Glass: слои стекла поверх перламутрового света ========== */
 :root[data-skin=liquid]{--shadow:0 1px 1px #ffffff inset,0 10px 30px #4b57a01f;--glass:linear-gradient(150deg,#ffffffc4,#ffffff70 42%,#f4f0ff8c);--edge:#ffffffe6}
 [data-skin=liquid] body.mobile{background:#eef1f8;isolation:isolate}
-[data-skin=liquid] body.mobile::before,[data-skin=liquid] body.mobile::after{content:'';position:fixed;inset:-30%;z-index:-1;pointer-events:none;will-change:transform}
-[data-skin=liquid] body.mobile::before{background:radial-gradient(28% 22% at 28% 30%,#bfe3ff,transparent 70%),radial-gradient(26% 24% at 72% 36%,#dccbff,transparent 70%),radial-gradient(30% 24% at 40% 72%,#ffe6cf,transparent 70%),radial-gradient(22% 20% at 74% 72%,#c9f3ea,transparent 70%),radial-gradient(20% 16% at 52% 50%,#ffd6ea,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
-[data-skin=liquid] body.mobile::after{background:linear-gradient(115deg,transparent 40%,#ffffffa6 48%,#e7f6ff66 51%,transparent 60%);animation:sheen 11s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(7%,-5%) rotate(8deg) scale(1.08)}}
-@keyframes sheen{from{transform:translateX(-22%)}to{transform:translateX(22%)}}
+[data-skin=liquid] body.mobile::before,[data-skin=liquid] body.mobile::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none}
+[data-skin=liquid] body.mobile::before{background:radial-gradient(28% 22% at 28% 30%,#bfe3ff,transparent 70%),radial-gradient(26% 24% at 72% 36%,#dccbff,transparent 70%),radial-gradient(30% 24% at 40% 72%,#ffe6cf,transparent 70%),radial-gradient(22% 20% at 74% 72%,#c9f3ea,transparent 70%),radial-gradient(20% 16% at 52% 50%,#ffd6ea,transparent 70%)}
+[data-skin=liquid] body.mobile::after{background:linear-gradient(115deg,transparent 40%,#ffffffa6 48%,#e7f6ff66 51%,transparent 60%);opacity:.7}
+/* свет проходит по стеклу один раз при включении темы: постоянное движение под размытием грузит телефон */
+[data-skin=liquid] body.mobile::after{animation:sheen 1.4s ease-out 1}
+@keyframes sheen{from{transform:translateX(-60%)}}
 [data-skin=liquid] .mobile aside,[data-skin=liquid] .mobile main,[data-skin=liquid] .mobile #chat,[data-skin=liquid] body.mobile.calltalk #chat{background:transparent}
 [data-skin=liquid] body.mobile.inchat aside{visibility:hidden}
 [data-skin=liquid] .screen,[data-skin=liquid] .mobile #settings[open]{background:linear-gradient(160deg,#e3f0ff,#f4f1ff 45%,#fdf3e9)}

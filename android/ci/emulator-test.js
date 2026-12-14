@@ -194,7 +194,12 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     for (const t of ['liquid', 'geek']) {
       await phoneDo(`(() => { closeScreens(); if (current) closeChat(); cfg.theme = '${t}'; cfg.accent = 'theme'; applyLook(); showPage('chats'); renderContacts(); })()`);
       await sleep(1200); await shot('12-list-' + t);
-      await phoneDo(() => select(Object.keys(contacts)[0])); await sleep(1500); await shot('13-chat-' + t);
+      await phoneDo(() => select(Object.keys(contacts)[0])); await sleep(3000); await shot('13-chat-' + t);
+      // неподвижный экран не должен перерисовываться без конца
+      const busy = await phoneDo(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getTiming().iterations === Infinity).map((a) => a.animationName));
+      if (busy.length) throw new Error(t + ': бесконечные анимации ' + busy);
+      const fps = await phoneDo(() => new Promise((res) => { let n = 0; const from = performance.now(); const tick = () => { n++; performance.now() - from < 2000 ? requestAnimationFrame(tick) : res(Math.round(n / 2)); }; requestAnimationFrame(tick); }));
+      step(`тема ${t}: ${fps} кадров в секунду на эмуляторе`);
     }
     await phoneDo(() => openProfile(current)); await sleep(1200); await shot('14-profile');
     if (!(await phoneDo(() => document.querySelector('.scr-profile .hero-card')?.offsetWidth > innerWidth * 0.8))) throw new Error('профиль не на всю ширину');
