@@ -39,6 +39,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     const view = await device.webView({ pkg: PKG }, { timeout: 60000 });
     phone = await view.page();
     phone.on('pageerror', (e) => errs.push('phone: ' + e.stack));
+    phone.on('response', (r) => { if (r.status() >= 400) console.log('  ответ', r.status(), r.url()); });
     phone.on('console', (m) => { if (m.type() === 'error') errs.push('phone console: ' + m.text().slice(0, 300)); });
     await phone.waitForFunction(() => typeof cfg !== 'undefined' && cfg, null, { timeout: 60000 });
   };
@@ -124,6 +125,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     throw new Error('нет уведомления');
   });
   await check('входящий звонок в фоне и ответ из уведомления', async () => {
+    await sleep(12000); // всплывшее уведомление о сообщении должно уйти
     await pc.click('#btnAudio');
     await until(() => !!ringing, null, 30000);
     await sleep(1500); await shot('06-ring');
@@ -134,6 +136,31 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     await pc.click('#cEnd'); await until(() => !call);
   });
 
+  await check('звонок при выключенном экране: окно поверх блокировки, переписка закрыта', async () => {
+    adb('shell', 'am', 'start', '-n', PKG + '/app.vav.MainActivity'); await sleep(1500);
+    adb('shell', 'input', 'keyevent', 'KEYCODE_SLEEP'); await sleep(20000);
+    await pc.click('#btnAudio');
+    await until(() => !!ringing, null, 30000);
+    await sleep(3000); await shot('08-locked-ring');
+    if (!(await phoneDo(() => document.body.classList.contains('overlock')))) throw new Error('нет защиты поверх блокировки');
+    await phoneDo(() => answer(false));
+    await until(() => call?.pc?.connectionState === 'connected', null, 45000);
+    await sleep(1500); await shot('09-locked-call');
+    if (await phoneDo(() => getComputedStyle($('cMore')).display !== 'none' || getComputedStyle(document.querySelector('aside')).display !== 'none')) throw new Error('переписка доступна');
+    await pc.click('#cEnd'); await until(() => !call);
+    adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'); adb('shell', 'wm', 'dismiss-keyguard'); await sleep(1500);
+    adb('shell', 'am', 'start', '-n', PKG + '/app.vav.MainActivity'); await sleep(2000);
+    if (await phoneDo(() => document.body.classList.contains('overlock'))) throw new Error('защита не снялась');
+  });
+  await check('кнопка «Назад» из чата возвращает к списку', async () => {
+    await phoneDo(() => select(Object.keys(contacts)[0])); await sleep(800);
+    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); await sleep(1500);
+    if (await phoneDo(() => document.body.classList.contains('inchat') || !!current)) throw new Error('чат не закрылся');
+  });
+  await check('проверка обновлений отвечает без ошибки', async () => {
+    const r = await phoneDo(() => native.updateCheck());
+    if (r.error) throw new Error(r.error);
+  });
   await check('данные сохраняются после перезапуска (ключ Android Keystore)', async () => {
     await sleep(1500);
     adb('shell', 'am', 'force-stop', PKG); await sleep(1500);
@@ -143,9 +170,11 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
   });
   await check('темы', async () => {
     await phoneDo(() => { cfg.theme = 'light'; cfg.accent = '#3390ec'; applyLook(); renderContacts(); });
-    await sleep(800); await shot('08-light');
+    await sleep(800); await shot('10-light');
     await phoneDo(() => select(Object.keys(contacts)[0]));
-    await sleep(800); await shot('09-chat-light');
+    await sleep(3000); await shot('11-chat-light');
+    const top = await phoneDo(() => !!document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('#chat'));
+    if (!top) throw new Error('чат не на экране: ' + JSON.stringify(await phoneDo(() => [document.body.className, $('chat').hidden, $('chat').offsetHeight, innerHeight])));
   });
 
   console.log('ошибки страницы:', JSON.stringify(errs, null, 1));

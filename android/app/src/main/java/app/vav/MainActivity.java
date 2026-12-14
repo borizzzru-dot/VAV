@@ -155,7 +155,6 @@ public class MainActivity extends Activity {
         web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
         if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
             WebView.setWebContentsDebuggingEnabled(true);
-            s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         }
         web.addJavascriptInterface(new Bridge(), "AndroidVAV");
         web.setWebViewClient(new WebViewClient() {
@@ -351,6 +350,7 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         foreground = true;
+        if (!getSystemService(KeyguardManager.class).isKeyguardLocked()) run("document.body && document.body.classList.remove('overlock')");
         if (locked || prefs.getBoolean("lock", false) && leftAt > 0 && System.currentTimeMillis() - leftAt > 30000 && !inCall) unlock();
         leftAt = 0;
         run("window.vavForeground && vavForeground(true)");
@@ -404,6 +404,8 @@ public class MainActivity extends Activity {
     private void showOverLock(boolean on) {
         setShowWhenLocked(on);
         setTurnScreenOn(on);
+        boolean guarded = on && getSystemService(KeyguardManager.class).isKeyguardLocked();
+        run("document.body && document.body.classList.toggle('overlock'," + guarded + ")");
     }
 
     @SuppressWarnings("deprecation")
@@ -564,12 +566,12 @@ public class MainActivity extends Activity {
                 case "wipe": store.wipe(); resolve(id, null); break;
                 case "backupExport":
                     backupId = id; backupPass = a.getString(0); backupText = a.getString(1);
-                    startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                            .setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE, "vav-backup.pbk"), SAVE_BACKUP);
+                    main.post(() -> startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                            .setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE, "vav-backup.pbk"), SAVE_BACKUP));
                     break;
                 case "backupImport":
                     backupId = id; backupPass = a.getString(0);
-                    startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), OPEN_BACKUP);
+                    main.post(() -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), OPEN_BACKUP));
                     break;
                 case "fileCreate": resolve(id, vault.create(a.getString(0), a.getString(1))); break;
                 case "fileWrite": vault.write(a.getInt(0), Base64.decode(a.getString(1), Base64.NO_WRAP)); resolve(id, null); break;

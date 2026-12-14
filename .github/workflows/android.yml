@@ -12,6 +12,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [35, 36] # Android 15 и 16
     env:
       GH_TOKEN: ${{ github.token }}
       OUT: ${{ github.workspace }}/android-out
@@ -39,7 +43,7 @@ jobs:
       - name: Проверка на эмуляторе
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           arch: x86_64
           target: google_apis
           profile: pixel_6
@@ -48,7 +52,7 @@ jobs:
             adb install android/app/build/outputs/apk/debug/app-debug.apk
             xvfb-run -a node android/ci/emulator-test.js > "$OUT/test.log" 2>&1; code=$?; cat "$OUT/test.log"; exit $code
       - name: Подпись и выпуск
-        if: success() && env.KEYSTORE != ''
+        if: success() && matrix.api == 35 && env.KEYSTORE != ''
         run: |
           ver=$(node -p "require('./package.json').version.replace(/\.0$/, '')")
           echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/vav.p12"
@@ -61,7 +65,7 @@ jobs:
         run: |
           cd "$OUT"
           rm -f *.idsig
-          git init -q -b android-build
+          git init -q -b android-build-${{ matrix.api }}
           git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "сборка $GITHUB_SHA"
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" android-build
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" android-build-${{ matrix.api }}
