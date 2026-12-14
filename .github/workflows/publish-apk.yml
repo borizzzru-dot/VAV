@@ -9,10 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Проверить файл и выложить в релиз 2.6
+      - name: Проверить файл и выпустить 2.7 (не делая «последним»)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "68a4c2f1433678d11d655d1964280db32cbc095addb1b920eb9eba5d8b254dfa  VAV.apk" | sha256sum -c -
-          gh release upload 2.6 VAV.apk --clobber
-          gh release edit 2.6 --notes-file notes.md
+          echo "44f49813e1a6ba0213150f50494f5d93f1fedb75ce46ba576dc690ffd8508560  VAV.apk" | sha256sum -c -
+          gh release view 2.7 >/dev/null 2>&1 || gh release create 2.7 --target 2fc028b8ff09e6303137438d1c168b3534ac9345 --title "VAV 2.7 для Android" --notes-file notes.md --latest=false
+          gh release upload 2.7 VAV.apk --clobber
