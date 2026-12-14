@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+
+// номер версии общий с программой для компьютера
+def ver = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def parts = ver.tokenize('.').collect { it as int }
+
+android {
+    namespace 'app.vav'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.vav.messenger'
+        minSdk 29
+        targetSdk 35
+        versionName ver
+        versionCode parts[0] * 10000 + parts[1] * 100 + parts[2]
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes { release { minifyEnabled false } }
+    lint { checkReleaseBuilds false }
+}

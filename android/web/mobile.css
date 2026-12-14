@@ -1,0 +1,242 @@
+/* ---------- темы ---------- */
+:root{color-scheme:dark;--radius:18px;--bg:#0f1720;--side:#17212b;--card:#222e3b;--line:#2b3947;--text:#f2f5f8;--mute:#8595a6;--bar:#17212b;--in:#1f2b38;--out:color-mix(in srgb,var(--accent) 46%,#17212b);--out-t:#fff}
+:root[data-theme=light]{color-scheme:light;--bg:#e9edf1;--side:#fff;--card:#eef1f4;--line:#dde2e8;--text:#14191f;--mute:#707b87;--bar:#fff;--in:#fff;--out:color-mix(in srgb,var(--accent) 22%,#fff);--out-t:#14191f}
+:root[data-theme=graphite]{--bg:#141519;--side:#1c1e23;--card:#282b32;--line:#33363f;--bar:#1c1e23;--in:#262930;--mute:#90949f;--out:color-mix(in srgb,var(--accent) 40%,#1c1e23)}
+:root[data-theme=amoled]{--bg:#000;--side:#000;--card:#15171b;--line:#22252b;--bar:#000;--in:#15171b;--out:color-mix(in srgb,var(--accent) 38%,#000)}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body.mobile{height:100vh;height:100dvh;display:block;position:relative;font:16px/1.4 Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+.mobile input,.mobile textarea,.mobile pre,.mobile .code span{user-select:text}
+.mobile button:hover{filter:none}
+.mobile button:active{filter:brightness(1.2)}
+.mobile svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mobile .hero svg,.mobile .logo svg{stroke:revert-layer}
+.ib{width:44px;height:44px;padding:10px;border:0;background:transparent;border-radius:50%;flex:none}
+.ib svg{width:100%;height:100%;display:block}
+.round{width:46px;height:46px;border-radius:50%;padding:11px;flex:none;border:0}
+.round svg{width:100%;height:100%;display:block}
+.ava{border-radius:50%}
+
+/* ---------- список чатов ---------- */
+.mobile aside,.mobile aside.mini{transition:none;width:100%;height:100%;border:0;background:var(--bg);position:absolute;inset:0}
+.mobile aside>header,.mobile #tray,.mobile #sideHide{display:none!important}
+.appbar{display:flex;align-items:center;gap:6px;padding:8px 6px;background:var(--bar);box-shadow:0 1px 3px #0003;min-height:60px;z-index:1}
+.apptitle{flex:1;min-width:0;padding-left:8px}
+.apptitle b{display:block;font-size:21px;font-weight:700;letter-spacing:2px;line-height:1.2}
+.apptitle .state{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#findChat{flex:1;min-width:0}
+.mobile #contacts{padding:0 0 90px}
+.mobile #contacts li{border-radius:0;gap:12px;padding:9px 14px;position:relative;background:transparent}
+.mobile #contacts li:active{background:var(--card)}
+.mobile #contacts .ava{width:54px;height:54px;font-size:22px}
+.mobile #contacts .ava.on::after{width:14px;height:14px;right:0;bottom:1px;border-color:var(--bg)}
+.mobile #contacts .who{border-bottom:1px solid var(--line);padding:5px 0 11px;margin-bottom:-9px;align-self:stretch}
+.mobile #contacts .who b{padding-right:58px;font-weight:600}
+.mobile #contacts .who small{font-size:15px;padding-right:32px;margin-top:2px}
+.mobile #contacts li time{position:absolute;right:14px;top:14px;font-size:12px;color:var(--mute)}
+.mobile #contacts .badge{position:absolute;right:14px;bottom:13px;min-width:22px;text-align:center;border-radius:11px;line-height:22px}
+.nochats{position:absolute;left:24px;right:24px;top:40%;text-align:center;color:var(--mute);pointer-events:none}
+.nochats b{display:block;color:var(--text);font-size:19px;margin-bottom:6px}
+.fab{position:absolute;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;padding:16px;background:var(--accent);color:var(--accent-t);box-shadow:0 6px 18px #0006}
+.fab svg{width:100%;height:100%;display:block}
+
+/* боковое меню */
+.drawer-shade{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .2s;z-index:12}
+.drawer-panel{position:fixed;top:0;bottom:0;left:0;width:min(310px,84vw);background:var(--side);transform:translateX(-102%);transition:transform .22s ease;z-index:13;display:flex;flex-direction:column;overflow:auto}
+body.drawer .drawer-shade{opacity:1;pointer-events:auto}
+body.drawer .drawer-panel{transform:none;box-shadow:0 0 30px #0007}
+.mobile .me{margin:0 0 8px;border-radius:0;padding:22px 18px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 34%,var(--card)),var(--card))}
+.mobile .me .profile{flex-direction:column;align-items:flex-start;gap:10px}
+.mobile .me .ava{width:66px;height:66px;font-size:26px}
+.mobile .me .state{display:none}
+.mobile .me .code{margin-top:2px}
+.mobile .me .code button{font-size:13px;color:var(--text)}
+.entry{display:flex;align-items:center;gap:22px;border:0;background:transparent;border-radius:0;padding:14px 20px;text-align:left;width:100%;flex:none}
+.entry svg{width:24px;height:24px;color:var(--mute);flex:none}
+
+/* лист «новый чат» */
+.sheet-shade{position:fixed;inset:0;background:#0008;display:none;z-index:14}
+.mobile #addForm{position:fixed;left:0;right:0;bottom:0;background:var(--side);border-radius:22px 22px 0 0;padding:20px 18px 24px;flex-direction:column;gap:12px;z-index:15;display:none;box-shadow:0 -8px 30px #0006}
+body.adding .sheet-shade{display:block}
+body.adding #addForm{display:flex}
+.sheet-head b{display:block;font-size:19px}
+.sheet-head span{color:var(--mute);font-size:14px}
+.mobile #addForm input{width:100%;font:600 19px ui-monospace,monospace;text-align:center;padding:13px;flex:none}
+.mobile #addForm button{padding:13px;border-radius:14px}
+.mobile #addForm button[title]{background:var(--accent);border-color:var(--accent);color:var(--accent-t);font-weight:600}
+.mycode{background:transparent!important;border-color:transparent!important;color:var(--accent)}
+
+/* ---------- переписка ---------- */
+.mobile main{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg)}
+body.mobile.inchat main,body.mobile.incall main{display:flex}
+.mobile #empty{display:none!important}
+.mobile #chat{max-width:none;min-height:0;background:var(--bg)}
+.mobile #chat header{flex-wrap:nowrap;gap:8px;padding:8px 4px;background:var(--bar);border:0;box-shadow:0 1px 3px #0003;min-height:60px;z-index:2}
+.mobile #chat header>div:not(.ava):not(.actions){flex:1;min-width:0}
+.mobile #peerName{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
+.mobile #peerState{font-size:13px}
+#peerState.online{color:var(--accent)}
+#headAva{width:42px;height:42px}
+.mobile .actions{flex-wrap:nowrap;gap:0}
+.mobile .actions #btnAudio,.mobile .actions #btnVideo{width:44px;height:44px;padding:10px;border:0;background:transparent;border-radius:50%;color:var(--text)}
+.mobile .actions #btnAudio svg,.mobile .actions #btnVideo svg{width:100%;height:100%}
+.mobile #btnPop,.mobile #btnRename,.mobile #btnDelete,.mobile #chatAway{display:none!important}
+.mobile #search{display:none}
+.mobile #chat.searching #search{display:block;width:auto;flex:1;min-width:0}
+.mobile #chat.searching header>div:not(.ava),.mobile #chat.searching #headAva{display:none}
+.mobile #chat.searching .actions{display:flex;flex:1}
+.mobile #chat.searching .actions>button{display:none}
+/* обои */
+:root[data-wall=pattern] .mobile .feed{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23808a96' stroke-opacity='.16' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M14 18h22v14H24l-6 5v-5h-4zM74 14l7 16 5-11M92 52a9 9 0 1 0 .1 0M26 70c6-6 14-6 20 0M30 76c4-4 8-4 12 0M76 82l18-8-8 18-2-8zM52 44l6 6 10-12M8 102h14M15 95v14M58 104l8-8 8 8 8-8'/%3E%3C/svg%3E")}
+:root[data-wall=gradient] .mobile .feed{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 16%,var(--bg)),var(--bg) 45%,color-mix(in srgb,#8b5cf6 18%,var(--bg)))}
+.mobile #messages{padding:10px 8px 6px;gap:6px}
+.mobile .msg{max-width:84%;padding:7px 11px;border-radius:var(--radius) var(--radius) var(--radius) 5px;background:var(--in);font-size:16px;box-shadow:0 1px 1.5px #0002;transition:transform .12s;-webkit-touch-callout:none}
+.mobile .msg.out{background:var(--out);color:var(--out-t);border-radius:var(--radius) var(--radius) 5px var(--radius)}
+.mobile .msg.more,.mobile .msg.cont{margin-top:0}
+.mobile .msg.cont{margin-top:-4px;border-top-left-radius:7px}
+.mobile .msg.out.cont{border-top-left-radius:var(--radius);border-top-right-radius:7px}
+.mobile .msg time{float:right;margin:7px -2px -2px 10px;font-size:11px;line-height:12px}
+.mobile .msg .st{vertical-align:-2px}
+.mobile .msg>.reacts,.mobile .msg>.failed{clear:both}
+.mobile .msg .st svg{stroke-width:1.4}
+.mobile .day{background:#0006;color:#fff;font-size:13px}
+.mobile .att.media img{max-width:min(290px,100%);max-height:320px;width:auto}
+.mobile .att.doc{min-width:200px}
+.mobile .att.doc b{max-width:170px}
+.mobile .msg audio{width:240px;height:40px}
+.mobile #toBottom{right:12px;bottom:10px;width:44px;height:44px;background:var(--in)}
+.mobile #typing{height:auto;min-height:0;padding:0 14px}
+.mobile #typing:not(:empty){padding-bottom:2px}
+.mobile #compose{margin:0;border-radius:0;background:var(--bar);padding:6px 10px 6px 12px;border-left:0;box-shadow:inset 3px 0 var(--accent)}
+.mobile #compose button{font-size:18px}
+.mobile #sendForm{padding:6px;gap:6px;align-items:flex-end;background:var(--bar)}
+.mobile #btnFile{width:44px;height:46px;padding:10px;border:0;background:transparent;color:var(--mute);flex:none}
+.mobile #btnFile svg{width:100%;height:100%;display:block}
+.mobile #text{border:0;background:transparent;padding:11px 4px;font-size:16px;max-height:140px;line-height:22px}
+.mobile #text:focus{outline:0}
+.mobile #sendForm .round{background:var(--accent);color:var(--accent-t)}
+.mobile #sendForm:not(.typed) .round:not(#btnVoice){display:none}
+.mobile #sendForm #btnVoice{order:5}
+.mobile #sendForm.typed #btnVoice{display:none}
+.mobile #sendForm.rec #btnVoice{background:var(--bad);color:#fff;animation:breathe 1.2s infinite}
+.mobile #request{flex-wrap:wrap}
+
+/* меню — лист снизу */
+.mobile .menu.sheet{left:0!important;right:0;top:auto!important;bottom:0;max-height:70vh;border-radius:20px 20px 0 0;border:0;padding:10px 8px 14px;box-shadow:0 0 0 100vmax #0007;animation:up .16s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.mobile .menu button{padding:13px 16px;font-size:16px;border-radius:12px}
+.mobile .menu .react-row{justify-content:space-between}
+.mobile .menu .react-row button{width:auto;flex:1;font-size:24px;padding:8px 0}
+.mobile .menu input[type=range]{width:100%}
+.menu-title{padding:6px 16px 10px;color:var(--mute);font-size:14px}
+.mobile #toast{bottom:90px;max-width:88vw;text-align:center;z-index:30;font-size:14px}
+
+/* ---------- звонок ---------- */
+.mobile #call{background:#0b0f14;position:absolute;inset:0;z-index:4}
+.mobile #tiles{display:block;padding:0}
+.mobile .tile{position:absolute;border:0;border-radius:16px;background:#1a2230}
+.mobile .tile.big{inset:0;border-radius:0;background:transparent;z-index:0}
+.mobile .tile:not(.big){width:28vw;max-width:150px;aspect-ratio:3/4;right:10px;top:92px;z-index:2;box-shadow:0 6px 20px #0008}
+.mobile .tile:not(.big) video{object-fit:cover}
+.mobile #myCamBox:not(.big){top:auto;bottom:12px}
+.mobile .tile.big#rCamBox video,.mobile .tile.big#myCamBox video{object-fit:cover}
+.mobile #tiles .who-tag{display:none}
+.mobile #tiles .tools,.mobile #tiles .unspot,.mobile #chips{display:none!important}
+.mobile #noVideo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font-size:24px}
+.mobile #noVideo[hidden]{display:none}
+.mobile #noVideo .ava{width:128px;height:128px;font-size:52px;box-shadow:0 0 0 10px #ffffff10,0 0 0 22px #ffffff08}
+.mobile .tile:not(.big) #noVideo{font-size:12px}
+.mobile .tile:not(.big) #noVideo .ava{width:44px;height:44px;font-size:18px;box-shadow:none}
+.mobile .info{top:10px;left:10px;right:10px;flex-direction:column;align-items:center;gap:0;background:transparent;text-align:center;z-index:3;text-shadow:0 1px 4px #000;pointer-events:none;padding:0}
+.mobile #callTitle{font-size:20px;font-weight:600}
+.mobile #callStatus{font-size:14px;opacity:.9}
+.mobile #safety{font-size:12px}
+.mobile .info label{display:none}
+.mobile .flags{top:74px;right:auto;left:10px;align-items:flex-start;z-index:3}
+.mobile #stats{top:110px;z-index:3;font-size:11px}
+.mobile .bar{display:flex;justify-content:space-evenly;align-items:flex-start;gap:0;padding:12px 4px 14px;background:#0b0f14}
+.mobile .grp{display:contents}
+.mobile .bar button{min-width:0;padding:0;background:transparent;border:0;gap:6px;color:#fff;width:58px}
+.mobile .bar button svg{width:52px;height:52px;padding:13px;border-radius:50%;background:#ffffff1c;stroke-width:1.8}
+.mobile .bar button.on{background:transparent;color:#fff}
+.mobile .bar button.on svg{background:#1fa866}
+.mobile .bar button.off{background:transparent;color:#fff}
+.mobile .bar button.off svg{background:#fff;color:#111}
+.mobile .bar button.end{min-width:0;background:transparent}
+.mobile .bar button.end svg{width:52px;height:52px;padding:11px;background:var(--bad)}
+.mobile .bar small{display:block;font-size:11px;white-space:nowrap}
+.mobile .bar svg .slash{display:none}
+.mobile .bar button.off svg .slash{display:inline}
+.mobile #cScreen,.mobile #cVol,.mobile #cRec,.mobile #cShot,.mobile #cStats,.mobile #cChat,.mobile #cMini,.mobile #cMax,.mobile #cFull,.mobile #miniInfo{display:none}
+.mobile #cMic{order:1}.mobile #cCam{order:2}.mobile #cFlip{order:3}.mobile #cSpk{order:4}.mobile #cMore{order:5}.mobile #cEnd{order:6}
+body.mobile.calltalk #call{display:none}
+body.mobile.calltalk #chat{display:flex;max-width:none;max-height:none;flex:1}
+body.mobile.incall:not(.calltalk):not(.callmini) #chat{display:none}
+/* свёрнутый звонок: плашка сверху переписки или списка */
+body.mobile.callmini main{display:flex}
+body.mobile.callmini #call{position:static;order:0;height:auto;flex:none}
+body.mobile.callmini #chat{order:1;display:flex}
+body.mobile.callmini .bar{height:auto;padding:6px 10px;justify-content:flex-end;gap:8px;align-items:center}
+body.mobile.callmini .bar button{width:44px}
+body.mobile.callmini .bar button svg{width:40px;height:40px;padding:9px}
+body.mobile.callmini .bar small,body.mobile.callmini #cFlip,body.mobile.callmini #cCam,body.mobile.callmini #cMore{display:none}
+body.mobile.callmini #miniInfo{display:block;order:0;margin-right:auto;min-width:0}
+body.mobile.callmini #cMini{display:flex;order:5}
+/* картинка в картинке */
+body.pip .bar,body.pip .info,body.pip .flags,body.pip .tile:not(.big),body.pip #stats,body.pip #noVideo .ava,body.pip .menu{display:none!important}
+
+/* ---------- диалоги ---------- */
+.mobile dialog{width:min(420px,92vw)}
+.mobile input[type=range],.mobile input[type=checkbox]{accent-color:var(--accent)}
+.mobile dialog input,.mobile dialog select,.mobile dialog button{padding:11px 14px}
+.mobile #ring[open]{width:100vw;height:100%;max-width:none;max-height:none;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(165deg,#22304a,#0b0f14 65%);color:#fff;text-align:center}
+#ring>.ava{width:132px;height:132px;font-size:54px;margin-bottom:24px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ffffff33}100%{box-shadow:0 0 0 34px #fff0}}
+.mobile #ring h2{font-size:28px}
+.mobile #ring p{opacity:.75}
+.mobile #ring .row{margin-top:64px;flex-direction:column;width:min(280px,80vw);gap:12px}
+.mobile #ring .row button{padding:15px;border-radius:30px;font-size:17px}
+.mobile #ring #ringYes{order:-2;background:#1fa866;border-color:#1fa866;color:#fff}
+.mobile #ring #ringVoice{order:-1;background:#ffffff1c;border-color:transparent;color:#fff}
+.mobile #settings[open]{width:100vw;height:100%;max-width:none;max-height:none;border:0;border-radius:0;padding:0;background:var(--bg);display:flex;flex-direction:column}
+.set-head{display:flex;align-items:center;gap:8px;padding:8px 6px;background:var(--bar);box-shadow:0 1px 3px #0003;min-height:60px;font-size:19px;flex:none}
+.mobile .set{gap:0;display:block;overflow:auto}
+.mobile .set nav{width:auto;background:var(--side);gap:0;overflow:visible}
+.mobile .set nav button{padding:16px 20px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;font-size:16px}
+.mobile .set nav button.sel{background:transparent}
+.mobile .panes{display:none;padding:4px 16px 16px;overflow:visible}
+.mobile #settings.inpane nav{display:none}
+.mobile #settings.inpane .panes{display:block}
+.mobile #settings .row{margin:0;padding:10px 14px;background:var(--bar);flex:none}
+.mobile #settings:not(.inpane) .row{display:none}
+.desktop-only{display:none!important}
+.mobile #diagLog{font-size:11px}
+.android-only p{margin-top:12px;font-size:14px}
+.android-only>button{width:100%}
+.mobile dialog label.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;color:var(--text)}
+.mobile dialog label.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{border-radius:20px;border:2px solid var(--line)}
+.chips button.sel{border-color:var(--accent)}
+.chips.dots button{width:40px;height:40px;padding:0;border:3px solid var(--side)}
+.chips.dots button.sel{box-shadow:0 0 0 2px var(--text)}
+.themes button{width:30%;min-width:96px;border-radius:14px;padding:26px 4px 8px;font-size:13px}
+.themes [data-sample=light]{background:linear-gradient(#e9edf1 55%,#fff 55%);color:#14191f}
+.themes [data-sample=dark]{background:linear-gradient(#0f1720 55%,#222e3b 55%);color:#fff}
+.themes [data-sample=graphite]{background:linear-gradient(#141519 55%,#282b32 55%);color:#fff}
+.themes [data-sample=amoled]{background:#000;color:#fff}
+.themes [data-sample=system]{background:linear-gradient(115deg,#e9edf1 49%,#0f1720 51%);color:#888}
+/* просмотр */
+.mobile #viewer .vbar{flex-wrap:wrap}
+.mobile #viewer .vbar span{flex:1 1 100%;order:-1}
+.mobile #viewer .vbar #vClose{margin-left:auto}
+.mobile #vPrev,.mobile #vNext{position:absolute;bottom:14px;height:44px;border-radius:50%}
+.mobile #vPrev{left:14px}.mobile #vNext{right:14px}
+.mobile .vmain{padding:0;position:relative}
+.pdf{width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px}
+.pdf img{width:100%;height:auto;max-height:none!important;background:#fff;min-height:120px;flex:none}
+@media (orientation:landscape){
+  .mobile .info{right:auto;align-items:flex-start;text-align:left}
+  .mobile .bar{padding:6px 4px}
+  .mobile .bar small{display:none}
+  .mobile .tile:not(.big){width:18vw;aspect-ratio:4/3;top:10px}
+}

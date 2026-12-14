@@ -1,0 +1,155 @@
+// Проверка на эмуляторе Android вместе с программой для компьютера: свой сервер (TLS + TURN), чат, файлы, звонки.
+const { _android, _electron } = require('playwright-core');
+const { PeerServer } = require('peer');
+const { execSync, execFileSync, spawn } = require('child_process');
+const fs = require('fs'), os = require('os'), path = require('path');
+const ROOT = path.join(__dirname, '../..'), OUT = process.env.OUT || '/tmp/out', PKG = 'app.vav.messenger';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 32e6 });
+const errs = []; let failed = false;
+const step = (s) => console.log('ok:', s);
+const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { failed = true; console.log('FAIL:', name, '-', e.message.split('\n')[0]); } };
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vav-'));
+  execSync(`openssl req -x509 -newkey rsa:2048 -nodes -keyout ${tmp}/k.pem -out ${tmp}/c.pem -days 2 -subj /CN=vav`, { stdio: 'ignore' });
+  const fp = 'sha256/' + execSync(`openssl x509 -in ${tmp}/c.pem -outform DER | openssl dgst -sha256 -binary | base64`, { encoding: 'utf8' }).trim();
+  PeerServer({ port: 9443, host: '0.0.0.0', path: '/', key: 'testkey', ssl: { key: fs.readFileSync(tmp + '/k.pem'), cert: fs.readFileSync(tmp + '/c.pem') } });
+  const ip = Object.values(os.networkInterfaces()).flat().find((i) => i.family === 'IPv4' && !i.internal).address;
+  const turn = spawn('turnserver', ['-n', '--lt-cred-mech', '-u', 'u:passw0rd', '-r', 'vav', '--listening-port', '3478', '--relay-ip', ip, '--no-tls', '--no-dtls', '--no-cli', '--log-file', 'stdout'], { stdio: 'ignore' });
+  const conn = (h) => 'VAV1:' + Buffer.from(JSON.stringify({ h, p: 9443, k: 'testkey', f: fp, u: 'u', w: 'passw0rd', t: 3478 })).toString('base64');
+
+  const dir = tmp + '/pc'; fs.mkdirSync(dir);
+  fs.writeFileSync(dir + '/prefs.json', JSON.stringify({ tray: false, downloadDir: dir + '/dl' }));
+  const app = await _electron.launch({ cwd: ROOT, executablePath: require(path.join(ROOT, 'node_modules/electron')), args: ['.', '--no-sandbox', '--user-data-dir=' + dir, '--use-fake-device-for-media-stream', '--no-proxy-server', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
+  const pc = await app.firstWindow();
+  pc.on('pageerror', (e) => errs.push('pc: ' + e.message));
+  await pc.waitForFunction(() => typeof cfg !== 'undefined' && cfg);
+  await pc.evaluate((c) => { Object.assign(cfg, { name: 'Компьютер', conn: c }); renderMe(); restartPeer(); }, conn(ip));
+  await pc.waitForSelector('.state.on');
+  const pcId = await pc.textContent('#myId');
+  step('программа на компьютере в сети');
+
+  for (const p of ['CAMERA', 'RECORD_AUDIO', 'POST_NOTIFICATIONS', 'BLUETOOTH_CONNECT']) adb('shell', 'pm', 'grant', PKG, 'android.permission.' + p);
+  const [device] = await _android.devices();
+  let phone;
+  const start = async () => {
+    adb('shell', 'am', 'start', '-W', '-n', PKG + '/app.vav.MainActivity');
+    const view = await device.webView({ pkg: PKG }, { timeout: 60000 });
+    phone = await view.page();
+    phone.on('pageerror', (e) => errs.push('phone: ' + e.stack));
+    phone.on('console', (m) => { if (m.type() === 'error') errs.push('phone console: ' + m.text().slice(0, 300)); });
+    await phone.waitForFunction(() => typeof cfg !== 'undefined' && cfg, null, { timeout: 60000 });
+  };
+  const shot = async (n) => { try { await device.screenshot({ path: `${OUT}/${n}.png` }); } catch (e) { console.log('снимок', n, e.message); } };
+  const phoneDo = (f, a) => phone.evaluate(f, a);
+  const until = (f, a, t = 30000) => phone.waitForFunction(f, a, { timeout: t, polling: 300 });
+  await start();
+  step('приложение запустилось, WebView ' + (await phoneDo(() => navigator.userAgent.match(/Chrome\/[\d.]+/)[0])));
+  await shot('01-start');
+
+  await check('свой сервер через туннель с проверкой сертификата', async () => {
+    await phoneDo((c) => { Object.assign(cfg, { name: 'Телефон', conn: c }); renderMe(); save(); restartPeer(); }, conn('10.0.2.2'));
+    await until(() => $('netState').classList.contains('on'), null, 40000);
+  });
+  const phoneId = await phoneDo(() => myId);
+  await check('чужой сертификат не принимается', async () => {
+    await phoneDo((c) => { cfg.conn = c; restartPeer(); }, 'VAV1:' + Buffer.from(JSON.stringify({ h: '10.0.2.2', p: 9443, k: 'testkey', f: 'sha256/AAAA', u: 'u', w: 'passw0rd', t: 3478 })).toString('base64'));
+    await sleep(6000);
+    if (await phoneDo(() => peer.open)) throw new Error('соединился с неверным отпечатком');
+    await phoneDo((c) => { cfg.conn = c; save(); restartPeer(); }, conn('10.0.2.2'));
+    await until(() => peer.open, null, 40000);
+  });
+
+  await check('сообщения в обе стороны', async () => {
+    await phoneDo((id) => { ensureContact(id).pending = false; save(); select(id); }, pcId);
+    await until(() => isOnline(current), null, 60000);
+    await phoneDo(() => { $('text').value = 'Привет с Android'; $('sendForm').requestSubmit(); });
+    await pc.click('#contacts li'); await pc.click('#btnAccept');
+    await pc.waitForSelector('.msg:has-text("Привет с Android")');
+    await pc.fill('#text', 'Ответ с компьютера'); await pc.press('#text', 'Enter');
+    await until(() => contacts[current].log.some((m) => m.text === 'Ответ с компьютера'));
+  });
+  await check('файл с компьютера сохраняется на телефоне без искажений', async () => {
+    const data = Buffer.alloc(2e6); for (let i = 0; i < data.length; i++) data[i] = (i * 31) % 251;
+    await pc.setInputFiles('#file', { name: 'отчёт.bin', mimeType: 'application/octet-stream', buffer: data });
+    await until(() => contacts[current].log.some((m) => m.fname === 'отчёт.bin' && m.path && !m.xfer), null, 60000);
+    const sum = await phoneDo(async () => { const b = await native.fileRead(contacts[current].log.find((m) => m.fname === 'отчёт.bin').path); return [b.length, b.reduce((a, x) => (a + x) >>> 0, 0)]; });
+    if (sum[0] !== data.length || sum[1] !== data.reduce((a, x) => (a + x) >>> 0, 0)) throw new Error('не совпадает ' + sum);
+  });
+  await check('PDF открывается внутри приложения', async () => {
+    const pdfText = '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 400]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF';
+    await pc.setInputFiles('#file', { name: 'схема.pdf', mimeType: 'application/pdf', buffer: Buffer.from(pdfText) });
+    await until(() => contacts[current].log.some((m) => m.fname === 'схема.pdf' && m.path && !m.xfer), null, 40000);
+    await phoneDo(() => openViewer(current, contacts[current].log.find((m) => m.fname === 'схема.pdf')));
+    await until(() => [...document.querySelectorAll('.pdf img')].some((i) => i.naturalWidth > 0), null, 20000);
+    await sleep(800); await shot('02-pdf');
+    await phoneDo(() => $('viewer').close());
+  });
+  await check('файл с телефона доходит на компьютер', async () => {
+    await phoneDo(() => offerFile(current, new File([new Uint8Array(1.2e6).fill(9)], 'с телефона.bin')));
+    for (let i = 0; i < 100; i++) { const f = dir + '/dl/с телефона.bin'; if (fs.existsSync(f) && fs.statSync(f).size === 1200000) return; await sleep(300); }
+    throw new Error('не дошёл');
+  });
+  await sleep(500); await shot('03-chat');
+
+  await check('видеозвонок: картинка в обе стороны', async () => {
+    await phoneDo(() => $('btnVideo').click());
+    await pc.waitForSelector('#ring[open]'); await pc.click('#ringYes');
+    await until(() => call?.pc?.connectionState === 'connected', null, 45000);
+    await until(() => $('rCam').videoWidth > 0 && $('myCam').videoWidth > 0, null, 30000);
+    await pc.waitForFunction(() => rCam.videoWidth > 0, null, { timeout: 30000 });
+    await sleep(2000); await shot('04-video');
+  });
+  await check('смена камеры во время звонка', async () => {
+    await phoneDo(() => flipCam());
+    await until(() => call.cam?.readyState === 'live' && !call.busy, null, 20000);
+  });
+  await check('картинка в картинке при сворачивании', async () => {
+    adb('shell', 'input', 'keyevent', 'KEYCODE_HOME');
+    await sleep(2500); await shot('05-pip');
+    if (!/pinned/i.test(adb('shell', 'dumpsys', 'activity', 'activities'))) throw new Error('режим не включился');
+    adb('shell', 'am', 'start', '-n', PKG + '/app.vav.MainActivity'); await sleep(1500);
+  });
+  await check('завершение звонка', async () => {
+    await phoneDo(() => $('cEnd').click());
+    await pc.waitForSelector('#call', { state: 'hidden' });
+  });
+
+  adb('shell', 'input', 'keyevent', 'KEYCODE_HOME'); await sleep(8000);
+  await check('сообщение в фоне: уведомление', async () => {
+    await pc.fill('#text', 'Фоновое сообщение'); await pc.press('#text', 'Enter');
+    for (let i = 0; i < 40; i++) { if (adb('shell', 'dumpsys', 'notification', '--noredact').includes('Новое сообщение')) return; await sleep(500); }
+    throw new Error('нет уведомления');
+  });
+  await check('входящий звонок в фоне и ответ из уведомления', async () => {
+    await pc.click('#btnAudio');
+    await until(() => !!ringing, null, 30000);
+    await sleep(1500); await shot('06-ring');
+    if (!adb('shell', 'dumpsys', 'notification', '--noredact').includes('Аудиозвонок')) throw new Error('нет уведомления о звонке');
+    adb('shell', 'am', 'start', '-a', 'app.vav.answer', '-n', PKG + '/app.vav.MainActivity');
+    await until(() => call?.pc?.connectionState === 'connected', null, 45000);
+    await sleep(2000); await shot('07-voice');
+    await pc.click('#cEnd'); await until(() => !call);
+  });
+
+  await check('данные сохраняются после перезапуска (ключ Android Keystore)', async () => {
+    await sleep(1500);
+    adb('shell', 'am', 'force-stop', PKG); await sleep(1500);
+    await start();
+    const got = await phoneDo(() => [myId, Object.keys(contacts).length, cfg.name]);
+    if (got[0] !== phoneId || got[1] !== 1 || got[2] !== 'Телефон') throw new Error(JSON.stringify(got));
+  });
+  await check('темы', async () => {
+    await phoneDo(() => { cfg.theme = 'light'; cfg.accent = '#3390ec'; applyLook(); renderContacts(); });
+    await sleep(800); await shot('08-light');
+    await phoneDo(() => select(Object.keys(contacts)[0]));
+    await sleep(800); await shot('09-chat-light');
+  });
+
+  console.log('ошибки страницы:', JSON.stringify(errs, null, 1));
+  fs.writeFileSync(OUT + '/logcat.txt', adb('logcat', '-d', '-t', '1500', '*:W'));
+  await app.close(); turn.kill();
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { console.log('FAIL:', e.stack); try { fs.writeFileSync(OUT + '/logcat.txt', adb('logcat', '-d', '-t', '2000', '*:W')); } catch {} process.exit(1); });
