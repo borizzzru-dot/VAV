@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: file:; media-src 'self' blob: data: file: mediastream:; frame-src blob:; connect-src https: wss: http: ws:">
+<title>VAV</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <header>
+    <div class="logo"><svg class="emblem" viewBox="0 0 120 120" width="40" height="40"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb04a"/><stop offset=".55" stop-color="#ff5d6c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M60 4l48 28v56l-48 28-48-28V32z" fill="#14161c" stroke="url(#g1)" stroke-width="6" stroke-linejoin="round"/><path d="M24 44l14 34 10-24M48 54l12-12 12 36M72 78l24-34M52 66h16" fill="none" stroke="url(#g1)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 29q15-11 30 0M52 36q8-6 16 0" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/></svg><span class="word">VAV</span></div>
+    <button id="btnSettings" title="Настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4L9.6 5a7.6 7.6 0 0 0-2.6 1.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button>
+  </header>
+  <div class="me">
+    <div class="profile"><div id="myAva" class="ava"></div><div class="who"><b id="myName"></b><div id="netState" class="state">Подключение…</div></div></div>
+    <div class="label">Ваш код для связи</div>
+    <div class="code"><span id="myId"></span><button id="btnCopy" class="ghost">Копировать</button></div>
+  </div>
+  <form id="addForm">
+    <input id="addId" placeholder="Код собеседника" autocomplete="off" spellcheck="false">
+    <button title="Добавить">+</button>
+  </form>
+  <ul id="contacts"></ul>
+</aside>
+
+<main>
+  <div id="empty"><div class="hero"><svg class="emblem" viewBox="0 0 120 120" width="190" height="190"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb04a"/><stop offset=".55" stop-color="#ff5d6c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M60 4l48 28v56l-48 28-48-28V32z" fill="#14161c" stroke="url(#g2)" stroke-width="6" stroke-linejoin="round"/><path d="M24 44l14 34 10-24M48 54l12-12 12 36M72 78l24-34M52 66h16" fill="none" stroke="url(#g2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 29q15-11 30 0M52 36q8-6 16 0" fill="none" stroke="url(#g2)" stroke-width="3" stroke-linecap="round"/></svg><div class="title">VAV</div><div class="tag">звонки · чат · экран</div><p>Отправьте свой код собеседнику или добавьте его код слева.<br>Программа должна быть запущена у обоих.</p></div></div>
+
+  <section id="chat" hidden>
+    <header>
+      <div><b id="peerName"></b><small id="peerState"></small></div>
+      <div class="actions">
+        <input id="search" type="search" placeholder="Поиск">
+        <button id="btnAudio">Аудиозвонок</button>
+        <button id="btnVideo" class="accent">Видеозвонок</button>
+        <button id="btnPop" class="ghost" title="Чат в отдельном окне">В отдельном окне</button>
+        <button id="btnRename" class="ghost">Имя</button>
+        <button id="btnDelete" class="ghost">Удалить</button>
+      </div>
+    </header>
+    <div id="request" hidden><span>Этого собеседника нет в ваших контактах.</span><button id="btnAccept" class="accent">Принять</button><button id="btnBlock">Заблокировать</button></div>
+    <div class="feed"><div id="chatBg"></div><div id="messages"></div><button type="button" id="toBottom" title="Вниз" hidden><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span id="toBottomCount" class="badge" hidden></span></button></div>
+    <div id="typing"></div>
+    <div id="compose" hidden><span></span><button type="button" class="ghost" title="Отменить">✕</button></div>
+    <form id="sendForm">
+      <button type="button" id="btnFile" title="Отправить файл">📎</button>
+      <button type="button" id="btnVoice" title="Голосовое сообщение">🎤</button>
+      <input id="file" type="file" multiple hidden>
+      <textarea id="text" rows="1" placeholder="Сообщение" maxlength="4000"></textarea>
+      <button class="accent">Отправить</button>
+    </form>
+  </section>
+
+  <section id="chatAway" hidden><h2>Чат открыт в отдельном окне</h2><p id="awayCount"></p><div><button type="button" id="awayShow" class="accent">Показать окно</button> <button type="button" id="awayBack">Вернуть чат сюда</button></div></section>
+  <section id="call" hidden>
+    <div id="stage">
+      <video id="rScreen" autoplay playsinline muted></video>
+      <div id="rCamBox" class="pip"><video id="rCam" autoplay playsinline muted></video><div class="tools" data-cam="remote"><button data-act="min" title="Свернуть">—</button><button data-act="pop" title="В отдельном окне">⧉</button><button data-act="off" title="Отключить">✕</button></div><span class="grip"></span></div>
+      <div id="noVideo"></div>
+      <div id="myCamBox" class="pip mine"><video id="myCam" autoplay playsinline muted></video><div class="tools" data-cam="mine"><button data-act="min" title="Свернуть">—</button><button data-act="pop" title="В отдельном окне">⧉</button><button data-act="off" title="Отключить">✕</button></div><span class="grip"></span></div>
+      <audio id="rVoice" autoplay muted></audio><audio id="rSystem" autoplay muted></audio><audio id="rOut" autoplay></audio>
+      <div id="chips"></div>
+      <div class="info"><span id="callTitle"></span><span id="callStatus"></span><span id="safety" title="Сравните код голосом: у обоих он должен совпадать"></span></div>
+      <div class="flags"><div id="sharing" hidden>Вы показываете экран</div><div id="recMine" hidden>● Идёт запись</div><div id="recPeer" hidden>● Собеседник записывает разговор</div></div>
+      <pre id="stats" hidden></pre>
+    </div>
+    <div class="bar">
+      <div class="grp left"><button id="cMic" class="" title="Микрофон"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg><small>Микрофон</small></button><button id="cCam" class="" title="Камера"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/><path class="slash" d="M4 4l16 16"/></svg><small>Камера</small></button><button id="cScreen" class="" title="Экран"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 11l3-3 3 3M12 8v6"/><path class="slash" d="M4 4l16 16"/></svg><small>Экран</small></button><button id="cVol" class="" title="Громкость"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="slash" d="M4 4l16 16"/></svg><small>Громкость</small></button><button id="cRec" class="" title="Запись"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" class="fill"/><path class="slash" d="M4 4l16 16"/></svg><small>Запись</small></button></div>
+      <button id="cEnd" class="end" title="Завершить"><svg viewBox="0 0 24 24"><path d="M3 15c0-8 18-8 18 0l-1 2-5-1v-3c-2-1-4-1-6 0v3l-5 1z" class="fill"/><path class="slash" d="M4 4l16 16"/></svg><small>Завершить</small></button>
+      <div class="grp right"><button id="cShot" class="" title="Снимок"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/><path class="slash" d="M4 4l16 16"/></svg><small>Снимок</small></button><button id="cStats" class="" title="Связь"><svg viewBox="0 0 24 24"><path d="M5 20v-5M10 20v-9M15 20V7M20 20V4"/><path class="slash" d="M4 4l16 16"/></svg><small>Связь</small></button><button id="cChat" class="" title="Чат"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path class="slash" d="M4 4l16 16"/></svg><small>Чат</small><span id="cChatCount" class="badge" hidden></span></button><button id="cFull" class="" title="Во весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="slash" d="M4 4l16 16"/></svg><small>Во весь экран</small></button></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="ring">
+  <h2 id="ringTitle"></h2><p id="ringSub"></p>
+  <div class="row"><button id="ringNo" class="danger">Отклонить</button><button id="ringVoice">Только голос</button><button id="ringYes" class="accent">Ответить</button></div>
+</dialog>
+
+<dialog id="picker">
+  <h2>Что показать?</h2>
+  <div id="sources"></div>
+  <label class="check"><input type="checkbox" id="sysAudio"> Передавать звук компьютера (лучше в наушниках)</label>
+  <div class="row"><button id="pickCancel">Отмена</button></div>
+</dialog>
+
+<dialog id="viewer"><div class="vbar"><span id="vName"></span><button type="button" id="vShow">Показать в папке</button><button type="button" id="vSave">Скачать</button><button type="button" id="vClose" title="Закрыть (Esc)">✕</button></div><div class="vmain"><button type="button" id="vPrev" title="Предыдущее">‹</button><div id="vBody"></div><button type="button" id="vNext" title="Следующее">›</button></div></dialog>
+<dialog id="settings"><div class="set"><nav><button type="button" data-tab="profile">Профиль</button><button type="button" data-tab="calls">Звонки</button><button type="button" data-tab="chat">Чат и файлы</button><button type="button" data-tab="audio">Звук</button><button type="button" data-tab="video">Видео и экран</button><button type="button" data-tab="look">Внешний вид</button><button type="button" data-tab="system">Система</button><button type="button" data-tab="net">Сеть</button><button type="button" data-tab="security">Безопасность</button><button type="button" data-tab="diag">Диагностика</button><button type="button" data-tab="update">Обновление</button></nav><div class="panes"><div class="pane" data-pane="profile" hidden><h2>Профиль</h2><div class="profile big"><div id="sAva" class="ava"></div><button type="button" id="sAvaPick">Выбрать фото</button><button type="button" id="sAvaDel" class="ghost">Убрать</button></div><input type="file" id="sAvaFile" accept="image/*" hidden><label>Ваше имя<input id="sName" maxlength="40"></label></div><div class="pane" data-pane="calls" hidden><h2>Звонки</h2><label class="check"><input type="checkbox" id="sUnknown"> Разрешить звонки от тех, кого нет в контактах</label><label class="check"><input type="checkbox" id="sAutoAnswer"> Автоматически отвечать контактам (без включения камеры)</label><label class="check"><input type="checkbox" id="sFront"> Выводить окно вперёд при входящем</label><label class="check"><input type="checkbox" id="sAutoRec"> Всегда записывать разговоры (собеседник увидит пометку)</label><label class="check"><input type="checkbox" id="sRecSelf"> Включать своё видео в запись</label><label class="check"><input type="checkbox" id="sPtt"> «Нажми и говори»: микрофон работает, пока нажат пробел</label><label>Чат во время звонка<select id="sLayout"><option value="side">Сбоку</option><option value="bottom">Снизу</option></select></label><label>Свой рингтон (до 1,5 МБ)<input type="file" id="sRing" accept="audio/*"></label><div class="inline"><button type="button" id="sRingTest">Прослушать</button><button type="button" id="sRingDel" class="ghost">Стандартный</button></div></div><div class="pane" data-pane="chat" hidden><h2>Чат и файлы</h2><label class="check"><input type="checkbox" id="sReceipts"> Отметки о прочтении</label><label class="check"><input type="checkbox" id="sTyping"> Показывать, что вы печатаете</label><label class="check"><input type="checkbox" id="sSpell"> Проверка орфографии</label><label>Клавиша Enter<select id="sEnter"><option value="send">Отправляет (Shift+Enter — новая строка)</option><option value="line">Новая строка (Ctrl+Enter — отправить)</option></select></label><label class="check"><input type="checkbox" id="sAutoFile"> Принимать файлы от контактов автоматически</label><label>Большой файл: больше стольких МБ — предупреждать и не принимать автоматически<input type="number" id="sLimit" min="0" max="2000"></label><label>Папка для загрузок<div class="inline"><span id="sDir"></span><button type="button" id="sDirPick">Изменить</button></div></label><label class="check"><input type="checkbox" id="sAutoReplyOn"> Автоответ (не чаще раза в час)</label><label>Текст автоответа<input id="sAutoReply" maxlength="300"></label></div><div class="pane" data-pane="audio" hidden><h2>Звук</h2><label>Микрофон<select id="sMic"></select></label><meter id="sMeter" min="0" max="1" value="0"></meter><label>Динамики<select id="sOut"></select></label><label>Устройство для звонка<select id="sRingOut"></select></label><label class="check"><input type="checkbox" id="sNoise"> Шумоподавление</label><label class="check"><input type="checkbox" id="sEcho"> Подавление эха</label><label class="check"><input type="checkbox" id="sGain"> Автоматическая громкость</label></div><div class="pane" data-pane="video" hidden><h2>Видео и экран</h2><video id="sPreview" autoplay muted playsinline></video><label>Камера<select id="sCam"></select></label><label>Разрешение<select id="sRes"><option value="360">640×360 (слабый интернет)</option><option value="720">1280×720</option><option value="1080">1920×1080</option></select></label><label>Кадров в секунду (камера)<select id="sFps"><option value="15">15</option><option value="24">24</option><option value="30">30</option><option value="60">60</option></select></label><label>Кадров в секунду (экран)<select id="sScreenFps"><option value="5">5</option><option value="15">15</option><option value="30">30</option><option value="60">60</option></select></label><label>Предпочитаемый видеокодек<select id="sCodec"><option value="">Авто</option><option value="H264">H.264</option><option value="VP8">VP8</option><option value="VP9">VP9</option><option value="AV1">AV1</option></select></label><label class="check"><input type="checkbox" id="sMirror"> Отражать своё видео</label></div><div class="pane" data-pane="look" hidden><h2>Внешний вид</h2><label>Тема<select id="sTheme"><option value="system">Как в системе</option><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label><label>Масштаб: <span id="sZoomVal"></span>%<input type="range" id="sZoom" min="80" max="160" step="10"></label><label>Фон переписки<input type="file" id="sBg" accept="image/*"></label><button type="button" id="sBgDel" class="ghost">Без фона</button><label class="check"><input type="checkbox" id="sBlur"> Размыть фон</label></div><div class="pane" data-pane="system" hidden><h2>Система</h2><label class="check"><input type="checkbox" id="sNotify"> Уведомления</label><label class="check"><input type="checkbox" id="sTray"> При закрытии сворачивать в область уведомлений</label><label class="check"><input type="checkbox" id="sAutostart"> Запускать вместе с Windows</label><label class="check"><input type="checkbox" id="sHw"> Аппаратное ускорение (применится после перезапуска)</label></div><div class="pane" data-pane="net" hidden><h2>Сеть</h2><label class="check"><input type="checkbox" id="sRelay"> Скрывать мой IP (всё через ретранслятор TURN)</label><label>Строка подключения своего сервера (одинаковая у обоих)<input id="sConn" placeholder="VAV1:…" spellcheck="false"></label><div class="inline"><button type="button" id="netTest">Проверить связь</button></div><pre id="netResult"></pre><p>Ниже — ручные настройки. Они не нужны, если заполнена строка подключения.</p><label>Сервер знакомств PeerJS (пусто — общедоступный)<input id="sServer" placeholder="https://example.com:9000/"></label><label>TURN-сервер<input id="sTurn" placeholder="turn:example.com:3478"></label><label>TURN логин<input id="sTurnUser"></label><label>TURN пароль<input id="sTurnPass" type="password"></label></div><div class="pane" data-pane="security" hidden><h2>Безопасность</h2><p id="secState"></p><div class="inline wrap"><button type="button" id="secPass">Задать пароль</button><button type="button" id="secNoPass">Убрать пароль</button></div><h3>Резервная копия</h3><p>Код, контакты, переписка и настройки в файле, зашифрованном паролем.</p><div class="inline wrap"><button type="button" id="secExport">Сохранить копию</button><button type="button" id="secImport">Восстановить</button></div><h3>Удаление</h3><p>Стирает код, контакты и переписку на этом компьютере. Скачанные файлы и записи остаются.</p><button type="button" id="secWipe" class="danger">Удалить всё</button></div><div class="pane" data-pane="diag" hidden><h2>Диагностика</h2><div id="diagState"></div><textarea id="diagLog" rows="10" readonly></textarea><button type="button" id="diagCopy">Копировать журнал</button></div><div class="pane" data-pane="update" hidden><h2>Обновление</h2><p>Установлена версия <b id="updCur"></b></p><div class="inline wrap"><button type="button" id="updCheck">Проверить обновления</button><button type="button" id="updInstall" hidden>Скачать и установить</button></div><progress id="updBar" max="100" value="0" hidden></progress><p id="updState"></p><pre id="updNotes" hidden></pre><label class="check"><input type="checkbox" id="sAutoUpd"> Проверять обновления при запуске</label><h3>Репозиторий</h3><p>https://github.com/borizzzru-dot/VAV</p><div class="inline wrap"><button type="button" id="updRepo" class="ghost">Открыть репозиторий</button><button type="button" id="updReleases" class="ghost">Все версии</button></div></div></div></div>
+  <div class="row"><button id="sCancel">Закрыть</button><button id="sSave" class="accent">Сохранить</button></div>
+</dialog>
+
+<dialog id="lock">
+  <h2>Введите пароль</h2><input id="lockPass" type="password"><p id="lockErr"></p>
+  <div class="row"><button id="lockReset" class="ghost">Забыли пароль? Стереть всё</button><button id="lockOk" class="accent">Открыть</button></div>
+</dialog>
+
+<dialog id="ask">
+  <h2 id="askTitle"></h2><input id="askInput" maxlength="40">
+  <div class="row"><button id="askNo">Отмена</button><button id="askYes" class="accent">ОК</button></div>
+</dialog>
+<div id="toast"></div>
+<script src="node_modules/peerjs/dist/peerjs.min.js"></script>
+<script src="app.js"></script>
+<script src="media.js"></script>
+<script src="chat.js"></script>
+<script src="ui.js"></script>
+<script src="call.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "name": "vav",
+  "version": "2.5.0",
+  "description": "VAV: звонки, чат и показ экрана",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "VAV",
+  "license": "ISC",
+  "dependencies": {
+    "peerjs": "^1.5.5"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "peer": "^1.0.2",
+    "playwright-core": "^1.66.0"
+  },
+  "productName": "VAV",
+  "build": {
+    "appId": "local.vav",
+    "productName": "VAV",
+    "win": {
+      "target": "portable",
+      "icon": "icon.png"
+    },
+    "portable": {
+      "artifactName": "VAV.exe"
+    },
+    "files": [
+      "main.js",
+      "updater.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "app.js",
+      "ui.js",
+      "media.js",
+      "chat.js",
+      "call.js",
+      "settings.js",
+      "icon.png"
+    ]
+  }
+}

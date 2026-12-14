@@ -1,0 +1,35 @@
+# Собирает VAV.exe и создаёт выпуск, когда в main появляется новая версия
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: [package.json, .github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ver
+        shell: bash
+        run: |
+          tag=$(node -p "require('./package.json').version.replace(/\.0$/, '')")
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "exists=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.ver.outputs.exists != 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.ver.outputs.exists != 'true'
+        run: npm ci
+      - if: steps.ver.outputs.exists != 'true'
+        run: npx electron-builder --win portable --x64 --publish never
+      - if: steps.ver.outputs.exists != 'true'
+        shell: bash
+        run: gh release create "${{ steps.ver.outputs.tag }}" dist/VAV.exe --target "$GITHUB_SHA" --title "VAV ${{ steps.ver.outputs.tag }}" --notes-file RELEASE.md --latest
