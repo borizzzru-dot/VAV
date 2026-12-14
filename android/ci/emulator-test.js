@@ -190,6 +190,29 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     if (!top) throw new Error('чат не на экране: ' + JSON.stringify(await phoneDo(() => [document.body.className, $('chat').hidden, $('chat').offsetHeight, innerHeight])));
   });
 
+  await check('новые темы, навигация, профиль и поиск', async () => {
+    for (const t of ['liquid', 'geek']) {
+      await phoneDo(`(() => { closeScreens(); if (current) closeChat(); cfg.theme = '${t}'; cfg.accent = 'theme'; applyLook(); showPage('chats'); renderContacts(); })()`);
+      await sleep(1200); await shot('12-list-' + t);
+      await phoneDo(() => select(Object.keys(contacts)[0])); await sleep(1500); await shot('13-chat-' + t);
+    }
+    await phoneDo(() => openProfile(current)); await sleep(1200); await shot('14-profile');
+    if (!(await phoneDo(() => document.querySelector('.scr-profile .hero-card')?.offsetWidth > innerWidth * 0.8))) throw new Error('профиль не на всю ширину');
+    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); await sleep(1000);
+    if (await phoneDo(() => !!document.querySelector('.scr-profile:not(.leaving)') || !current)) throw new Error('«Назад» не закрыл профиль');
+    await phoneDo(() => { closeChat(); showPage('me'); }); await sleep(1000); await shot('15-me');
+    await phoneDo(() => showPage('calls')); await sleep(800); await shot('16-calls');
+    if (!(await phoneDo(() => document.querySelectorAll('#page-calls .row-item').length))) throw new Error('нет истории звонков');
+    await phoneDo(() => { showPage('chats'); openSearch(); const i = $('findAll'); i.value = 'a'; i.dispatchEvent(new Event('input')); }); await sleep(800); await shot('17-search');
+    await phoneDo(() => closeScreens());
+  });
+  await check('камера в приложении', async () => {
+    await phoneDo(() => { select(Object.keys(contacts)[0]); openCamera(); });
+    await sleep(5000); await shot('18-camera');
+    if (!(await phoneDo(() => document.querySelector('.shoot video')?.videoWidth > 0))) throw new Error('нет картинки');
+    await phoneDo(() => closeScreens());
+  });
+
   console.log('ошибки страницы:', JSON.stringify(errs, null, 1));
   fs.writeFileSync(OUT + '/logcat.txt', adb('logcat', '-d', '-t', '1500', '*:W'));
   await app.close(); turn.kill();

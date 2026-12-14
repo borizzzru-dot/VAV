@@ -1,8 +1,5 @@
 /* ---------- темы ---------- */
 :root{color-scheme:dark;--radius:18px;--bg:#0f1720;--side:#17212b;--card:#222e3b;--line:#2b3947;--text:#f2f5f8;--mute:#8595a6;--bar:#17212b;--in:#1f2b38;--out:color-mix(in srgb,var(--accent) 46%,#17212b);--out-t:#fff}
-:root[data-theme=light]{color-scheme:light;--bg:#e9edf1;--side:#fff;--card:#eef1f4;--line:#dde2e8;--text:#14191f;--mute:#707b87;--bar:#fff;--in:#fff;--out:color-mix(in srgb,var(--accent) 22%,#fff);--out-t:#14191f}
-:root[data-theme=graphite]{--bg:#141519;--side:#1c1e23;--card:#282b32;--line:#33363f;--bar:#1c1e23;--in:#262930;--mute:#90949f;--out:color-mix(in srgb,var(--accent) 40%,#1c1e23)}
-:root[data-theme=amoled]{--bg:#000;--side:#000;--card:#15171b;--line:#22252b;--bar:#000;--in:#15171b;--out:color-mix(in srgb,var(--accent) 38%,#000)}
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body.mobile{height:100vh;height:100dvh;display:block;position:relative;font:16px/1.4 Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
 .mobile input,.mobile textarea,.mobile pre,.mobile .code span{user-select:text}
@@ -38,20 +35,6 @@ body.mobile{height:100vh;height:100dvh;display:block;position:relative;font:16px
 .nochats b{display:block;color:var(--text);font-size:19px;margin-bottom:6px}
 .fab{position:absolute;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;padding:16px;background:var(--accent);color:var(--accent-t);box-shadow:0 6px 18px #0006}
 .fab svg{width:100%;height:100%;display:block}
-
-/* боковое меню */
-.drawer-shade{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .2s;z-index:12}
-.drawer-panel{position:fixed;top:0;bottom:0;left:0;width:min(310px,84vw);background:var(--side);transform:translateX(-102%);transition:transform .22s ease;z-index:13;display:flex;flex-direction:column;overflow:auto}
-body.drawer .drawer-shade{opacity:1;pointer-events:auto}
-body.drawer .drawer-panel{transform:none;box-shadow:0 0 30px #0007}
-.mobile .me{margin:0 0 8px;border-radius:0;padding:22px 18px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 34%,var(--card)),var(--card))}
-.mobile .me .profile{flex-direction:column;align-items:flex-start;gap:10px}
-.mobile .me .ava{width:66px;height:66px;font-size:26px}
-.mobile .me .state{display:none}
-.mobile .me .code{margin-top:2px}
-.mobile .me .code button{font-size:13px;color:var(--text)}
-.entry{display:flex;align-items:center;gap:22px;border:0;background:transparent;border-radius:0;padding:14px 20px;text-align:left;width:100%;flex:none}
-.entry svg{width:24px;height:24px;color:var(--mute);flex:none}
 
 /* лист «новый чат» */
 .sheet-shade{position:fixed;inset:0;background:#0008;display:none;z-index:14}
@@ -221,12 +204,6 @@ body.pip .bar,body.pip .info,body.pip .flags,body.pip .tile:not(.big),body.pip #
 .chips button.sel{border-color:var(--accent)}
 .chips.dots button{width:40px;height:40px;padding:0;border:3px solid var(--side)}
 .chips.dots button.sel{box-shadow:0 0 0 2px var(--text)}
-.themes button{width:30%;min-width:96px;border-radius:14px;padding:26px 4px 8px;font-size:13px}
-.themes [data-sample=light]{background:linear-gradient(#e9edf1 55%,#fff 55%);color:#14191f}
-.themes [data-sample=dark]{background:linear-gradient(#0f1720 55%,#222e3b 55%);color:#fff}
-.themes [data-sample=graphite]{background:linear-gradient(#141519 55%,#282b32 55%);color:#fff}
-.themes [data-sample=amoled]{background:#000;color:#fff}
-.themes [data-sample=system]{background:linear-gradient(115deg,#e9edf1 49%,#0f1720 51%);color:#888}
 /* просмотр */
 .mobile #viewer .vbar{flex-wrap:wrap}
 .mobile #viewer .vbar span{flex:1 1 100%;order:-1}

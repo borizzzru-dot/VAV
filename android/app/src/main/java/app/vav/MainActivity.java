@@ -181,6 +181,8 @@ public class MainActivity extends Activity {
                         .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
                 String[] types = p.getAcceptTypes();
                 if (types.length > 0 && types[0].contains("/")) i.setType(types[0]);
+                // «Фото и видео»: несколько типов сразу
+                if (types.length > 1) { i.setType("*/*"); i.putExtra(Intent.EXTRA_MIME_TYPES, types); }
                 try { startActivityForResult(i, PICK); }
                 catch (ActivityNotFoundException e) { picking = null; return false; }
                 return true;

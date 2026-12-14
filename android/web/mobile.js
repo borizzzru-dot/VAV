@@ -1,22 +1,9 @@
 'use strict';
 // ---------- мобильный слой поверх общего ядра ----------
-const droid = native.android;
-const icon = (d, extra = '') => `<svg viewBox="0 0 24 24" ${extra}><path d="${d}"/></svg>`;
-const ICONS = {
-  menu: 'M4 7h16M4 12h16M4 17h16', back: 'M19 12H5M11 5l-7 7 7 7', search: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M16.5 16.5L21 21', more: 'M12 5h.01M12 12h.01M12 19h.01',
-  pen: 'M4 20l4-1L19.5 7.5a2.1 2.1 0 0 0-3-3L5 16zM14.5 6.500l3 3', phone: 'M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2',
-  video: 'M3 6h12v12H3zM15 10l6-3v10l-6-3z', clip: 'M20 11.500l-8 8a5 5 0 0 1-7-7l9-9a3.500 3.500 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8', mic: 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',
-  send: 'M4 4l17 8-17 8 2.500-8zM6.500 12H12', stop: 'M7 7h10v10H7z', user: 'M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c0-7 16-7 16 0', plus: 'M12 5v14M5 12h14',
-  share: 'M12 15V3M7 8l5-5 5 5M5 13v7h14v-7', copy: 'M9 9h11v11H9zM15 5H4v11', gear: 'M12 8.8a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 1 0 0-6.4M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4L9.6 5a7.6 7.6 0 0 0-2.6 1.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.500a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z',
-  palette: 'M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.500-2.500s0-2.500 2-2.500H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10M7.500 11h.01M10 7.500h.01M15 7.500h.01', moon: 'M20 14A8.500 8.500 0 0 1 10 4a8.500 8.500 0 1 0 10 10',
-  flip: 'M4 8h3l2-3h6l2 3h3v11H4zM9 13a3 3 0 0 1 5-2M15 13a3 3 0 0 1-5 2M14 9v2h-2M10 17v-2h2', speaker: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11'
-};
-const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }; // только постоянная разметка
-const iconButton = (name, title, fn, cls = 'ib') => { const b = mk('button', cls, icon(ICONS[name])); b.type = 'button'; b.title = title; b.setAttribute('aria-label', title); b.onclick = fn; return b; };
 document.body.classList.add('mobile');
 
 // настройки по умолчанию для телефона
-Object.assign(DEFAULTS, { enter: 'line', accent: '#ff7a45', wall: 'pattern', radius: 18, speaker: null });
+Object.assign(DEFAULTS, { enter: 'line', accent: 'theme', wall: 'pattern', radius: 18, speaker: null });
 localStorage.setItem('vav.sidemini', '0'); localStorage.setItem('vav.videoonly', '0');
 
 // статусы — привычными галочками
@@ -30,71 +17,16 @@ if (!CSS.supports('field-sizing', 'content')) {
   $('sendForm').addEventListener('submit', () => setTimeout(grow));
 }
 
-// ---------- оформление ----------
-const THEMES = [['system', 'Системная'], ['light', 'Дневная'], ['dark', 'Ночная'], ['graphite', 'Графит'], ['amoled', 'Чёрная']];
-const ACCENTS = [['#ff7a45', 'VAV'], ['#3390ec', 'Синий'], ['#8b5cf6', 'Фиолетовый'], ['#22a06b', 'Зелёный'], ['#e8497a', 'Малиновый'], ['system', 'Как обои телефона']];
-const WALLS = [['pattern', 'Узор'], ['gradient', 'Градиент'], ['plain', 'Гладкий']];
-for (const [v, t] of THEMES) if (![...$('sTheme').options].some((o) => o.value === v)) $('sTheme').append(new Option(t, v));
-const hex = (c) => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = c; return x.fillStyle; };
-const luminance = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); return 0.299 * r + 0.587 * g + 0.114 * b; };
-function paintBars() {
-  const css = getComputedStyle(document.body);
-  const pick = (name) => hex(css.getPropertyValue(name).trim() || '#000');
-  const busy = document.body.classList.contains('incall') && !document.body.classList.contains('calltalk') && !document.body.classList.contains('callmini');
-  const top = busy ? '#0b0f14' : pick('--bar');
-  const low = busy ? '#0b0f14' : pick(document.body.classList.contains('inchat') ? '--bar' : '--bg');
-  droid.bars(top, low, luminance(top) > 0.6, luminance(low) > 0.6);
-}
-const baseLook = applyLook;
-applyLook = function () {
-  baseLook();
-  const root = document.documentElement;
-  const accent = cfg.accent === 'system' ? droid.systemAccent() || '#ff7a45' : cfg.accent;
-  root.style.setProperty('--accent', accent);
-  root.style.setProperty('--accent-t', luminance(hex(accent)) > 0.62 ? '#1b0d05' : '#fff');
-  root.style.setProperty('--radius', cfg.radius + 'px');
-  root.dataset.wall = cfg.wall;
-  paintBars();
-};
-window.vavSystemTheme = () => cfg && applyLook();
-function look(key, value) { cfg[key] = value; if (key === 'theme') $('sTheme').value = value; save(); applyLook(); paintLook(); }
-function paintLook() {
-  for (const b of document.querySelectorAll('#lookBox [data-k]')) b.classList.toggle('sel', String(cfg[b.dataset.k]) === b.dataset.v);
-}
-{
-  const box = mk('div'); box.id = 'lookBox';
-  const group = (title, key, list, cls, decorate) => {
-    const h = mk('h3'); h.textContent = title;
-    const row = mk('div', cls);
-    for (const [v, t] of list) { const b = button(t, () => look(key, v)); b.dataset.k = key; b.dataset.v = v; decorate?.(b, v); row.append(b); }
-    box.append(h, row);
-  };
-  group('Тема', 'theme', THEMES, 'chips themes', (b, v) => (b.dataset.sample = v));
-  group('Цвет', 'accent', ACCENTS, 'chips dots', (b, v) => { b.title = b.textContent; b.setAttribute('aria-label', b.textContent); b.textContent = ''; b.style.background = v === 'system' ? 'conic-gradient(#ff7a45,#e8497a,#8b5cf6,#3390ec,#22a06b,#ff7a45)' : v; });
-  group('Обои чата', 'wall', WALLS, 'chips');
-  const l = mk('label', '', 'Скругление сообщений<input type="range" min="6" max="22" step="2" id="sRadius">');
-  box.append(l);
-  document.querySelector('[data-pane="look"] h2').after(box);
-  $('sRadius').oninput = () => look('radius', Number($('sRadius').value));
-}
-
 // ---------- список чатов ----------
 const aside = document.querySelector('aside');
 const bar = mk('div', 'appbar');
 const title = mk('div', 'apptitle'); title.append(mk('b', '', 'VAV'), $('netState'));
-const find = mk('input'); find.type = 'search'; find.id = 'findChat'; find.placeholder = 'Поиск по чатам'; find.hidden = true;
-find.oninput = () => filterChats();
-bar.append(iconButton('menu', 'Меню', () => document.body.classList.add('drawer')), title, find,
-  iconButton('search', 'Поиск', () => { find.hidden = !find.hidden; title.hidden = !find.hidden; if (find.hidden) { find.value = ''; filterChats(); } else find.focus(); }));
+bar.append(title, iconButton('search', 'Поиск', () => openSearch()));
 aside.prepend(bar);
 const hint = mk('div', 'nochats', '<b>Пока нет чатов</b><span>Нажмите на карандаш и введите код собеседника<br>или отправьте ему свой.</span>');
 aside.append(hint);
 const fab = iconButton('pen', 'Новый чат', () => openSheet(true), 'fab');
 aside.append(fab);
-function filterChats() {
-  const q = find.value.trim().toLowerCase();
-  for (const li of $('contacts').children) li.hidden = !!q && !li.textContent.toLowerCase().includes(q);
-}
 const shortTime = (t) => {
   const d = new Date(t), now = new Date();
   if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' });
@@ -108,27 +40,14 @@ renderContacts = function () {
   const items = Object.keys(contacts).map((id, i) => ({ id, li: rows[i], last: contacts[id].log.at(-1)?.time || 0 }));
   items.sort((a, b) => b.last - a.last);
   for (const it of items) {
+    it.li.dataset.id = it.id;
     if (it.last) { const t = mk('time'); t.textContent = shortTime(it.last); it.li.append(t); }
     list.append(it.li);
   }
   hint.hidden = items.length > 0;
-  filterChats();
 };
 
-// боковое меню
-const drawer = mk('nav', 'drawer-panel');
-const shade = mk('div', 'drawer-shade'); shade.onclick = () => closeDrawer();
-const closeDrawer = () => document.body.classList.remove('drawer');
-const me = document.querySelector('.me');
-const entry = (name, text, fn) => { const b = mk('button', 'entry', icon(ICONS[name]) + `<span>${text}</span>`); b.type = 'button'; b.onclick = () => { closeDrawer(); fn(); }; return b; };
 const shareCode = () => droid.share('Мой код в VAV: ' + myId);
-drawer.append(me,
-  entry('plus', 'Новый чат', () => openSheet(true)),
-  entry('share', 'Отправить мой код', shareCode),
-  entry('gear', 'Настройки', () => $('btnSettings').click()),
-  entry('palette', 'Оформление', async () => { await openMobileSettings(); showTab('look'); }),
-  entry('moon', 'Ночной режим', () => look('theme', luminance(hex(getComputedStyle(document.body).getPropertyValue('--bg').trim())) > 0.6 ? 'dark' : 'light')));
-document.body.append(shade, drawer);
 
 // «новый чат» — лист снизу
 const form = $('addForm');
@@ -144,7 +63,7 @@ function openSheet(on) { document.body.classList.toggle('adding', on); if (on) $
 const chat = $('chat'), chatHead = chat.querySelector('header');
 const ava = mk('div', 'ava'); ava.id = 'headAva';
 chatHead.prepend(iconButton('back', 'Назад', () => closeChat()), ava);
-$('btnAudio').innerHTML = icon(ICONS.phone); $('btnVideo').innerHTML = icon(ICONS.video);
+$('btnAudio').innerHTML = svgOf('phone'); $('btnVideo').innerHTML = svgOf('video');
 $('btnAudio').title = 'Аудиозвонок'; $('btnVideo').title = 'Видеозвонок';
 chatHead.querySelector('.actions').append(iconButton('more', 'Ещё', (e) => {
   const r = e.currentTarget.getBoundingClientRect();
@@ -165,7 +84,7 @@ const baseSelect = select;
 select = function (id) {
   if (current !== id) chat.classList.remove('searching');
   baseSelect(id);
-  document.body.classList.add('inchat'); openSheet(false); closeDrawer(); droid.clearNotify(id); paintSend(); paintBars();
+  document.body.classList.add('inchat'); openSheet(false); droid.clearNotify(id); paintSend(); paintBars();
 };
 const baseRemove = removeContact;
 removeContact = function (id) { baseRemove(id); document.body.classList.remove('inchat'); paintBars(); };
@@ -186,9 +105,9 @@ renderMessages = function () {
 
 // поле ввода: микрофон, пока пусто; самолётик, когда есть текст
 const sendButton = $('sendForm').querySelector('button.accent');
-sendButton.innerHTML = icon(ICONS.send); sendButton.setAttribute('aria-label', 'Отправить'); sendButton.classList.add('round');
-$('btnFile').innerHTML = icon(ICONS.clip); $('btnVoice').classList.add('round', 'accent');
-const voiceFace = () => { $('btnVoice').innerHTML = icon(voice ? ICONS.stop : ICONS.mic); $('sendForm').classList.toggle('rec', !!voice); };
+sendButton.innerHTML = svgOf('send'); sendButton.setAttribute('aria-label', 'Отправить'); sendButton.classList.add('round');
+$('btnFile').innerHTML = svgOf('clip'); $('btnVoice').classList.add('round', 'accent');
+const voiceFace = () => { $('btnVoice').innerHTML = svgOf(voice ? 'send' : 'mic'); $('sendForm').classList.toggle('rec', !!voice); };
 new MutationObserver(() => { if (!$('btnVoice').querySelector('svg')) { voiceFace(); paintSend(); } }).observe($('btnVoice'), { childList: true });
 voiceFace();
 function paintSend() { $('sendForm').classList.toggle('typed', !!$('text').value.trim() && !voice); }
@@ -272,7 +191,7 @@ window.vavShare = async ({ files, text }) => {
 // ---------- звонок ----------
 const callBar = document.querySelector('#call .bar');
 let speakerOn = false, facing = 'user';
-const barButton = (id, name, label, fn) => { const b = mk('button', '', icon(ICONS[name]) + `<small>${label}</small>`); b.id = id; b.type = 'button'; b.title = label; b.onclick = fn; return b; };
+const barButton = (id, name, label, fn) => { const b = mk('button', '', svgOf(name) + `<small>${label}</small>`); b.id = id; b.type = 'button'; b.title = label; b.onclick = fn; return b; };
 async function flipCam() {
   const c = call; if (!c?.cam || c.busy) return toast('Сначала включите камеру');
   c.busy = true;
@@ -306,7 +225,7 @@ const baseOpenCall = openCallUI;
 openCallUI = function () {
   facing = 'user';
   baseOpenCall();
-  closeDrawer(); openSheet(false);
+  openSheet(false); closeScreens();
   speakerOn = !!call.cam; $('cSpk').classList.toggle('on', speakerOn);
   droid.callState(true, !!call.cam); droid.audioRoute(true, speakerOn);
   paintBars();
@@ -483,6 +402,7 @@ window.vavBack = () => {
   const has = (c) => document.body.classList.contains(c);
   if (has('overlock') && (has('incall') || $('ring').open)) return true; // телефон заблокирован: дальше звонка не пускаем
   if (menu) { closeMenu(); return true; }
+  if (has('shooting')) { closeScreen(); return true; }
   const dialog = [...document.querySelectorAll('dialog[open]')].at(-1);
   if (dialog) {
     if (dialog.id === 'lock') return false;
@@ -493,11 +413,12 @@ window.vavBack = () => {
     return true;
   }
   if (has('adding')) { openSheet(false); return true; }
-  if (has('drawer')) { closeDrawer(); return true; }
+  if (closeScreen()) return true;
   if (chat.classList.contains('searching')) { chat.classList.remove('searching'); $('search').value = ''; renderMessages(); return true; }
   if (has('calltalk')) { $('cChat').click(); return true; }
   if (has('incall') && !has('callmini')) { setMini(true); document.body.classList.add('inchat'); paintBars(); return true; }
   if (has('inchat')) { closeChat(); return true; }
+  if (tab !== 'chats') { showPage('chats'); return true; }
   return false;
 };
 // то, что пришло от системы (уведомление, «Поделиться»), ждёт, пока загрузятся данные

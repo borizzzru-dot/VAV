@@ -1,7 +1,7 @@
 plugins { id 'com.android.application' }
 
-// номер версии общий с программой для компьютера
-def ver = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+// версия Android-приложения; может опережать программу для компьютера
+def ver = file('../version.txt').text.trim()
 def parts = ver.tokenize('.').collect { it as int }
 
 android {

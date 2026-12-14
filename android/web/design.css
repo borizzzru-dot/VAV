@@ -1,0 +1,216 @@
+/* ========== дизайн-система VAV ========== */
+/* отступы 4·8·12·16·24, скругления 12·18·24, значки 24, касание не меньше 44, движение 120·220·320 мс */
+:root{--r-s:12px;--r-m:18px;--r-l:24px;--t-fast:.12s;--t:.22s;--t-slow:.32s;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.45,.64,1);--shadow:0 1px 2px #1b223010,0 8px 24px #1b223012;--link:var(--accent)}
+:root[data-theme=dark]{--shadow:0 1px 2px #0005,0 10px 28px #0006}
+.mobile a{color:var(--link)}
+.mobile button{transition:transform var(--t-fast) var(--ease),background-color var(--t),border-color var(--t)}
+.mobile button:active{transform:scale(.95)}
+.mobile button:focus-visible,.mobile .row-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- шапка, фильтры, списки ---------- */
+.mobile aside{display:flex;flex-direction:column;isolation:isolate}
+.mobile main{z-index:1}
+.mobile .appbar,.screen-head,.set-head{box-shadow:none;border-bottom:1px solid var(--line)}
+.apptitle b{letter-spacing:.5px}
+.filters{display:flex;gap:8px;padding:10px 14px 6px;flex:none;overflow-x:auto}
+.filters[hidden]{display:none}
+.mobile .filters button{border:0;border-radius:20px;padding:7px 14px;font-size:14px;background:var(--card);color:var(--mute);flex:none}
+.mobile .filters button.sel{background:var(--accent);color:var(--accent-t);font-weight:600}
+.mobile #contacts,.page{flex:1;min-height:0;overflow-y:auto}
+.mobile #contacts{padding:4px 0 96px}
+.mobile #contacts[hidden],.page[hidden]{display:none}
+.mobile #contacts .ava,.row-item .ava{border-radius:38%}
+.mobile #contacts .ava.on::after{border-radius:50%}
+.mobile #contacts li.pinned{background:color-mix(in srgb,var(--card) 55%,transparent)}
+.mobile #contacts .who small svg,.row-item small svg{width:15px;height:15px;vertical-align:-2px;margin-right:4px}
+.pinmark{position:absolute;right:16px;bottom:14px;color:var(--mute)}
+.pinmark svg{width:16px;height:16px;display:block}
+.mobile #contacts li.pinned .badge{right:40px}
+.page{padding-bottom:96px}
+.row-item{display:flex;align-items:center;gap:12px;padding:9px 14px;min-height:60px;position:relative;cursor:pointer}
+.row-item:active{background:var(--card)}
+.row-item>.ava{width:48px;height:48px;font-size:20px;flex:none}
+.row-item .who{flex:1;min-width:0}
+.row-item b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-item small{display:block;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-item small:empty{display:none}
+.row-item time{font-size:12px;color:var(--mute);align-self:flex-start;margin-top:4px}
+.row-item.missed b{color:var(--bad)}
+.dir{color:var(--accent)}.dir.bad{color:var(--bad)}
+.circle{width:42px;height:42px;border-radius:38%;display:grid;place-items:center;flex:none;background:var(--accent);color:var(--accent-t)}
+.circle.soft{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.circle svg{width:22px;height:22px}
+.card{margin:10px 12px;background:var(--side);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;box-shadow:var(--shadow)}
+.card .row-item{min-height:56px}
+.card .row-item+.row-item{border-top:1px solid var(--line)}
+.blank{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12vh 32px 0;color:var(--mute)}
+.blank svg{width:56px;height:56px;color:var(--accent);opacity:.8;stroke-width:1.4}
+.blank b{color:var(--text);font-size:18px}
+.mobile .me{margin:12px;border-radius:var(--r-l);padding:20px;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 20%,var(--side)),var(--side) 75%);border:1px solid var(--line);box-shadow:var(--shadow)}
+.mobile .me .profile{align-items:center;flex-direction:column;text-align:center}
+.mobile .me .ava{width:92px;height:92px;font-size:36px;border-radius:38%}
+.mobile .me .label{text-align:center;margin-top:12px}
+.mobile .me .code{justify-content:center;flex-wrap:wrap}
+.mobile .fab{bottom:82px;border-radius:38%;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 42%,transparent);transition:transform var(--t-slow) var(--spring)}
+.fab[hidden]{display:none}
+
+/* ---------- нижняя навигация ---------- */
+.tabs{display:flex;flex:none;background:var(--bar);border-top:1px solid var(--line);padding:6px 6px 8px;z-index:3}
+.mobile .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--mute);padding:0;font-size:12px;position:relative}
+.tabs i{display:grid;place-items:center;width:56px;height:30px;border-radius:16px;transition:background-color var(--t),width var(--t-slow) var(--spring)}
+.tabs svg{width:24px;height:24px}
+.mobile .tabs button.sel{color:var(--text);font-weight:600}
+.tabs .sel i{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);width:64px}
+.tabs em{position:absolute;top:-2px;left:calc(50% + 8px);min-width:18px;line-height:18px;border-radius:9px;padding:0 5px;background:var(--bad);color:#fff;font:700 11px/18px Roboto,sans-serif}
+.tabs em[hidden]{display:none}
+
+/* ---------- экраны ---------- */
+.screen{position:fixed;inset:0;z-index:11;display:flex;flex-direction:column;background:var(--bg);animation:slide-in var(--t) var(--ease)}
+.screen.leaving{animation:slide-out .18s ease forwards;pointer-events:none}
+.screen-head{display:flex;align-items:center;gap:8px;padding:8px 6px;background:var(--bar);min-height:60px;font-size:19px;flex:none}
+.screen-head input{flex:1;min-width:0;margin-right:8px;border-radius:22px;padding:10px 16px}
+.screen-body{flex:1;min-height:0;overflow-y:auto;padding-bottom:24px}
+.screen-body h3{margin:14px 16px 4px;font-size:13px;color:var(--accent)}
+@keyframes slide-in{from{transform:translateX(28px);opacity:0}}
+@keyframes slide-out{to{transform:translateX(28px);opacity:0}}
+.hero-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 16px 8px;text-align:center}
+.hero-card .ava{width:112px;height:112px;font-size:44px;border-radius:38%}
+.hero-card .ava::after{display:none}
+.hero-card h2{margin:6px 0 0;font-size:24px}
+.hero-card p{margin:0;color:var(--mute);font-size:14px}
+.hero-card p.online{color:var(--accent)}
+.mobile .codechip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--side);border-radius:20px;padding:6px 14px;font:13px ui-monospace,monospace;color:var(--mute)}
+.codechip svg{width:16px;height:16px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 12px}
+.mobile .quick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--side);color:var(--accent)}
+.quick svg{width:24px;height:24px}
+.quick small{color:var(--text);font-size:12px}
+.segments{display:flex;margin:8px 12px;padding:4px;border-radius:var(--r-m);background:var(--card)}
+.mobile .segments button{flex:1;border:0;background:transparent;padding:8px 4px;font-size:14px;color:var(--mute);border-radius:14px}
+.mobile .segments button.sel{background:var(--side);color:var(--text);font-weight:600;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px 12px}
+.mobile .thumb{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:var(--r-s);overflow:hidden;background:var(--card)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb i{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.thumb i svg{width:34px;height:34px;filter:drop-shadow(0 1px 4px #000a)}
+
+/* ---------- переписка ---------- */
+body.mobile.inchat main{animation:slide-in var(--t) var(--ease)}
+.mobile #chat header{box-shadow:none;border-bottom:1px solid var(--line)}
+#headAva{border-radius:38%}
+.mobile .msg{box-shadow:0 1px 2px #1b223016}
+.mobile .day{background:color-mix(in srgb,var(--text) 55%,transparent);color:var(--bg);border-radius:12px}
+.mobile #sendForm{padding:8px 8px 10px;border-top:1px solid var(--line)}
+.mobile #sendForm .round{border-radius:40%;transition:transform var(--t-slow) var(--spring)}
+.callchip{display:flex;align-items:center;gap:8px}
+.callchip svg{width:30px;height:30px;padding:6px;border-radius:40%;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.starmark svg{width:11px;height:11px;margin-right:3px;fill:currentColor}
+.player{display:flex;align-items:center;gap:10px;min-width:220px;padding:2px 0}
+.mobile .player .circle{padding:10px;border-radius:40%;border:0}
+.player .circle svg{width:100%;height:100%;fill:currentColor}
+.wave{display:flex;align-items:center;gap:2px;height:26px;flex:1}
+.wave i{width:3px;border-radius:2px;background:color-mix(in srgb,var(--text) 28%,transparent);pointer-events:none}
+.wave i.done{background:var(--accent)}
+.player small{color:var(--mute);font-size:11px;min-width:30px}
+.recbar{display:none;flex:1;align-items:center;gap:10px;min-height:46px;padding:0 6px}
+.mobile #sendForm.rec .recbar{display:flex}
+.mobile #sendForm.rec>#btnFile,.mobile #sendForm.rec>#text,.mobile #sendForm.rec>.round:not(#btnVoice){display:none}
+.recbar .dot{width:10px;height:10px;border-radius:50%;background:var(--bad);animation:blink 1s infinite}
+.recbar b{font-variant-numeric:tabular-nums}
+.recbar .live{display:flex;align-items:center;gap:3px;flex:1;height:26px;overflow:hidden}
+.recbar .live i{width:3px;height:6px;border-radius:2px;background:var(--accent);animation:level .9s ease-in-out infinite}
+.recbar .live i:nth-child(3n){animation-delay:-.3s}.recbar .live i:nth-child(3n+1){animation-delay:-.6s}.recbar .live i:nth-child(4n){height:10px;animation-duration:.7s}
+.mobile .recbar button{border:0;background:transparent;color:var(--accent);padding:10px 6px}
+@keyframes blink{50%{opacity:.2}}
+@keyframes level{50%{transform:scaleY(3.200)}}
+
+/* ---------- листы и меню ---------- */
+.mobile .menu.sheet{border-radius:var(--r-l) var(--r-l) 0 0;animation:sheet var(--t-slow) var(--spring)}
+.mobile #addForm{animation:sheet var(--t-slow) var(--spring)}
+@keyframes sheet{from{transform:translateY(60px);opacity:.3}}
+.mobile .menu>button{display:flex;align-items:center;gap:16px}
+.mobile .menu>button svg{width:22px;height:22px;color:var(--mute);flex:none}
+.mobile .menu>button.bad svg{color:var(--bad)}
+.attach{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 0}
+.mobile .attach button{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:transparent;padding:6px 2px}
+.attach i{display:grid;place-items:center;width:56px;height:56px;border-radius:38%;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.attach svg{width:28px;height:28px}
+.attach small{font-size:12px}
+
+/* ---------- камера ---------- */
+.screen.shoot{background:#0b0f14;color:#fff}
+.shoot .screen-head{background:#0b0f14;border:0}
+.shoot .screen-body{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.shoot video{flex:1;min-height:0;width:100%;object-fit:contain}
+.shoot video.mirror{transform:scaleX(-1)}
+.shoot-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;padding:16px}
+.mobile .shutter{width:74px;height:74px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px #0b0f14}
+
+/* ---------- загрузка и появление ---------- */
+.enter>*{animation:rise var(--t-slow) var(--ease) backwards}
+.enter>:nth-child(2){animation-delay:30ms}.enter>:nth-child(3){animation-delay:60ms}.enter>:nth-child(4){animation-delay:90ms}.enter>:nth-child(n+5){animation-delay:120ms}
+@keyframes rise{from{transform:translateY(10px);opacity:0}}
+.mobile .apptitle .state:not(.on):not(.off){animation:blink 1.2s infinite}
+
+/* ---------- смена темы ---------- */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:reveal .45s var(--ease)}
+@keyframes reveal{from{clip-path:circle(0 at var(--tx,50%) var(--ty,50%))}to{clip-path:circle(150% at var(--tx,50%) var(--ty,50%))}}
+
+/* ---------- выбор темы ---------- */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mobile .themes button{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:var(--r-m);border:2px solid var(--line);background:var(--side);font-size:12px;line-height:1.2}
+.mobile .themes button.sel{border-color:var(--accent)}
+.sample{display:block;position:relative;height:64px;border-radius:var(--r-s);overflow:hidden;background:var(--p-bg);border:1px solid var(--p-line)}
+.sample::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:var(--p-bar);border-bottom:1px solid var(--p-line)}
+.sample u{position:absolute;left:8px;top:20px;width:46%;height:13px;border-radius:7px;background:var(--p-in);box-shadow:0 1px 2px #0002}
+.sample u+u{left:auto;right:8px;top:38px;width:52%;background:var(--p-out)}
+.sample s{position:absolute;right:7px;bottom:5px;width:9px;height:9px;border-radius:40%;background:var(--p-accent)}
+.sample.auto{background:linear-gradient(115deg,#f5f2ea 49.5%,#0f1720 50.5%);--p-bar:transparent;--p-line:#8884;--p-in:#fff8;--p-out:#ff7a4588;--p-accent:#ff7a45}
+.sample.glass{background:radial-gradient(60% 80% at 20% 20%,#cfe6ff,transparent),radial-gradient(60% 80% at 85% 30%,#e6d8ff,transparent),radial-gradient(70% 80% at 50% 100%,#ffe9d6,transparent),#eef1f8}
+
+/* ========== Liquid Glass: слои стекла поверх перламутрового света ========== */
+:root[data-skin=liquid]{--shadow:0 1px 1px #ffffff inset,0 10px 30px #4b57a01f;--glass:linear-gradient(150deg,#ffffffc4,#ffffff70 42%,#f4f0ff8c);--edge:#ffffffe6}
+[data-skin=liquid] body.mobile{background:#eef1f8;isolation:isolate}
+[data-skin=liquid] body.mobile::before,[data-skin=liquid] body.mobile::after{content:'';position:fixed;inset:-30%;z-index:-1;pointer-events:none;will-change:transform}
+[data-skin=liquid] body.mobile::before{background:radial-gradient(28% 22% at 28% 30%,#bfe3ff,transparent 70%),radial-gradient(26% 24% at 72% 36%,#dccbff,transparent 70%),radial-gradient(30% 24% at 40% 72%,#ffe6cf,transparent 70%),radial-gradient(22% 20% at 74% 72%,#c9f3ea,transparent 70%),radial-gradient(20% 16% at 52% 50%,#ffd6ea,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+[data-skin=liquid] body.mobile::after{background:linear-gradient(115deg,transparent 40%,#ffffffa6 48%,#e7f6ff66 51%,transparent 60%);animation:sheen 11s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(7%,-5%) rotate(8deg) scale(1.08)}}
+@keyframes sheen{from{transform:translateX(-22%)}to{transform:translateX(22%)}}
+[data-skin=liquid] .mobile aside,[data-skin=liquid] .mobile main,[data-skin=liquid] .mobile #chat,[data-skin=liquid] body.mobile.calltalk #chat{background:transparent}
+[data-skin=liquid] body.mobile.inchat aside{visibility:hidden}
+[data-skin=liquid] .screen,[data-skin=liquid] .mobile #settings[open]{background:linear-gradient(160deg,#e3f0ff,#f4f1ff 45%,#fdf3e9)}
+[data-skin=liquid] .screen.shoot{background:#0b0f14}
+[data-skin=liquid] .mobile .appbar,[data-skin=liquid] .mobile #chat header,[data-skin=liquid] .screen:not(.shoot) .screen-head,[data-skin=liquid] .mobile .tabs,[data-skin=liquid] .mobile #sendForm,[data-skin=liquid] .mobile #compose,[data-skin=liquid] .set-head{background:var(--glass);backdrop-filter:blur(22px) saturate(1.7);border-color:var(--edge)}
+[data-skin=liquid] .mobile .card,[data-skin=liquid] .mobile .me,[data-skin=liquid] .mobile .quick button,[data-skin=liquid] .mobile .codechip,[data-skin=liquid] .mobile .filters button:not(.sel),[data-skin=liquid] .mobile .segments{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow)}
+[data-skin=liquid] .mobile .msg{background:var(--glass);border:1px solid var(--edge);box-shadow:0 6px 18px #4b57a01a,0 1px 0 #fff inset}
+[data-skin=liquid] .mobile .msg.out{background:linear-gradient(150deg,#e4e8ffe6,#d3ddffb8 48%,#eadcffc7)}
+[data-skin=liquid] .mobile .menu.sheet,[data-skin=liquid] .mobile #addForm,[data-skin=liquid] .mobile dialog{background:linear-gradient(160deg,#fffffff0,#f3f1fee6);backdrop-filter:blur(30px) saturate(1.8);border:1px solid var(--edge)}
+[data-skin=liquid] .mobile #ring[open]{background:linear-gradient(165deg,#3a4578,#161b2b 70%);border:0}
+[data-skin=liquid] .mobile #viewer{background:#0b0f14}
+[data-skin=liquid] .mobile .fab,[data-skin=liquid] .mobile #sendForm .round{background:linear-gradient(145deg,#8a90f0,var(--accent) 55%,#7a5bc4);box-shadow:inset 0 1px 1px #ffffff99,0 8px 22px #5257c455}
+
+/* ========== Geek Dark: графит, тонкие красные контуры, мягкое свечение ========== */
+:root[data-skin=geek]{--bad:#ff4747}
+[data-skin=geek] .mobile time,[data-skin=geek] .mobile #peerState,[data-skin=geek] .apptitle .state,[data-skin=geek] .mobile .codechip,[data-skin=geek] .screen-body h3{font-family:ui-monospace,'Roboto Mono',monospace}
+[data-skin=geek] .apptitle b{font-family:ui-monospace,'Roboto Mono',monospace;letter-spacing:2px}
+[data-skin=geek] .apptitle b::before{content:'>_ ';color:#ff4747}
+[data-skin=geek] .mobile .appbar,[data-skin=geek] .mobile #chat header,[data-skin=geek] .screen-head{border-bottom-color:#d4373766}
+[data-skin=geek] .mobile .tabs{border-top-color:#d4373766}
+[data-skin=geek] .tabs .sel i{background:#d4373722;box-shadow:inset 0 0 0 1px #d43737,0 0 14px #ff474755;color:#ff5c5c}
+[data-skin=geek] .mobile .fab,[data-skin=geek] .mobile #sendForm .round,[data-skin=geek] .mobile .filters button.sel{box-shadow:0 0 16px #ff474766}
+[data-skin=geek] .mobile #contacts .ava.on{box-shadow:0 0 0 1px #d43737}
+[data-skin=geek] .mobile .msg.out{border:1px solid #d4373755}
+[data-skin=geek] .mobile .msg{border-radius:12px}
+[data-skin=geek] .mobile .card{border-color:#d4373733}
+
+:root[data-skin=arctic]{--shadow:none}
+[data-skin=arctic] .mobile .msg{box-shadow:none}
+
+@media (prefers-reduced-motion:reduce){
+  .mobile *,.screen,.screen *,::view-transition-new(root),body.mobile::before,body.mobile::after{animation:none!important;transition:none!important}
+}
+body.mobile.overlock .screen,body.mobile.overlock .tabs,body.pip .screen{display:none!important}
+@media (orientation:landscape){.tabs span{display:none}.mobile .fab{bottom:66px}}
+.mobile #cEnd svg{transform:rotate(135deg)}
+.mobile #sendForm.rec #btnVoice{background:var(--accent);color:var(--accent-t);animation:none}

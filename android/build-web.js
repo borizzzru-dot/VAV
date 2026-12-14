@@ -12,8 +12,8 @@ fs.copyFileSync(require.resolve('peerjs/dist/peerjs.min.js', { paths: [root] }),
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const swap = (from, to) => { if (!html.includes(from)) throw new Error('в index.html не найдено: ' + from); html = html.replace(from, () => to); };
 swap('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">');
-swap('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="mobile.css">');
+swap('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="mobile.css">\n<link rel="stylesheet" href="design.css">');
 swap('<script src="node_modules/peerjs/dist/peerjs.min.js"></script>', '<script src="bridge.js"></script>\n<script src="peerjs.min.js"></script>');
-swap('<script src="settings.js"></script>', '<script src="settings.js"></script>\n<script src="mobile.js"></script>');
+swap('<script src="settings.js"></script>', '<script src="settings.js"></script>\n<script src="icons.js"></script>\n<script src="themes.js"></script>\n<script src="mobile.js"></script>\n<script src="screens.js"></script>');
 fs.writeFileSync(path.join(out, 'index.html'), html);
 console.log('web ->', out);
