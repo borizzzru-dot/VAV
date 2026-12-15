@@ -1,5 +1,5 @@
 'use strict';
-const CHECKS = { sUnknown: 'unknownCalls', sAutoAnswer: 'autoAnswer', sFront: 'front', sAutoRec: 'autoRec', sRecSelf: 'recSelf', sPtt: 'ptt', sReceipts: 'receipts', sTyping: 'typing', sSpell: 'spell', sAutoFile: 'autoFile', sAutoReplyOn: 'autoReplyOn', sNoise: 'noise', sEcho: 'echo', sGain: 'gain', sMirror: 'mirror', sMirrorPeer: 'mirrorPeer', sBlur: 'blur', sNotify: 'notify', sRelay: 'relay' };
+const CHECKS = { sUnknown: 'unknownCalls', sAutoAnswer: 'autoAnswer', sFront: 'front', sAutoRec: 'autoRec', sRecSelf: 'recSelf', sPtt: 'ptt', sReceipts: 'receipts', sTyping: 'typing', sSpell: 'spell', sAutoFile: 'autoFile', sAutoReplyOn: 'autoReplyOn', sNoise: 'noise', sEcho: 'echo', sGain: 'gain', sMirror: 'mirror', sMirrorPeer: 'mirrorPeer', sBlur: 'blur', sNotify: 'notify', sRelay: 'relay', sXenc: 'xenc' };
 const VALUES = { sName: 'name', sLayout: 'layout', sEnter: 'enter', sLimit: 'limit', sAutoReply: 'autoReply', sMic: 'mic', sOut: 'out', sRingOut: 'ringOut', sCam: 'cam', sRes: 'res', sFps: 'fps', sScreenFps: 'screenFps', sCodec: 'codec', sTheme: 'theme', sZoom: 'zoom', sConn: 'conn', sServer: 'server', sTurn: 'turn', sTurnUser: 'turnUser', sTurnPass: 'turnPass' };
 let draft = null, preview = null, meter = null;
 
@@ -80,6 +80,7 @@ async function openSettings() {
   $('sAutoUpd').checked = cfg.autoUpdate;
   await fillDevices();
   for (const [el, k] of Object.entries(CHECKS)) $(el).checked = cfg[k];
+  { const all = Object.values(conns).flat().filter((c) => c.open), on = all.filter(xReady).length; $('xState').textContent = cfg.xenc ? `Сейчас защищено соединений: ${on} из ${all.length}` : 'Сейчас выключено'; }
   for (const [el, k] of Object.entries(VALUES)) $(el).value = cfg[k];
   const p = await native.prefs();
   $('sTray').checked = p.tray; $('sHw').checked = p.hwAccel; $('sAutostart').checked = p.autostart; $('sDir').textContent = p.downloadDir;
@@ -109,12 +110,13 @@ async function saveSettings() {
   if (conn && !parseConn(conn)) return toast('Строка подключения повреждена: скопируйте её целиком');
   const net = () => [cfg.conn, cfg.server, cfg.turn, cfg.turnUser, cfg.turnPass, cfg.relay].join('|');
   const dev = () => [cfg.mic, cfg.cam, cfg.res, cfg.fps, cfg.noise, cfg.echo, cfg.gain].join('|');
-  const before = net(), devBefore = dev();
+  const before = net(), devBefore = dev(), xBefore = !!cfg.xenc;
   for (const [el, k] of Object.entries(CHECKS)) cfg[k] = $(el).checked;
   for (const [el, k] of Object.entries(VALUES)) cfg[k] = $(el).value.trim();
   cfg.turnPass = $('sTurnPass').value; cfg.zoom = Number(cfg.zoom); cfg.limit = Math.max(0, Math.min(2000, Number(cfg.limit) || 0));
   Object.assign(cfg, draft);
   save(); touchProfile();
+  if (xBefore !== !!cfg.xenc) xApply();
   await native.setPrefs({ tray: $('sTray').checked, hwAccel: $('sHw').checked, autostart: $('sAutostart').checked });
   $('settings').close(); applyLook(); renderMe();
   Object.keys(contacts).forEach(hello);
@@ -281,6 +283,7 @@ function peerProfileBody(id) {
   if (x.info?.bio) line(x.info.bio);
   if (x.info?.city) line('Город: ' + x.info.city);
   if (x.info?.birth) line('День рождения: ' + x.info.birth);
+  if (x.acc) { const q = document.createElement('p'); q.style.whiteSpace = 'pre-wrap'; q.textContent = 'Код безопасности (сверьте с собеседником — у обоих он одинаковый):\n…'; box.append(q); xSafety(x.acc).then((s) => { q.textContent = 'Код безопасности (сверьте с собеседником — у обоих он одинаковый):\n' + s + (xReady(openConn(id)) ? '\n🔒 Дополнительное шифрование работает' : ''); }); }
   const h = document.createElement('h3'); h.textContent = 'Устройства'; box.append(h);
   for (const dev of devsOf(id)) {
     const info = (x.devs || []).find((d) => d.id === dev);

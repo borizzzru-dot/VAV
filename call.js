@@ -84,19 +84,22 @@ function decline() { const r = ringing; closeRing(); if (r) send(r.id, { t: 'rej
 
 // ---------- соединение ----------
 function preferCodec(pc) {
-  if (!cfg.codec) return;
-  const all = RTCRtpReceiver.getCapabilities('video')?.codecs || [];
-  const hit = (c) => c.mimeType.toLowerCase() === 'video/' + cfg.codec.toLowerCase();
-  if (!all.some(hit)) return;
+  const enc = !!call?.xmk; // покадровое шифрование работает с VP8 и VP9, H.264 и AV1 исключаем
+  if (!cfg.codec && !enc) return;
+  let all = RTCRtpReceiver.getCapabilities('video')?.codecs || [];
+  const hit = (c) => !!cfg.codec && c.mimeType.toLowerCase() === 'video/' + cfg.codec.toLowerCase();
+  if (cfg.codec && !all.some(hit) && !enc) return;
+  if (enc) all = all.filter((c) => !/H264|AV1/i.test(c.mimeType));
   const sorted = [...all.filter(hit), ...all.filter((c) => !hit(c))];
   pc.getTransceivers().forEach((t, i) => { if (i === 1 || i === 2) { try { t.setCodecPreferences(sorted); } catch (e) { log('Кодек не применён: ' + e.name); } } });
 }
 function makePC(c) {
-  const pc = c.pc = new RTCPeerConnection(iceConfig());
+  const pc = c.pc = new RTCPeerConnection(cfg.xenc && xmCan() ? { ...iceConfig(), encodedInsertableStreams: true } : iceConfig());
   pc.onicecandidate = (e) => { if (e.candidate) send(c.id, { t: 'ice', cid: c.cid, c: e.candidate.toJSON() }); };
   pc.ontrack = (e) => {
     // порядок каналов: голос, камера, экран, звук компьютера
     const i = pc.getTransceivers().indexOf(e.transceiver);
+    xmReceiver(c, e.transceiver, i);
     const el = [$('rVoice'), $('rCam'), $('rScreen'), $('rSystem')][i];
     if (el) { el.srcObject = new MediaStream([e.track]); el.play().catch(() => {}); if (i === 0 || i === 3) feedAudio(i === 0 ? 'voice' : 'sys', e.track); }
   };
@@ -123,7 +126,7 @@ async function restart() {
   if (!c?.pc || !c.caller || c.pc.signalingState !== 'stable') return;
   c.pc.restartIce();
   await c.pc.setLocalDescription();
-  send(c.id, { t: 'sdp', cid: c.cid, desc: c.pc.localDescription.toJSON() });
+  send(c.id, { t: 'sdp', cid: c.cid, desc: c.pc.localDescription.toJSON(), xmk: c.xmk });
 }
 function onPeerOnline(id) { if (call?.id === id && call.caller && call.pc) restart(); }
 async function onCallMessage(id, d) {
@@ -133,18 +136,22 @@ async function onCallMessage(id, d) {
   if (!c || c.id !== id || c.cid !== d.cid) return;
   if (d.t === 'accept' && c.caller && !c.pc) {
     clearTimeout(c.timeout);
+    if (cfg.xenc && xmCan() && xReady(openConn(c.id))) c.xmk = xmNew(); // ключ звонка уходит только по зашифрованному каналу
     const pc = makePC(c);
     const out = tracksOf(c);
     ['audio', 'video', 'video', 'audio'].forEach((kind, i) => pc.addTransceiver(out[i] || kind, { direction: 'sendrecv' }));
+    pc.getTransceivers().forEach((t, i) => xmSender(c, t, i));
     preferCodec(pc);
     await pc.setLocalDescription();
-    send(c.id, { t: 'sdp', cid: c.cid, desc: pc.localDescription.toJSON() });
+    send(c.id, { t: 'sdp', cid: c.cid, desc: pc.localDescription.toJSON(), xmk: c.xmk });
     sendState();
   } else if (d.t === 'sdp') {
+    if (!c.caller && !c.xmk && typeof d.xmk === 'string' && d.xmk.length === 44 && cfg.xenc && xmCan() && xReady(openConn(c.id))) c.xmk = d.xmk;
     const pc = c.pc || makePC(c);
     await pc.setRemoteDescription(d.desc);
     if (d.desc.type === 'offer') {
       const tr = pc.getTransceivers();
+      tr.forEach((t, i) => xmSender(c, t, i));
       const out = tracksOf(c);
       for (let i = 0; i < tr.length; i++) { tr[i].direction = 'sendrecv'; await tr[i].sender.replaceTrack(out[i]); }
       preferCodec(pc);

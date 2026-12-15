@@ -9,7 +9,7 @@ const DEFAULTS = {
   mic: '', out: '', ringOut: '', noise: true, echo: true, gain: true,
   autoUpdate: true, autoSpot: false, mirrorPeer: false, volAll: 100, volVoice: 200, volSys: 100, conn: '',
   cam: '', res: '720', fps: '30', screenFps: '30', codec: '', mirror: true,
-  relay: false, server: '', turn: '', turnUser: '', turnPass: ''
+  xenc: false, relay: false, server: '', turn: '', turnUser: '', turnPass: ''
 };
 let cfg, myId, contacts, blocked, hasPassword = false;
 // У одного человека может быть несколько устройств: «контакт» один, а у него список устройств.
@@ -192,11 +192,13 @@ function wire(c) {
   const id = c.peer;
   if (blocked.includes(canon(id))) { c.on('open', () => c.close()); return; }
   c.born = c.seen = Date.now();
+  xwire(c);
   (conns[id] ||= []).push(c);
   c.on('open', () => {
     log('Соединение с ' + nameOf(id) + ' установлено');
     c.seen = Date.now();
     if (c.linking) return; // привязка нового устройства: лишнего не отправляем
+    if (cfg.xenc) xStart(c).catch((e) => console.error(e));
     if (ownDev(id)) return c.send(acctMsg()); // своё устройство: общий профиль и список устройств
     c.send(helloMsg()); renderContacts(); renderHeader(); flushOutbox(id);
     onPeerOnline(id);
@@ -204,6 +206,10 @@ function wire(c) {
   c.on('data', (d) => {
     c.seen = Date.now();
     if (d?.t === 'ping') { c.pinged = true; return; }
+    if (d?.t === 'xk') { c.queue = (c.queue || Promise.resolve()).then(() => xOnKey(c, d)).catch((e) => console.error(e)); return; }
+    if (d?.t === 'xoff') { xReset(c, false); renderHeader(); return; }
+    if (d?.t === 'xe') { c.queue = (c.queue || Promise.resolve()).then(async () => { const m = await xOpen(c, d); if (m) await dispatch(id, m); }).catch((e) => console.error(e)); return; }
+    if (xReady(c)) return; // после включения защиты обычные сообщения не принимаются
     c.queue = (c.queue || Promise.resolve()).then(() => dispatch(id, d)).catch((e) => console.error(e));
   });
   const gone = () => drop(id, c);
@@ -392,7 +398,7 @@ async function stream(id, o, run, from) {
   let shown = -1;
   for (let at = from; at < o.file.size && alive(); at += CHUNK) {
     // во время звонка держим очередь короткой, чтобы не мешать голосу и видео
-    while (alive() && (c.dataChannel.bufferedAmount > (call ? 256e3 : 1e6) || c.bufferSize > 0)) await new Promise((r) => setTimeout(r, 15));
+    while (alive() && (c.dataChannel.bufferedAmount > (call ? 256e3 : 1e6) || c.bufferSize > 0 || c.xpend > 6)) await new Promise((r) => setTimeout(r, 15));
     const data = await o.file.slice(at, at + CHUNK).arrayBuffer();
     if (!alive()) return;
     c.send({ t: 'chunk', fid: o.fid, at, data });
@@ -519,7 +525,8 @@ function renderHeader() {
   if (!current || !contacts[current]) return;
   $('peerName').textContent = nameOf(current);
   const devs = devsOf(current), live = devs.filter((d) => devConn(d)).map(deviceKind);
-  $('peerState').textContent = (isOnline(current) ? 'в сети' : 'не в сети') + (devs.length > 1 ? ' • ' + (live.length ? live.map(kindName).join(', ') : `устройств: ${devs.length}`) : ' • ' + current);
+  const lock = xReady(openConn(current)) ? ' 🔒' : '';
+  $('peerState').textContent = (isOnline(current) ? 'в сети' : 'не в сети') + lock + (devs.length > 1 ? ' • ' + (live.length ? live.map(kindName).join(', ') : `устройств: ${devs.length}`) : ' • ' + current);
   $('request').hidden = !contacts[current].pending;
 }
 function renderTyping() { $('typing').textContent = current && Date.now() - (typingAt[current] || 0) < 3500 ? nameOf(current) + ' печатает…' : ''; }

@@ -275,6 +275,19 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     if ((await phoneDo(() => cfg.bio)) !== 'проверка') throw new Error('«Изменить» не сохранил');
   });
 
+  await check('дополнительное шифрование: выключено по умолчанию, включается в настройках', async () => {
+    const r = await phoneDo(async () => {
+      const off = cfg.xenc === false && !!document.getElementById('sXenc');
+      openSettings(); await new Promise((x) => setTimeout(x, 400)); showTab('security');
+      const box = document.getElementById('sXenc'); box.checked = true; await saveSettings();
+      const on = cfg.xenc === true;
+      cfg.xenc = false; xApply();
+      const key = await xSafety('A'.repeat(43) + '.' + 'B'.repeat(43));
+      return { off, on, key: /^(\d{5} ){5}\d{5}$/.test(key), seal: typeof xSeal === 'function' };
+    });
+    if (!r.off || !r.on || !r.key || !r.seal) throw new Error(JSON.stringify(r));
+  });
+
   console.log('ошибки страницы:', JSON.stringify(errs, null, 1));
   fs.writeFileSync(OUT + '/logcat.txt', adb('logcat', '-d', '-t', '1500', '*:W'));
   await app.close(); turn.kill();
