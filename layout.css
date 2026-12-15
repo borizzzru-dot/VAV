@@ -1,0 +1,98 @@
+/* ===== раскладка «колонка разделов — список — переписка — сведения» (только компьютер) ===== */
+body.dc{--rail:#0e1015;background:var(--bg)}
+:root[data-theme=light] body.dc{--rail:#e3e5ea}
+#rail{width:72px;flex:none;background:var(--rail);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0;z-index:2}
+#rail .grow{flex:1}
+#rail .sep{width:32px;height:2px;border-radius:1px;background:var(--line)}
+#rail .rb{position:relative;width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--side);color:var(--mute);transition:border-radius .18s var(--ease,ease),background .18s,color .18s}
+#rail .rb:hover{border-radius:16px;background:var(--accent);color:var(--accent-t);filter:none}
+#rail .rb.sel{border-radius:16px;background:var(--accent);color:var(--accent-t)}
+#rail .rb.sel::before{content:"";position:absolute;left:-12px;top:12px;width:4px;height:24px;border-radius:0 4px 4px 0;background:var(--text)}
+body.dc aside:not(#info){width:264px;border-right:0;background:var(--side)}
+body.dc aside:not(#info)>header{display:none}
+body.dc aside>#tray{display:none!important}
+body.dc aside.mini{width:264px}body.dc aside.mini>:not(#tray){display:revert!important}
+#sideTitle{display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;height:48px;flex:none;font-weight:700;border-bottom:1px solid var(--line);box-shadow:0 1px 0 #0002}
+#sideTitle button{font-size:20px;line-height:1;padding:4px 10px}
+body.dc #addForm{padding:10px 10px 6px}
+body.dc #addForm input{background:var(--rail);border-color:transparent;border-radius:6px}
+body.dc #addForm button{border-radius:6px}
+body.dc #contacts li{border-radius:6px;padding:6px 8px;color:var(--mute)}
+body.dc #contacts li.sel,body.dc #contacts li:hover{background:var(--card);color:var(--text)}
+body.dc #contacts li b{color:var(--text)}
+body.dc .ava{border-radius:50%}
+body.dc .ava.on::after{border-color:var(--side)}
+/* панель пользователя */
+#userPanel{display:flex;align-items:center;gap:2px;padding:0 8px;height:54px;flex:none;background:var(--rail)}
+#userPanel button{border:0;background:transparent;border-radius:6px;padding:6px;color:var(--mute);display:grid;place-items:center}
+#userPanel button:hover{background:var(--card);color:var(--text);filter:none}
+#userPanel #upMe{flex:1;min-width:0;display:flex;align-items:center;gap:8px;justify-content:flex-start;text-align:left;padding:4px 6px}
+#userPanel #upAva{width:32px;height:32px;font-size:14px}
+#userPanel .who b{font-size:13px;color:var(--text)}#userPanel .who small{font-size:11px}#userPanel .who small.bad{color:var(--bad)}
+#userPanel .ic.off{color:var(--bad)}#userPanel .ic.off svg{opacity:.85}
+body.dc .me{display:none;position:absolute;left:8px;bottom:60px;width:248px;z-index:5;margin:0;box-shadow:0 10px 30px #0008}
+body.dc .me.open{display:block}
+body.dc aside:not(#info){position:relative}
+/* переписка */
+body.dc #chat>header{height:48px;padding:0 16px;border-bottom:1px solid var(--line);box-shadow:0 1px 0 #0002;flex-wrap:nowrap}
+body.dc #chat>header b{font-size:15px}
+body.dc #chat .actions button{border:0;background:transparent;color:var(--mute);padding:6px 10px;border-radius:6px}
+body.dc #chat .actions button:hover{background:var(--card);color:var(--text);filter:none}
+body.dc #chat .actions #btnVideo{background:var(--accent);color:var(--accent-t)}
+body.dc #search{background:var(--rail);border-color:transparent;border-radius:6px;width:160px;padding:5px 10px}
+body.dc #messages{padding:16px 0 8px;gap:0}
+body.dc .msg,:root[data-skin] body.dc .msg,:root[data-skin] body.dc .msg.out{max-width:none;align-self:stretch;background:transparent;box-shadow:none;border-radius:0;color:var(--text);padding:1px 16px 1px 16px}
+body.dc .msg:hover{background:#ffffff08}
+body.dc .msg[data-who]{margin-top:14px;padding-top:2px}
+body.dc .msg[data-who]::before{content:attr(data-who) "  ";font-weight:700;color:var(--text);display:block}
+body.dc .msg.out[data-who]::before{color:var(--accent)}
+body.dc .msg time{display:inline-block;margin-left:8px;font-size:11px;color:var(--mute);opacity:.8}
+body.dc .msg.out time{color:var(--mute)}
+body.dc #sendForm{margin:0 16px 16px;padding:6px 8px;border:0!important;background:var(--card);border-radius:8px}
+body.dc #sendForm textarea{background:transparent;border:0}
+body.dc #sendForm>button{border:0;background:transparent}
+body.dc #sendForm .accent{background:var(--accent);border-radius:6px}
+/* сведения о собеседнике */
+#info{width:268px;flex:none;background:var(--side);border-left:1px solid var(--line);padding:0 0 16px;overflow:auto;display:block}
+#info[hidden]{display:none}
+#info .ic-head{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 16px 12px;text-align:center}
+#info .ava.big{width:84px;height:84px;font-size:34px}
+#info .ic-head small{color:var(--mute)}
+#info>div:not(.ic-head){padding:0 16px}
+@media (max-width:1180px){#info{display:none!important}}
+body.incall #info,body.incall #rail{display:none}
+body.incall.callmini #rail{display:flex}
+body.chatwin #rail,body.chatwin #info,body.chatwin #userPanel,body.chatwin #sideTitle{display:none}
+/* голосовые комнаты */
+#roomList{list-style:none;flex:1;overflow:auto;padding:8px}
+#roomList .empty{color:var(--mute);padding:12px}
+#roomList li.rl{padding:0}
+#roomList li:not(.rl){display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--mute)}
+#roomList li:not(.rl):hover,#roomList li.sel{background:var(--card);color:var(--text)}
+#roomList .hash{display:grid}#roomList .hash svg{width:18px;height:18px}
+#roomList b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#roomList .count{font-size:12px;color:var(--ok)}
+.rl-mem{display:grid;grid-template-columns:26px 1fr;gap:4px 8px;align-items:center;padding:2px 8px 6px 28px;color:var(--mute);font-size:13px}
+.rl-mem .ava{width:22px;height:22px;font-size:11px}.rl-mem i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#roomView{flex:1;display:flex;flex-direction:column;min-width:0}
+#roomView[hidden]{display:none}
+#roomView>header{height:48px;padding:0 16px;border-bottom:1px solid var(--line);box-shadow:0 1px 0 #0002}
+#roomView header small{display:block;color:var(--mute);max-width:520px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rvBody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#rvTiles{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+#rvHint{color:var(--mute);text-align:center;margin-top:12px}
+.tile-p{display:flex;flex-direction:column;align-items:center;gap:8px;width:150px;padding:18px 10px;border-radius:12px;background:var(--card)}
+.tile-p .ava.big{width:84px;height:84px;font-size:34px;box-shadow:0 0 0 3px transparent;transition:box-shadow .12s}
+.tile-p.speak .ava.big{box-shadow:0 0 0 3px var(--ok)}
+.tile-p small{color:var(--mute);font-size:12px}
+#rvBar{display:flex;gap:10px;justify-content:center;padding:14px;background:var(--rail)}
+#rvBar .ic{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+#rvBar .ic.off{background:var(--bad);border-color:var(--bad);color:#fff}
+#roomDlg .check{display:flex;gap:8px;padding:4px 0}
+#rdList{max-height:260px;overflow:auto;margin:6px 0 10px}
+body.dc #btnRename,body.dc #btnDelete,body.dc #btnPop{display:none}
+body.dc #btnMore{border:0;background:transparent;color:var(--mute);font-size:20px;line-height:1;padding:2px 10px;border-radius:6px}
+body:not(.dc) #btnMore{display:none}
+body.dc #chat>header>div:first-child{min-width:0;flex:1}
+body.dc #chat>header small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.dc #chat .actions{flex-wrap:nowrap}

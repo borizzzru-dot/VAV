@@ -16,6 +16,6 @@ swap('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="s
 swap('<script src="node_modules/peerjs/dist/peerjs.min.js"></script>', '<script src="bridge.js"></script>\n<script src="peerjs.min.js"></script>');
 swap('<script src="settings.js"></script>', '<script src="settings.js"></script>\n<script src="account.js"></script>\n<script src="xcrypt.js"></script>\n<script src="skins.js"></script>\n<script src="icons.js"></script>\n<script src="themes.js"></script>\n<script src="mobile.js"></script>\n<script src="screens.js"></script>');
 // стили и движок тем компьютера не нужны: у телефона свои (themes.js, design.css)
-html = html.replace('<link rel="stylesheet" href="look.css">\n', '').replace('<script src="look.js"></script>\n', '');
+html = html.replace('<link rel="stylesheet" href="look.css">\n', '').replace('<link rel="stylesheet" href="layout.css">\n', '').replace('<script src="look.js"></script>\n', '').replace('<script src="layout.js"></script>\n', '').replace('<script src="rooms.js"></script>\n', '');
 fs.writeFileSync(path.join(out, 'index.html'), html);
 console.log('web ->', out);

@@ -157,6 +157,8 @@ async function startPeer() {
   p.on('disconnected', () => { if (p !== peer) return; setNet('● Нет связи с сервером, переподключаюсь…', 'off'); setTimeout(() => { if (p === peer && p.disconnected && !p.destroyed) p.reconnect(); }, 2000); });
   p.on('error', (e) => {
     if (p !== peer || e.type === 'peer-unavailable') return;
+    // сбой связи с одним собеседником не означает, что сети нет: статус не трогаем, пока сервер знакомств на связи
+    if (['webrtc', 'negotiation', 'connection-failed'].includes(e.type) && p.open) return log('Не удалось установить прямую связь с собеседником (' + e.type + '). Проверьте строку подключения своего сервера и TURN: Настройки → Сеть → «Проверить связь»');
     setNet(e.type === 'unavailable-id' ? '● Этот код уже открыт в другой копии' : '● Ошибка сети: ' + e.type, 'off');
     if (p.destroyed) setTimeout(() => { if (p === peer) startPeer(); }, 5000);
   });
@@ -360,6 +362,7 @@ async function onData(id, d) {
   else if (d.t === 'file-done') sent(id, String(d.fid));
   else if (d.t === 'file-no') { const o = outgoing[id + d.fid]; if (o) { delete outgoing[id + d.fid]; delete o.entry.xfer; o.entry.text = o.label + ' — отклонён'; refresh(id); } }
   else if (d.t === 'chunk') await onChunk(id, d);
+  else if (/^r(inv|join|here|leave|sdp|ice|mute)$/.test(d.t)) { if (typeof onRoomMessage === 'function') await onRoomMessage(id, d); }
   else await onCallMessage(id, d);
 }
 
@@ -544,6 +547,7 @@ function renderMessages() {
     if (!prev || dayKey(prev.time) !== dayKey(m.time)) { const day = document.createElement('div'); day.className = 'day'; day.textContent = dayLabel(m.time); nodes.push(day); }
     const d = document.createElement('div'); d.className = 'msg' + (m.out ? ' out' : '') + (sameGroup(prev, m) ? ' cont' : '') + (last ? '' : ' more');
     if (m.mid) d.dataset.mid = m.mid;
+    if (!sameGroup(prev, m)) { d.dataset.who = m.out ? cfg.name || 'Вы' : nameOf(id); d.dataset.at = new Date(m.time).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' }); }
     if (m.reply) {
       const quote = document.createElement('span'); quote.className = 'quote'; quote.textContent = m.reply.text;
       quote.onclick = () => { const t = box.querySelector(`[data-mid="${CSS.escape(m.reply.mid)}"]`); if (t) { t.scrollIntoView({ block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1500); } };
