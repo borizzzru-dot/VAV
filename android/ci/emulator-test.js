@@ -124,6 +124,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
         adb('shell', 'settings', 'put', 'system', 'user_rotation', String(turnTo)); await sleep(3000);
         const before = await phoneDo(() => innerHeight);
         await tap();
+        if (!(await hidden())) { await sleep(1500); await tap(); } // эмулятор бывает занят: первое касание может потеряться
         if (!(await hidden())) throw new Error(name + ': тап не спрятал панель');
         const s = await phoneDo(() => ({ h: innerHeight, w: innerWidth, dpr: devicePixelRatio, peer: $('rCamBox').getBoundingClientRect().toJSON(), me: $('myCamBox').getBoundingClientRect().toJSON() }));
         if (s.h <= before) throw new Error(name + ': системные панели не убраны ' + [before, s.h]);
