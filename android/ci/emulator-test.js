@@ -114,7 +114,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
         const m = /(\d+)x(\d+)\s*$/.exec(adb('shell', 'wm', 'size').trim()), land = await phoneDo(() => innerWidth > innerHeight);
         const a = Number(m[1]), b = Number(m[2]); return land ? [Math.max(a, b), Math.min(a, b)] : [Math.min(a, b), Math.max(a, b)];
       });
-      adb('shell', 'input', 'tap', String(Math.round(w / 2)), String(Math.round(h * 0.45))); await sleep(1800);
+      adb('shell', 'input', 'tap', String(Math.round(w / 2)), String(Math.round(h * 0.62))); await sleep(1800); // касание — мимо своего окошка: по нему тап меняет окна местами
     };
     const hidden = () => phoneDo(() => document.body.classList.contains('barhidden'));
     try {
