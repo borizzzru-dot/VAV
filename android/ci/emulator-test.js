@@ -27,7 +27,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
   pc.on('pageerror', (e) => errs.push('pc: ' + e.message));
   await pc.waitForFunction(() => typeof cfg !== 'undefined' && cfg);
   await pc.evaluate((c) => { Object.assign(cfg, { name: 'Компьютер', conn: c }); renderMe(); restartPeer(); }, conn(ip));
-  await pc.waitForSelector('.state.on');
+  await pc.waitForFunction(() => document.getElementById('netState').classList.contains('on'));
   const pcId = await pc.textContent('#myId');
   step('программа на компьютере в сети');
 
