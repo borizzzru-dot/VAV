@@ -114,7 +114,7 @@ async function saveSettings() {
   for (const [el, k] of Object.entries(VALUES)) cfg[k] = $(el).value.trim();
   cfg.turnPass = $('sTurnPass').value; cfg.zoom = Number(cfg.zoom); cfg.limit = Math.max(0, Math.min(2000, Number(cfg.limit) || 0));
   Object.assign(cfg, draft);
-  save();
+  save(); touchProfile();
   await native.setPrefs({ tray: $('sTray').checked, hwAccel: $('sHw').checked, autostart: $('sAutostart').checked });
   $('settings').close(); applyLook(); renderMe();
   Object.keys(contacts).forEach(hello);
@@ -254,3 +254,45 @@ function start(res) {
   $('lockReset').onclick = async () => { if ((await ask('Напишите УДАЛИТЬ, чтобы стереть всё', '')) === 'УДАЛИТЬ') { await native.wipe(); localStorage.clear(); location.reload(); } };
   $('lock').showModal();
 })();
+
+// ---------- «Добавить фото» и «Изменить» ----------
+async function setMyPhoto(file) {
+  try { cfg.avatar = await shrink(file, 128, true, 0.8); save(); renderMe(); touchProfile(); toast('Фото профиля обновлено'); }
+  catch { toast('Не удалось открыть картинку'); }
+}
+$('meAddPhoto').onclick = () => $('meAvaFile').click();
+$('meAvaFile').onchange = () => { const f = $('meAvaFile').files[0]; $('meAvaFile').value = ''; if (f) setMyPhoto(f); };
+function openProfileEdit() {
+  if ($('settings').open) $('settings').close();
+  $('peName').value = cfg.name || ''; $('peBio').value = cfg.bio || ''; $('peCity').value = cfg.city || ''; $('peBirth').value = cfg.birth || '';
+  bringHere($('profEdit')); $('profEdit').showModal();
+}
+$('meEdit').onclick = openProfileEdit;
+$('sProfEdit').onclick = openProfileEdit;
+$('peNo').onclick = () => $('profEdit').close();
+$('peYes').onclick = () => {
+  cfg.name = $('peName').value.trim().slice(0, 40); cfg.bio = $('peBio').value.trim(); cfg.city = $('peCity').value.trim(); cfg.birth = $('peBirth').value.trim();
+  save(); renderMe(); touchProfile(); $('profEdit').close(); toast('Профиль сохранён');
+};
+// профиль собеседника: информация и все его устройства
+function peerProfileBody(id) {
+  const x = contacts[id], box = document.createElement('div');
+  const line = (t) => { const p = document.createElement('p'); p.textContent = t; box.append(p); };
+  if (x.info?.bio) line(x.info.bio);
+  if (x.info?.city) line('Город: ' + x.info.city);
+  if (x.info?.birth) line('День рождения: ' + x.info.birth);
+  const h = document.createElement('h3'); h.textContent = 'Устройства'; box.append(h);
+  for (const dev of devsOf(id)) {
+    const info = (x.devs || []).find((d) => d.id === dev);
+    line((info?.kind === 'phone' ? '📱 ' : info?.kind === 'pc' ? '💻 ' : '▫️ ') + (info?.label || 'Устройство') + (devConn(dev) ? ' · в сети' : ' · не в сети') + '\nключ: ' + dev);
+  }
+  box.querySelectorAll('p').forEach((p) => (p.style.whiteSpace = 'pre-wrap'));
+  return box;
+}
+function openPeerProfile(id) {
+  $('ppName').textContent = nameOf(id); $('ppBody').replaceChildren(peerProfileBody(id));
+  bringHere($('peerProfile')); $('peerProfile').showModal();
+}
+$('ppClose').onclick = () => $('peerProfile').close();
+$('peerName').style.cursor = 'pointer'; $('peerName').title = 'Профиль';
+$('peerName').onclick = () => current && openPeerProfile(current);

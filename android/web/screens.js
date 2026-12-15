@@ -109,6 +109,7 @@ contactMenu = function (id, x, y) {
     { text: c.pin ? '📌 Открепить' : '📌 Закрепить', run: () => flag(id, 'pin') },
     { text: c.arch ? '🗄 Вернуть из архива' : '🗄 В архив', run: () => flag(id, 'arch') },
     { text: '👁 Профиль', run: () => openProfile(id) },
+    ...deviceItems(id),
     { text: '🔄 Переподключить', run: () => reconnect(id) },
     { text: '✏️ Переименовать', run: () => renameContact(id) },
     { text: '📋 Копировать код', run: () => copyText(id).then(() => toast('Код скопирован')) },
@@ -162,7 +163,7 @@ function paintPage() {
   if (tab === 'me') {
     pages.me.replaceChildren(meBlock,
       card(link('share', 'Отправить мой код', shareCode), link('star', 'Избранное', openFavorites), link('archive', 'Архив', openArchive)),
-      card(link('palette', 'Оформление и темы', async () => { await openMobileSettings(); showTab('look'); }),
+      card(link('contacts', 'Аккаунт и устройства', async () => { await openMobileSettings(); showTab('account'); }), link('palette', 'Оформление и темы', async () => { await openMobileSettings(); showTab('look'); }),
         link('security', 'Пароль и резервная копия', async () => { await openMobileSettings(); showTab('security'); }),
         link('settings', 'Все настройки', openMobileSettings)));
   }
@@ -197,6 +198,13 @@ function openProfile(id) {
     const actions = mk('div', 'quick');
     actions.append(act('chats', 'Чат', () => openChat(id)), act('phone', 'Звонок', () => callWith(id, false)), act('video', 'Видео', () => callWith(id, true)),
       act('more', 'Ещё', (e) => contactMenu(id, e.clientX, e.clientY)));
+    const info = contacts[id].info || {}, facts = [['О себе', info.bio], ['Город', info.city], ['День рождения', info.birth]].filter((f) => f[1]);
+    const about = facts.length ? card(...facts.map(([t, v]) => row(badgeIcon('profile', 'soft'), v, t, null))) : null;
+    const devs = devsOf(id), devCard = card(...devs.map((dev) => {
+      const e = (contacts[id].devs || []).find((d) => d.id === dev);
+      return row(badgeIcon(e?.kind === 'pc' ? 'video' : 'phone', 'soft'), (e?.label || 'Устройство') + (devConn(dev) ? ' · в сети' : ''), 'ключ: ' + dev, () => copyText(dev).then(() => toast('Ключ скопирован')));
+    }));
+    const devTitle = mk('h3'); devTitle.textContent = devs.length > 1 ? 'Устройства' : 'Устройство';
     const seg = mk('div', 'segments');
     for (const [k, t] of [['media', 'Фото и видео'], ['files', 'Файлы'], ['voice', 'Голосовые']]) { const b = button(t, () => { kind = k; self.redraw(); }); b.classList.toggle('sel', k === kind); seg.append(b); }
     const files = contacts[id].log.filter((m) => m.fname && m.path && !m.xfer).reverse();
@@ -212,7 +220,7 @@ function openProfile(id) {
       } else if (kind === 'files') shared.append(row(badgeIcon('file', 'soft'), m.fname, shortTime(m.time), () => openViewer(id, m)));
       else shared.append(row(badgeIcon('mic', 'soft'), m.out ? 'Вы' : nameOf(id), shortTime(m.time), () => openChat(id, m.mid)));
     }
-    body.replaceChildren(top, actions, seg, pick.length ? shared : empty(kind === 'voice' ? 'mic' : kind === 'files' ? 'file' : 'gallery', 'Пока ничего нет', 'Здесь появится всё, чем вы обменялись.'));
+    body.replaceChildren(top, actions, ...(about ? [about] : []), devTitle, devCard, seg, pick.length ? shared : empty(kind === 'voice' ? 'mic' : kind === 'files' ? 'file' : 'gallery', 'Пока ничего нет', 'Здесь появится всё, чем вы обменялись.'));
   }).live = true;
 }
 ava.addEventListener('click', () => current && openProfile(current));
@@ -281,10 +289,25 @@ renderContacts = function () {
 // ---------- вложения и камера ----------
 const media = mk('input'); media.type = 'file'; media.id = 'media'; media.accept = 'image/*,video/*'; media.multiple = true; media.hidden = true;
 document.body.append(media);
+const audioPick = mk('input'); audioPick.type = 'file'; audioPick.accept = 'audio/*'; audioPick.multiple = true; audioPick.hidden = true;
+document.body.append(audioPick);
+audioPick.onchange = () => { if (current) { accept(current); for (const f of audioPick.files) offerFile(current, f); } audioPick.value = ''; };
+// визитка: код собеседника уходит обычным сообщением, получатель может добавить его по коду
+function pickContactCard() {
+  const to = current, people = Object.keys(contacts).filter((k) => !contacts[k].pending && k !== to);
+  if (!people.length) return toast('Других контактов пока нет');
+  openMenu(0, 0, [mk('div', 'menu-title', 'Чей контакт отправить'), ...people.map((k) => ({ text: nameOf(k), run: () => { accept(to); sendText(to, '👤 Контакт: ' + nameOf(k) + '\nКод: ' + k); } }))]);
+}
+// своё избранное можно пересылать из сумки вложений
+function pickStarred() {
+  const to = current, items = allMessages().filter(({ m }) => m.star && !m.fname).sort((a, b) => b.m.time - a.m.time).slice(0, 12);
+  if (!items.length) return toast('В избранном нет текстовых сообщений');
+  openMenu(0, 0, [mk('div', 'menu-title', 'Из избранного'), ...items.map(({ m }) => ({ text: m.text.slice(0, 40), run: () => { accept(to); sendText(to, m.text, { fwd: true }); } }))]);
+}
 media.onchange = () => { if (current) { accept(current); for (const f of media.files) offerFile(current, f); } media.value = ''; };
 $('btnFile').onclick = () => {
   const grid = mk('div', 'attach');
-  for (const [icon, text, run] of [['gallery', 'Фото и видео', () => media.click()], ['camera', 'Камера', openCamera], ['file', 'Файл', () => $('file').click()], ['mic', 'Голосовое', toggleVoice]]) {
+  for (const [icon, text, run] of [['gallery', 'Фото и видео', () => media.click()], ['camera', 'Камера', openCamera], ['file', 'Файл', () => $('file').click()], ['music', 'Музыка', () => audioPick.click()], ['contacts', 'Контакт', pickContactCard], ['star', 'Избранное', pickStarred]]) {
     const b = mk('button', '', `<i>${svgOf(icon)}</i><small>${text}</small>`); b.type = 'button'; b.onclick = () => { closeMenu(); run(); }; grid.append(b);
   }
   openMenu(0, 0, [grid]);

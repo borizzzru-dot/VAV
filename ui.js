@@ -20,8 +20,18 @@ const menuOutside = (e) => { if (menu && !menu.contains(e.target)) closeMenu(); 
 const menuEscape = (e) => e.key === 'Escape' && closeMenu();
 
 // ---------- меню контакта ----------
+// у человека несколько устройств: можно выбрать, на какое писать
+const deviceItems = (id) => {
+  const list = devsOf(id); if (list.length < 2) return [];
+  const x = contacts[id], name = (dev) => { const d = (x.devs || []).find((e) => e.id === dev); return (d?.kind === 'phone' ? '📱 ' : '💻 ') + (d?.label || 'Устройство') + (devConn(dev) ? '' : ' (не в сети)'); };
+  return [{ text: (x.pref ? '' : '✔ ') + 'Автоматически (где писал последним)', run: () => { delete x.pref; save(); renderHeader(); } },
+    ...list.map((dev) => ({ text: (x.pref === dev ? '✔ ' : '') + 'Писать на ' + name(dev), run: () => { x.pref = dev; save(); renderHeader(); } }))];
+};
+
 function contactMenu(id, x, y) {
   openMenu(x, y, [
+    ...deviceItems(id),
+    { text: '👁 Профиль', run: () => openPeerProfile(id) },
     { text: '🔄 Переподключить', run: () => reconnect(id) },
     { text: '✏️ Переименовать', run: () => renameContact(id) },
     { text: '📋 Копировать код', run: () => copyText(id).then(() => toast('Код скопирован')) },

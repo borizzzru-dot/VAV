@@ -12,6 +12,17 @@ const DEFAULTS = {
   relay: false, server: '', turn: '', turnUser: '', turnPass: ''
 };
 let cfg, myId, contacts, blocked, hasPassword = false;
+// У одного человека может быть несколько устройств: «контакт» один, а у него список устройств.
+// Любой код устройства ведёт к тому же контакту (contacts[код устройства] даёт запись контакта).
+const alias = {};
+const canon = (id) => alias[id] || id;
+function reindex() {
+  for (const k of Object.keys(alias)) delete alias[k];
+  const raw = contactsRaw;
+  for (const [k, c] of Object.entries(raw)) for (const d of c.devs || []) if (d.id !== k && !raw[d.id]) alias[d.id] = k;
+}
+let contactsRaw = {};
+const wrapContacts = (raw) => { contactsRaw = raw; reindex(); return new Proxy(raw, { get: (t, k) => (k in t ? t[k] : typeof k === 'string' && alias[k] ? t[alias[k]] : undefined), has: (t, k) => k in t || (typeof k === 'string' && k in alias) }); };
 const conns = {}, unread = {}, incoming = {}, outgoing = {}, typingAt = {}, replied = {}, sentFiles = {}, sendChain = {};
 let composing = null;
 let peer, current = null;
@@ -33,10 +44,10 @@ function flush() {
   clearTimeout(saveTimer); saveTimer = null;
   if (!native.save(serialize())) toast('Не удалось сохранить данные на диск');
 }
-function save() { saveTimer ||= setTimeout(flush, 250); }
+function save() { reindex(); saveTimer ||= setTimeout(flush, 250); }
 window.addEventListener('beforeunload', flush);
 function apply(data) {
-  cfg = { ...DEFAULTS, ...data.cfg }; myId = data.id || newId(); contacts = data.contacts || {}; blocked = data.blocked || [];
+  cfg = { ...DEFAULTS, ...data.cfg }; myId = data.id || newId(); contacts = wrapContacts(data.contacts || {}); blocked = data.blocked || [];
   // временные ссылки и проценты прошлого запуска больше не действуют
   for (const c of Object.values(contacts)) for (const m of c.log || []) { if (m.url?.startsWith('blob:')) delete m.url; delete m.pct; }
   for (const c of Object.values(contacts)) {
@@ -78,7 +89,18 @@ function ask(title, value, type = 'text') {
   });
 }
 const nameOf = (id) => contacts[id]?.alias || contacts[id]?.name || id;
-const openConn = (id) => [...(conns[id] || [])].reverse().find((c) => c.open);
+const devConn = (dev) => [...(conns[dev] || [])].reverse().find((c) => c.open);
+const devsOf = (id) => { const p = canon(id); return [p, ...(contactsRaw[p]?.devs || []).map((d) => d.id).filter((x) => x !== p)]; };
+const lastDev = {}; // с какого устройства человека пришло последнее сообщение
+// выбор устройства собеседника: то, что в звонке → выбранное вручную → писавшее последним → любое на связи
+function openConn(id) {
+  const p = canon(id), x = contactsRaw[p];
+  const list = devsOf(p);
+  if (list.length === 1) return devConn(list[0]);
+  const want = [call && canon(call.id) === p && call.dev, x?.pref, lastDev[p]];
+  for (const dev of want) if (dev && list.includes(dev) && devConn(dev)) return devConn(dev);
+  return list.map(devConn).filter(Boolean).sort((a, b) => b.seen - a.seen)[0];
+}
 const isOnline = (id) => !!openConn(id);
 function send(id, msg) { const c = openConn(id); if (c) c.send(msg); return !!c; }
 const goodAvatar = (s) => typeof s === 'string' && s.length < 60000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
@@ -122,10 +144,11 @@ function peerOptions() {
   return opt;
 }
 function setNet(text, cls) { $('netState').textContent = text; $('netState').className = 'state ' + cls; log(text); }
-const autoContacts = () => Object.keys(contacts).filter((id) => !contacts[id].pending);
+const autoContacts = () => [...new Set([...Object.keys(contacts).filter((id) => !contacts[id].pending).flatMap(devsOf), ...(cfg.devs || []).map((d) => d.id).filter((id) => id !== myId)])];
 let starting = 0;
 async function startPeer() {
   const run = ++starting, own = parseConn(cfg.conn);
+  if (typeof ensureAccount === 'function') await ensureAccount();
   await native.pin(own?.h || '', own?.f || '');
   if (run !== starting) return;
   const p = peer = new peerjs.Peer(myId, peerOptions());
@@ -144,40 +167,44 @@ function restartPeer() {
   renderContacts(); return startPeer();
 }
 function connect(id) {
-  if (!peer?.open || openConn(id) || blocked.includes(id)) return;
+  if (!peer?.open || devConn(id) || blocked.includes(canon(id))) return;
   if ((conns[id] || []).some((c) => Date.now() - c.born < 8000)) return;
   wire(peer.connect(id, { reliable: true }));
 }
 async function reconnect(id) {
   toast('Переподключаю…');
-  (conns[id] || []).forEach((c) => c.close()); delete conns[id];
+  for (const dev of devsOf(id)) { (conns[dev] || []).forEach((c) => c.close()); delete conns[dev]; }
   if (!peer || peer.destroyed) await startPeer();
   else if (peer.disconnected) peer.reconnect();
   renderContacts(); renderHeader();
   setTimeout(() => connect(id), 500);
   setTimeout(() => toast(isOnline(id) ? 'Подключено: ' + nameOf(id) : 'Пока не удалось: собеседник не отвечает'), 9000);
 }
-const hello = (id) => send(id, { t: 'hello', name: cfg.name, avatar: cfg.avatar });
+const helloMsg = () => ({ t: 'hello', name: cfg.name, avatar: cfg.avatar, info: myInfo(), acc: cfg.acc?.pub, devs: cfg.devs });
+// профиль уходит на все устройства собеседника
+const hello = (id) => { for (const dev of devsOf(id)) devConn(dev)?.send(helloMsg()); };
 function drop(id, c) {
   conns[id] = (conns[id] || []).filter((x) => x !== c);
-  if (!openConn(id)) log('Соединение с ' + nameOf(id) + ' закрыто');
+  if (!devConn(id)) log('Соединение с ' + nameOf(id) + ' закрыто');
   renderContacts(); renderHeader();
 }
 function wire(c) {
   const id = c.peer;
-  if (blocked.includes(id)) { c.on('open', () => c.close()); return; }
+  if (blocked.includes(canon(id))) { c.on('open', () => c.close()); return; }
   c.born = c.seen = Date.now();
   (conns[id] ||= []).push(c);
   c.on('open', () => {
     log('Соединение с ' + nameOf(id) + ' установлено');
     c.seen = Date.now();
-    hello(id); renderContacts(); renderHeader(); flushOutbox(id);
+    if (c.linking) return; // привязка нового устройства: лишнего не отправляем
+    if (ownDev(id)) return c.send(acctMsg()); // своё устройство: общий профиль и список устройств
+    c.send(helloMsg()); renderContacts(); renderHeader(); flushOutbox(id);
     onPeerOnline(id);
   });
   c.on('data', (d) => {
     c.seen = Date.now();
     if (d?.t === 'ping') { c.pinged = true; return; }
-    c.queue = (c.queue || Promise.resolve()).then(() => onData(id, d)).catch((e) => console.error(e));
+    c.queue = (c.queue || Promise.resolve()).then(() => dispatch(id, d)).catch((e) => console.error(e));
   });
   const gone = () => drop(id, c);
   c.on('close', gone); c.on('error', gone);
@@ -282,19 +309,29 @@ function markRead(id) {
 }
 window.addEventListener('focus', () => markRead(current));
 
+// первое звено: привязка устройств и обмен между своими устройствами идут мимо контактов
+let originDev = '';
+const USER_MSG = ['msg', 'invite', 'file'];
+async function dispatch(dev, d) {
+  if (!d || typeof d.t !== 'string') return;
+  if (d.t === 'link') return onLink(dev, d);
+  if (linkWait?.peer === dev) return d.t === 'linked' ? onLinked(d) : undefined;
+  if (ownDev(dev)) return d.t === 'acct' ? applyAcct(d) : undefined;
+  const id = canon(dev);
+  if (USER_MSG.includes(d.t)) lastDev[id] = dev;
+  originDev = dev;
+  return onData(id, d);
+}
 async function onData(id, d) {
-  if (!d || typeof d.t !== 'string' || blocked.includes(id)) return;
+  if (blocked.includes(id)) return;
   const c = contacts[id];
-  if (d.t === 'hello') {
-    const x = ensureContact(id);
-    x.name = String(d.name || '').slice(0, 40); x.avatar = goodAvatar(d.avatar) ? d.avatar : '';
-    save(); renderContacts(); renderHeader();
-  } else if (d.t === 'msg') {
+  if (d.t === 'hello') await onHello(originDev, d);
+  else if (d.t === 'msg') {
     const x = ensureContact(id), mid = String(d.mid || newId()).slice(0, 40);
     send(id, { t: 'ack', mids: [mid] });
     if (x.log.some((m) => !m.out && m.mid === mid)) return;
     typingAt[id] = 0;
-    addLog(id, { mid, text: String(d.text).slice(0, 4000), fwd: !!d.fwd, reply: d.reply ? { mid: String(d.reply.mid).slice(0, 40), text: String(d.reply.text).slice(0, 120) } : undefined }); notify(nameOf(id), 'Новое сообщение'); markRead(id);
+    addLog(id, { mid, dv: deviceKind(originDev), text: String(d.text).slice(0, 4000), fwd: !!d.fwd, reply: d.reply ? { mid: String(d.reply.mid).slice(0, 40), text: String(d.reply.text).slice(0, 120) } : undefined }); notify(nameOf(id), 'Новое сообщение'); markRead(id);
     if (cfg.autoReplyOn && cfg.autoReply && !d.auto && !x.pending && Date.now() - (replied[id] || 0) > 3600e3) { replied[id] = Date.now(); sendText(id, cfg.autoReply, { auto: true }); }
   } else if (d.t === 'ack' && c && Array.isArray(d.mids)) {
     for (const m of c.log) if (m.out && d.mids.includes(m.mid) && m.status !== 'read') m.status = d.read ? 'read' : 'delivered';
@@ -376,7 +413,7 @@ async function onFileOffer(id, d) {
   if (before?.path) return send(id, { t: 'file-done', fid });
   const name = String(d.name).slice(0, 200);
   const title = `${/^voice-[\d-]+\.weba$/.test(name) ? '🎤 Голосовое' : '📎 ' + name} · ${size(d.size)}`;
-  const entry = before || addLog(id, { mid: fid, fname: name, text: title });
+  const entry = before || addLog(id, { mid: fid, fname: name, text: title, dv: deviceKind(originDev) });
   Object.assign(entry, { text: title, offer: fid, size: d.size, kind: kindOf(name), thumb: goodThumb(d.thumb) ? d.thumb : undefined, dur: Number(d.dur) > 0 ? Number(d.dur) : undefined });
   incoming[id + fid] = { name, size: d.size, got: 0, entry, base: title, at: Date.now() };
   refresh(id);
@@ -481,7 +518,8 @@ function select(id) {
 function renderHeader() {
   if (!current || !contacts[current]) return;
   $('peerName').textContent = nameOf(current);
-  $('peerState').textContent = (isOnline(current) ? 'в сети' : 'не в сети') + ' • ' + current;
+  const devs = devsOf(current), live = devs.filter((d) => devConn(d)).map(deviceKind);
+  $('peerState').textContent = (isOnline(current) ? 'в сети' : 'не в сети') + (devs.length > 1 ? ' • ' + (live.length ? live.map(kindName).join(', ') : `устройств: ${devs.length}`) : ' • ' + current);
   $('request').hidden = !contacts[current].pending;
 }
 function renderTyping() { $('typing').textContent = current && Date.now() - (typingAt[current] || 0) < 3500 ? nameOf(current) + ' печатает…' : ''; }
@@ -520,7 +558,7 @@ function renderMessages() {
     const state = statusOf(id, m);
     if (state === 'failed') d.append(failedRow(id, m));
     // время — только у последнего сообщения группы
-    const marks = [last ? new Date(m.time).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' }) : '', m.fwd ? 'переслано' : '', m.edited ? 'изменено' : '', m.auto ? 'автоответ' : ''].filter(Boolean).join(' · ');
+    const marks = [last ? new Date(m.time).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' }) : '', m.dv && (contacts[id].devs || []).length > 1 ? kindName(m.dv).toLowerCase() : '', m.fwd ? 'переслано' : '', m.edited ? 'изменено' : '', m.auto ? 'автоответ' : ''].filter(Boolean).join(' · ');
     const icon = STATUS[state] && (last || state !== 'delivered' && state !== 'read' || next?.status !== m.status);
     if (marks || icon) {
       const t = document.createElement('time'); t.textContent = marks;
@@ -538,9 +576,10 @@ function renderMessages() {
   paintDown();
 }
 function removeContact(id) {
-  if (call?.id === id) endCall(true);
-  dropTransfers(id); (conns[id] || []).forEach((c) => c.close()); delete conns[id];
-  delete contacts[id]; save();
+  id = canon(id);
+  if (call && canon(call.id) === id) endCall(true);
+  dropTransfers(id); for (const dev of devsOf(id)) { (conns[dev] || []).forEach((c) => c.close()); delete conns[dev]; }
+  delete contactsRaw[id]; save();
   dockChat();
   current = null; $('chat').hidden = true; $('empty').hidden = false; renderContacts();
 }

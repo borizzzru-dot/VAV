@@ -262,6 +262,18 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     step('кэш после очистки: ' + r.size + ' байт, освобождено ' + r.freed);
   });
 
+  await check('меню скрепки без голосового, у аккаунта есть ключи', async () => {
+    await phoneDo(() => { select(Object.keys(contacts)[0]); $('btnFile').click(); }); await sleep(800); await shot('19-attach');
+    const names = await phoneDo(() => [...document.querySelectorAll('.attach button small')].map((x) => x.textContent));
+    if (names.length !== 6 || names.includes('Голосовое')) throw new Error(JSON.stringify(names));
+    await phoneDo(() => closeMenu());
+    const acc = await phoneDo(() => !!cfg.acc?.pub && cfg.devs.some((d) => d.id === myId && d.kind === 'phone'));
+    if (!acc) throw new Error('нет аккаунта');
+    await phoneDo(() => { openProfileEdit(); }); await sleep(800); await shot('20-profile-edit');
+    await phoneDo(() => { $('peBio').value = 'проверка'; $('peYes').click(); });
+    if ((await phoneDo(() => cfg.bio)) !== 'проверка') throw new Error('«Изменить» не сохранил');
+  });
+
   console.log('ошибки страницы:', JSON.stringify(errs, null, 1));
   fs.writeFileSync(OUT + '/logcat.txt', adb('logcat', '-d', '-t', '1500', '*:W'));
   await app.close(); turn.kill();

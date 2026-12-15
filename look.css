@@ -1,0 +1,59 @@
+/* ===== темы и стили на компьютере ===== */
+:root{--r-s:12px;--r-m:18px;--r-l:24px;--ease:cubic-bezier(.2,.8,.2,1);--shadow:0 1px 2px #1b223010,0 8px 24px #1b223012}
+:root[data-theme=dark]{--shadow:0 1px 2px #0005,0 10px 28px #0006}
+:root[data-skin] aside,:root[data-skin] header{background:var(--bar)}
+:root[data-skin] aside{background:var(--side)}
+:root[data-skin] .msg{background:var(--in);border-radius:var(--radius,16px) var(--radius,16px) var(--radius,16px) 4px;box-shadow:0 1px 2px #1b223016}
+:root[data-skin] .msg.out{background:var(--out);color:var(--out-t);border-radius:var(--radius,16px) var(--radius,16px) 4px var(--radius,16px)}
+:root[data-skin] .msg a{color:var(--link)}
+:root[data-skin] .me{background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 18%,var(--side)),var(--side) 80%);border:1px solid var(--line)}
+:root[data-skin] #chat header{border-bottom-color:var(--line)}
+:root[data-skin] #sendForm{border-top:1px solid var(--line)}
+:root[data-skin] #contacts li.sel,:root[data-skin] #contacts li:hover{background:var(--card)}
+:root[data-skin] .ava{border-radius:38%}
+.profile-btns{display:flex;gap:6px;margin-top:8px}
+.profile-btns button{flex:1;padding:5px 8px;font-size:12px}
+#profEdit textarea,#peerProfile textarea{width:100%;display:block;margin-top:4px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;resize:vertical}
+#ppBody p{margin:6px 0}#ppBody h3{margin:12px 0 4px;color:var(--accent);font-size:13px}
+#devList{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.dev{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;background:var(--card)}
+.dev>div{flex:1;min-width:0}.dev small{display:block;color:var(--mute);overflow-wrap:anywhere}
+#devCodeOut{white-space:pre-wrap;font:13px Consolas,monospace;margin:8px 0;user-select:all}
+/* выбор темы */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.themes button{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:var(--r-m);border:2px solid var(--line);background:var(--side);font-size:12px;line-height:1.2}
+.themes button.sel{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.dots button{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.chips.dots button.sel{border-color:var(--text)}
+#lookBox h3{margin:12px 0 6px;font-size:13px;color:var(--accent)}
+.sample{display:block;position:relative;height:64px;border-radius:var(--r-s);overflow:hidden;background:var(--p-bg);border:1px solid var(--p-line)}
+.sample::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:var(--p-bar);border-bottom:1px solid var(--p-line)}
+.sample u{position:absolute;left:8px;top:20px;width:46%;height:13px;border-radius:7px;background:var(--p-in);box-shadow:0 1px 2px #0002}
+.sample u+u{left:auto;right:8px;top:38px;width:52%;background:var(--p-out)}
+.sample s{position:absolute;right:7px;bottom:5px;width:9px;height:9px;border-radius:40%;background:var(--p-accent)}
+.sample.auto{background:linear-gradient(115deg,#f5f2ea 49.5%,#0f1720 50.5%);--p-bar:transparent;--p-line:#8884;--p-in:#fff8;--p-out:#ff7a4588;--p-accent:#ff7a45}
+.sample.glass{background:radial-gradient(60% 80% at 20% 20%,#cfe6ff,transparent),radial-gradient(60% 80% at 85% 30%,#e6d8ff,transparent),radial-gradient(70% 80% at 50% 100%,#ffe9d6,transparent),#eef1f8}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:reveal .45s var(--ease)}
+@keyframes reveal{from{clip-path:circle(0 at var(--tx,50%) var(--ty,50%))}to{clip-path:circle(150% at var(--tx,50%) var(--ty,50%))}}
+/* Liquid Glass */
+:root[data-skin=liquid]{--shadow:0 1px 1px #fff inset,0 10px 30px #4b57a01f;--glass:linear-gradient(150deg,#ffffffc4,#ffffff70 42%,#f4f0ff8c);--edge:#ffffffe6}
+[data-skin=liquid] body{background:radial-gradient(28% 30% at 25% 25%,#bfe3ff,transparent 70%),radial-gradient(26% 28% at 75% 30%,#dccbff,transparent 70%),radial-gradient(30% 30% at 45% 80%,#ffe6cf,transparent 70%),#eef1f8}
+[data-skin=liquid] aside,[data-skin=liquid] #chat header,[data-skin=liquid] #sendForm,[data-skin=liquid] .me,[data-skin=liquid] #compose{background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);border-color:var(--edge)}
+[data-skin=liquid] #chat,[data-skin=liquid] main{background:transparent}
+[data-skin=liquid] .msg{background:var(--glass);border:1px solid var(--edge);box-shadow:0 6px 18px #4b57a01a,0 1px 0 #fff inset}
+[data-skin=liquid] .msg.out{background:linear-gradient(150deg,#e4e8ffe6,#d3ddffb8 48%,#eadcffc7)}
+[data-skin=liquid] dialog{background:linear-gradient(160deg,#fffffff0,#f3f1fee6);backdrop-filter:blur(30px) saturate(1.8);border:1px solid var(--edge)}
+[data-skin=liquid] .accent{background:linear-gradient(145deg,#8a90f0,var(--accent) 55%,#7a5bc4);box-shadow:inset 0 1px 1px #ffffff99,0 6px 16px #5257c455}
+/* Geek Dark */
+:root[data-skin=geek]{--bad:#ff4747}
+[data-skin=geek] time,[data-skin=geek] .state,[data-skin=geek] .code span,[data-skin=geek] dialog h3{font-family:ui-monospace,Consolas,monospace}
+[data-skin=geek] .logo{font-family:ui-monospace,Consolas,monospace;letter-spacing:2px}
+[data-skin=geek] aside,[data-skin=geek] #chat header,[data-skin=geek] #sendForm{border-color:#d4373766}
+[data-skin=geek] .msg.out{border:1px solid #d4373755}
+[data-skin=geek] .msg{border-radius:12px}
+[data-skin=geek] .accent{box-shadow:0 0 14px #ff474755}
+[data-skin=geek] #contacts li.sel{box-shadow:inset 0 0 0 1px #d43737}
+:root[data-skin=arctic]{--shadow:none}
+[data-skin=arctic] .msg{box-shadow:none}
