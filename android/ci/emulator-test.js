@@ -119,6 +119,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     const hidden = () => phoneDo(() => document.body.classList.contains('barhidden'));
     try {
       adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0');
+      adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed'); // системную подсказку о полном экране человек закрывает один раз
       for (const [turnTo, name] of [[0, 'portrait'], [1, 'landscape']]) {
         adb('shell', 'settings', 'put', 'system', 'user_rotation', String(turnTo)); await sleep(3000);
         const before = await phoneDo(() => innerHeight);
@@ -128,7 +129,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
         if (s.h <= before) throw new Error(name + ': системные панели не убраны ' + [before, s.h]);
         if (Math.abs(s.peer.width - s.w) > 2 || Math.abs(s.peer.height - s.h) > 2) throw new Error(name + ': собеседник не во весь экран ' + JSON.stringify(s));
         const px = (v) => String(Math.round(v * s.dpr));
-        adb('shell', 'input', 'swipe', px(s.me.x + s.me.width / 2), px(s.me.y + s.me.height / 2), px(s.w * 0.3), px(s.h * 0.35), '900'); await sleep(1200);
+        adb('shell', 'input', 'swipe', px(s.me.x + s.me.width / 2), px(s.me.y + s.me.height / 2), px(s.w * (turnTo ? 0.75 : 0.3)), px(s.h * (turnTo ? 0.7 : 0.35)), '900'); await sleep(1200);
         const me = await phoneDo(() => $('myCamBox').getBoundingClientRect().toJSON());
         if (Math.abs(me.x - s.me.x) < 40 && Math.abs(me.y - s.me.y) < 40) throw new Error(name + ': камера не переместилась ' + JSON.stringify([s.me, me]));
         if (!(await hidden())) throw new Error(name + ': перенос переключил панель');
