@@ -3,6 +3,7 @@
 # Нужен VPS с Ubuntu 24.04 или Debian 12+ и белым IP-адресом.
 # Запуск:  sudo bash vav-server.sh            (IP определится сам)
 #          sudo bash vav-server.sh 1.2.3.4    (или указать вручную)
+#          VAV_PORT=8443 bash vav-server.sh   (если порт 443 занят другой программой)
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Запустите через sudo"; exit 1; }
 
@@ -13,6 +14,8 @@ apt-get install -y -qq coturn nodejs npm openssl curl iproute2 >/dev/null
 LOCAL_IP=$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<NF;i++) if($i=="src") print $(i+1)}')
 IP=${1:-$(curl -4 -fsS --max-time 10 https://api.ipify.org || echo "$LOCAL_IP")}
 DIR=/opt/vav
+PORT=${VAV_PORT:-443}
+if ss -ltn 2>/dev/null | awk '{print $4}' | grep -q ":$PORT\$" && ! systemctl is-active --quiet vav; then echo "Порт $PORT занят другой программой. Запустите так: VAV_PORT=8443 bash vav-server.sh"; exit 1; fi
 mkdir -p "$DIR"; cd "$DIR"
 
 # повторный запуск сохраняет прежние ключи, строка подключения не меняется
@@ -29,7 +32,7 @@ fi
 cat > server.js <<JS
 const fs = require('fs');
 const { PeerServer } = require('peer');
-PeerServer({ port: 443, host: '0.0.0.0', path: '/', key: '$KEY', allow_discovery: false,
+PeerServer({ port: $PORT, host: '0.0.0.0', path: '/', key: '$KEY', allow_discovery: false,
   ssl: { key: fs.readFileSync('$DIR/key.pem'), cert: fs.readFileSync('$DIR/cert.pem') } });
 JS
 
@@ -79,7 +82,7 @@ UNIT
 
 if [ -z "${VAV_NO_START:-}" ]; then
   if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then
-    ufw allow 443/tcp >/dev/null; ufw allow 3478 >/dev/null; ufw allow 49160:49300/udp >/dev/null
+    ufw allow $PORT/tcp >/dev/null; ufw allow 3478 >/dev/null; ufw allow 49160:49300/udp >/dev/null
   fi
   systemctl daemon-reload
   systemctl enable --now vav coturn >/dev/null 2>&1
@@ -90,11 +93,11 @@ if [ -z "${VAV_NO_START:-}" ]; then
 fi
 
 FP="sha256/$(openssl x509 -in cert.pem -outform DER | openssl dgst -sha256 -binary | base64)"
-CONN="VAV1:$(printf '{"h":"%s","p":443,"k":"%s","f":"%s","u":"%s","w":"%s","t":3478}' "$IP" "$KEY" "$FP" "$USER_" "$PASS" | base64 -w0)"
+CONN="VAV1:$(printf '{"h":"%s","p":%s,"k":"%s","f":"%s","u":"%s","w":"%s","t":3478}' "$IP" "$PORT" "$KEY" "$FP" "$USER_" "$PASS" | base64 -w0)"
 echo "$CONN" > connection.txt; chmod 600 connection.txt
 echo
 echo "Готово. Вставьте эту строку в VAV у ОБОИХ: Настройки → Сеть → Строка подключения"
 echo
 echo "$CONN"
 echo
-echo "Никому постороннему её не передавайте. Открытые порты: 443/tcp, 3478/tcp+udp, 49160-49300/udp."
+echo "Никому постороннему её не передавайте. Открытые порты: $PORT/tcp, 3478/tcp+udp, 49160-49300/udp."
