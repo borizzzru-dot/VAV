@@ -1,5 +1,7 @@
 package app.vav;
 
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import android.Manifest;
 import android.app.Activity;
 import android.app.KeyguardManager;
@@ -473,6 +475,37 @@ public class MainActivity extends Activity {
         try { startForegroundService(i); } catch (Exception ignored) { }
     }
 
+    private static long dirSize(File f) {
+        File[] files = f.listFiles();
+        if (files == null) return f.isFile() ? f.length() : 0;
+        long sum = 0;
+        for (File child : files) sum += dirSize(child);
+        return sum;
+    }
+
+    private static void delete(File f) {
+        File[] files = f.listFiles();
+        if (files != null) for (File child : files) delete(child);
+        f.delete();
+    }
+
+    /** Во весь экран на время видеозвонка: строка состояния и кнопки возвращаются свайпом от края. */
+    @SuppressWarnings("deprecation")
+    private void immersive(boolean on) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c == null) return;
+            if (on) {
+                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                c.hide(WindowInsets.Type.systemBars());
+            } else c.show(WindowInsets.Type.systemBars());
+        } else {
+            View decor = getWindow().getDecorView();
+            int full = View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+            decor.setSystemUiVisibility(on ? decor.getSystemUiVisibility() | full : decor.getSystemUiVisibility() & ~full);
+        }
+    }
+
     private void callState(boolean on, boolean video) {
         boolean changed = on != inCall || video != videoCall;
         inCall = on;
@@ -629,6 +662,20 @@ public class MainActivity extends Activity {
                     resolve(id, null);
                     break;
                 }
+                case "cacheSize": resolve(id, dirSize(getCacheDir())); break;
+                case "cacheClear": {
+                    long before = dirSize(getCacheDir());
+                    CountDownLatch cleared = new CountDownLatch(1);
+                    main.post(() -> { try { if (web != null) web.clearCache(true); } finally { cleared.countDown(); } });
+                    cleared.await(5, TimeUnit.SECONDS);
+                    // папку WebView чистит он сам; остальное — временные файлы, их можно удалить
+                    File[] files = getCacheDir().listFiles();
+                    if (files != null) for (File f : files)
+                        if (!f.getName().equals("WebView") && !(updater.busy && f.getName().equals("VAV.apk"))) delete(f);
+                    Thread.sleep(400);
+                    resolve(id, new JSONObject().put("freed", Math.max(0, before - dirSize(getCacheDir()))).put("size", dirSize(getCacheDir())));
+                    break;
+                }
                 case "updateCheck": resolve(id, updater.check(version())); break;
                 case "updateInstall": resolve(id, updater.install(MainActivity.this, pct -> run("window.vavProgress && vavProgress(" + pct + ")"))); break;
                 default: resolve(id, null);
@@ -689,6 +736,8 @@ public class MainActivity extends Activity {
                 catch (Exception ignored) { }
             });
         }
+
+        @JavascriptInterface public void immersive(boolean on) { main.post(() -> MainActivity.this.immersive(on)); }
 
         @JavascriptInterface public void textSize(int percent) {
             main.post(() -> { if (web != null) web.getSettings().setTextZoom(Math.max(80, Math.min(160, percent))); });

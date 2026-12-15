@@ -85,9 +85,20 @@ async function openSettings() {
   $('sTray').checked = p.tray; $('sHw').checked = p.hwAccel; $('sAutostart').checked = p.autostart; $('sDir').textContent = p.downloadDir;
   $('sZoomVal').textContent = cfg.zoom; $('sRing').value = $('sBg').value = '';
   paintAva($('sAva'), myId, cfg.name, draft.avatar); $('sAva').className = 'ava';
-  secState();
+  secState(); cacheState();
   $('settings').showModal(); showTab('profile');
 }
+const mbytes = (n) => (n < 1048576 ? Math.round(n / 1024) + ' КБ' : (n / 1048576).toFixed(1).replace('.', ',') + ' МБ');
+async function cacheState() { $('cacheInfo').textContent = 'Занято сейчас: ' + mbytes((await native.cacheSize()) || 0); }
+$('cacheClear').onclick = async () => {
+  $('cacheClear').disabled = true; $('cacheInfo').textContent = 'Очищаю…';
+  try {
+    const r = await native.cacheClear();
+    $('cacheInfo').textContent = 'Занято сейчас: ' + mbytes(r.size);
+    toast('Кэш очищен, освобождено ' + mbytes(r.freed));
+  } catch (e) { $('cacheInfo').textContent = 'Не удалось очистить кэш'; log('Кэш: ' + e.message); }
+  $('cacheClear').disabled = false;
+};
 async function saveSettings() {
   const turn = $('sTurn').value.trim();
   if (turn) {

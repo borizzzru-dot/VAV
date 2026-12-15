@@ -69,6 +69,8 @@ final class Updater {
         }
     }
 
+    volatile boolean busy; // пока идёт загрузка, очистка кэша не трогает файл
+
     synchronized JSONObject install(Context context, Progress progress) throws Exception {
         if (asset == null) return new JSONObject().put("error", "Сначала проверьте обновления.");
         if (!context.getPackageManager().canRequestPackageInstalls()) {
@@ -77,6 +79,7 @@ final class Updater {
             return new JSONObject().put("error", "Разрешите VAV устанавливать обновления и нажмите кнопку ещё раз.");
         }
         File file = new File(context.getCacheDir(), ASSET);
+        busy = true;
         try {
             String url = asset.getString("browser_download_url");
             if (!url.startsWith("https://github.com/")) return new JSONObject().put("error", "Неожиданный адрес файла.");
@@ -119,6 +122,7 @@ final class Updater {
         } catch (java.io.IOException e) {
             return new JSONObject().put("error", "Не удалось скачать или сохранить файл.");
         } finally {
+            busy = false;
             file.delete();
         }
     }

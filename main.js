@@ -158,6 +158,26 @@ app.whenReady().then(() => {
     if (pick.audio && process.platform === 'win32') res.audio = 'loopback';
     cb(res);
   });
+  // кэш — только то, что программа создаст заново; переписка, контакты и файлы лежат отдельно
+  const dirSize = (p) => {
+    try {
+      const st = fs.lstatSync(p);
+      return st.isDirectory() ? fs.readdirSync(p).reduce((n, f) => n + dirSize(path.join(p, f)), 0) : st.size;
+    } catch { return 0; }
+  };
+  // кэш видеокарты не считаем: пока программа открыта, его файлы заняты
+  const cacheSize = () => ['Cache', 'Code Cache'].reduce((n, d) => n + dirSize(path.join(app.getPath('userData'), d)), 0);
+  ipcMain.handle('cache-size', () => cacheSize());
+  ipcMain.handle('cache-clear', async () => {
+    const before = cacheSize(), s = session.defaultSession;
+    await s.clearCache();
+    await s.clearCodeCaches({});
+    await s.clearStorageData({ storages: ['shadercache', 'cachestorage'] });
+    for (const f of fs.readdirSync(app.getPath('temp'))) if (/^vav-update-\d+\.cmd$/.test(f)) fs.rmSync(path.join(app.getPath('temp'), f), { force: true });
+    const size = cacheSize();
+    return { size, freed: Math.max(0, before - size) };
+  });
+
   ipcMain.handle('sources', async () => {
     for (let i = 0; i < 4; i++) {
       listed = await desktopCapturer.getSources({ types: ['screen', 'window'], thumbnailSize: { width: 320, height: 180 } });

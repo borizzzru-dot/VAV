@@ -52,6 +52,8 @@
     updateInstall: () => Promise.race([call('updateInstall'), new Promise((r) => (installDone = r))]),
     updateOpen: async (which) => A.openUrl(which),
     onUpdateProgress: (fn) => (progress = fn),
+    cacheSize: () => call('cacheSize'),
+    cacheClear: () => call('cacheClear'),
     android: A
   };
 

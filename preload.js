@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('native', {
   fileCreate: call('fs-create'), fileWrite: call('fs-write'), fileClose: call('fs-close'), fileAbort: call('fs-abort'), fileShow: call('fs-show'),
   fileRead: call('fs-read'), copyImage: call('copy-image'), pin: call('pin'),
   prefs: call('prefs-get'), setPrefs: call('prefs-set'), pickDir: call('pick-dir'),
+  cacheSize: call('cache-size'), cacheClear: call('cache-clear'),
   attention: (mode) => ipcRenderer.send('attention', mode),
   zoom: (f) => webFrame.setZoomFactor(f),
   version: call('upd-version'), updateCheck: call('upd-check'), updateInstall: call('upd-install'), updateOpen: call('upd-open'),

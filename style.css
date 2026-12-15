@@ -116,6 +116,9 @@ body.incall #empty{display:none}
 #updNotes{white-space:pre-wrap}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px;container-type:inline-size}
 .grp{display:flex;gap:6px;flex-wrap:wrap}.grp.left{justify-content:flex-end}.grp.right{justify-content:flex-start}
+/* кнопка завершения — у правого края, остальные по центру */
+.bar{grid-template-columns:1fr auto auto 1fr}
+.bar>*{grid-row:1}.bar>.grp.left{grid-column:2}.bar>.grp.right{grid-column:3}.bar>.end{grid-column:4;justify-self:end}
 #cFull{margin-left:auto}
 .bar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:50px;padding:8px 8px 5px;border-radius:14px}
 .bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -244,3 +247,14 @@ body.callmini #miniInfo{display:block;align-self:center}
 body.callmini .bar button{padding:8px}
 @container (max-width:900px){.bar small{display:none}.bar button{min-width:40px;padding:7px 6px}.grp{gap:4px}}
 @container (max-width:660px){.bar{padding:8px 4px;gap:4px}.grp{gap:2px;flex-wrap:nowrap}.bar button{min-width:0;padding:6px 4px}.bar button.end{min-width:46px;padding:6px}.bar svg{width:20px;height:20px}.bar button.end svg{width:26px;height:26px}}
+
+/* панель звонка спрятана: видео на всю область */
+#call{overflow:hidden}
+#call .bar{transition:margin-bottom .25s ease,transform .25s ease,opacity .25s ease}
+body.barhidden #call .bar{margin-bottom:calc(-1 * var(--barh, 90px));transform:translateY(100%);opacity:0;pointer-events:none}
+body.barhidden .info,body.barhidden .who-tag,body.barhidden .unspot{opacity:0;pointer-events:none}
+#myCamBox{touch-action:none;user-select:none}
+body.barhidden:not(.mobile) #tiles{display:block;padding:0}
+body.barhidden:not(.mobile) .tile{position:absolute;width:22%;min-width:140px;max-width:280px;aspect-ratio:16/9;right:12px;top:52px;z-index:2;box-shadow:0 6px 24px #000a;cursor:pointer}
+body.barhidden:not(.mobile) #myCamBox{top:auto;bottom:12px;cursor:grab}
+body.barhidden:not(.mobile) .tile.full{position:absolute;inset:0;width:auto;height:auto;max-width:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:#000;z-index:0;cursor:default}

@@ -108,6 +108,40 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     await pc.waitForFunction(() => rCam.videoWidth > 0, null, { timeout: 30000 });
     await sleep(2000); await shot('04-video');
   });
+  await check('панель тапом, во весь экран, перенос своей камеры, поворот', async () => {
+    const tap = async () => {
+      const [w, h] = await phoneDo(() => [innerWidth, innerHeight]).then(async () => {
+        const m = /(\d+)x(\d+)\s*$/.exec(adb('shell', 'wm', 'size').trim()), land = await phoneDo(() => innerWidth > innerHeight);
+        const a = Number(m[1]), b = Number(m[2]); return land ? [Math.max(a, b), Math.min(a, b)] : [Math.min(a, b), Math.max(a, b)];
+      });
+      adb('shell', 'input', 'tap', String(Math.round(w / 2)), String(Math.round(h * 0.45))); await sleep(1800);
+    };
+    const hidden = () => phoneDo(() => document.body.classList.contains('barhidden'));
+    try {
+      adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0');
+      for (const [turnTo, name] of [[0, 'portrait'], [1, 'landscape']]) {
+        adb('shell', 'settings', 'put', 'system', 'user_rotation', String(turnTo)); await sleep(3000);
+        const before = await phoneDo(() => innerHeight);
+        await tap();
+        if (!(await hidden())) throw new Error(name + ': тап не спрятал панель');
+        const s = await phoneDo(() => ({ h: innerHeight, w: innerWidth, dpr: devicePixelRatio, peer: $('rCamBox').getBoundingClientRect().toJSON(), me: $('myCamBox').getBoundingClientRect().toJSON() }));
+        if (s.h <= before) throw new Error(name + ': системные панели не убраны ' + [before, s.h]);
+        if (Math.abs(s.peer.width - s.w) > 2 || Math.abs(s.peer.height - s.h) > 2) throw new Error(name + ': собеседник не во весь экран ' + JSON.stringify(s));
+        const px = (v) => String(Math.round(v * s.dpr));
+        adb('shell', 'input', 'swipe', px(s.me.x + s.me.width / 2), px(s.me.y + s.me.height / 2), px(s.w * 0.3), px(s.h * 0.35), '900'); await sleep(1200);
+        const me = await phoneDo(() => $('myCamBox').getBoundingClientRect().toJSON());
+        if (Math.abs(me.x - s.me.x) < 40 && Math.abs(me.y - s.me.y) < 40) throw new Error(name + ': камера не переместилась ' + JSON.stringify([s.me, me]));
+        if (!(await hidden())) throw new Error(name + ': перенос переключил панель');
+        await shot('04-full-' + name);
+        await tap();
+        if (await hidden()) throw new Error(name + ': панель не вернулась');
+      }
+      await tap(); adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); await sleep(1500);
+      if (await hidden() || await phoneDo(() => !call || document.body.classList.contains('callmini'))) throw new Error('«Назад» не вернул панель');
+    } finally {
+      adb('shell', 'settings', 'put', 'system', 'user_rotation', '0'); await sleep(2500);
+    }
+  });
   await check('смена камеры во время звонка', async () => {
     await phoneDo(() => flipCam());
     await until(() => call.cam?.readyState === 'live' && !call.busy, null, 20000);
@@ -216,6 +250,15 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     await sleep(5000); await shot('18-camera');
     if (!(await phoneDo(() => document.querySelector('.shoot video')?.videoWidth > 0))) throw new Error('нет картинки');
     await phoneDo(() => closeScreens());
+  });
+
+  await check('очистка кэша не трогает переписку и файлы', async () => {
+    const before = await phoneDo(() => [Object.keys(contacts).length, Object.values(contacts)[0].log.length]);
+    const r = await phoneDo(() => native.cacheClear());
+    if (!(r && r.size >= 0 && r.freed >= 0)) throw new Error(JSON.stringify(r));
+    const after = await phoneDo(async () => [Object.keys(contacts).length, Object.values(contacts)[0].log.length, (await native.fileRead(Object.values(contacts)[0].log.find((m) => m.fname === 'отчёт.bin').path))?.length]);
+    if (after[0] !== before[0] || after[1] !== before[1] || after[2] !== 2e6) throw new Error(JSON.stringify([before, after]));
+    step('кэш после очистки: ' + r.size + ' байт, освобождено ' + r.freed);
   });
 
   console.log('ошибки страницы:', JSON.stringify(errs, null, 1));

@@ -219,3 +219,6 @@ body.pip .bar,body.pip .info,body.pip .flags,body.pip .tile:not(.big),body.pip #
   .mobile .bar small{display:none}
   .mobile .tile:not(.big){width:18vw;aspect-ratio:4/3;top:10px}
 }
+
+/* панель спрятана на телефоне: имя и время убираются, своё окошко остаётся */
+body.mobile.barhidden #call{background:#000}

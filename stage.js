@@ -16,7 +16,9 @@ function placeTiles() {
   const box = $('tiles');
   box.classList.toggle('spot', !!spot);
   box.dataset.count = shown.length;
-  for (const k of Object.keys(TILES)) $(TILES[k]).classList.toggle('main', spot === k);
+  const full = spot || ['screen', 'cam', 'mine'].find((k) => shown.includes(k));
+  for (const k of Object.keys(TILES)) { $(TILES[k]).classList.toggle('main', spot === k); $(TILES[k]).classList.toggle('full', full === k); }
+  requestAnimationFrame(placeMine); // после того как мобильный слой расставит свои классы
 }
 for (const [key, id] of Object.entries(TILES)) {
   const tile = $(id);
@@ -25,6 +27,71 @@ for (const [key, id] of Object.entries(TILES)) {
   tile.addEventListener('click', (e) => { if (spot && spot !== key && !e.target.closest('.tools')) setSpot(key, true); });
   tile.querySelector('.unspot').onclick = (e) => { e.stopPropagation(); setSpot(null, true); };
 }
+
+// ---------- панель прячется щелчком или касанием ----------
+let spotBefore = null, barTimer = 0;
+const has = (name) => document.body.classList.contains(name);
+function setBar(hidden) {
+  clearTimeout(barTimer);
+  if (has('barhidden') === hidden) return;
+  const bar = document.querySelector('#call .bar'), phone = has('mobile');
+  if (hidden) { bar.style.setProperty('--barh', bar.offsetHeight + 'px'); spotBefore = spot; }
+  document.body.classList.toggle('barhidden', hidden);
+  if (phone) window.native.android?.immersive?.(hidden); // на телефоне прячем и системные панели
+  else if (!hidden) spot = spotBefore;
+  if (call) layout();
+}
+// перехват на этапе погружения: виден крупный план до того, как щелчок по миниатюре его сменит
+$('stage').addEventListener('click', (e) => {
+  clearTimeout(barTimer);
+  if (!call || has('callmini') || e.detail > 1 || e.target.closest('button, input, label, a, .tools, .info, #chips')) return;
+  if (!has('barhidden') && !(call.cam || call.remote.cam || call.remote.screen)) return; // только видеозвонок
+  const tile = e.target.closest('.tile'), key = Object.keys(TILES).find((k) => TILES[k] === tile?.id);
+  if (tile && has('mobile') && !tile.classList.contains('big')) return; // миниатюра: меняем местами
+  if (tile && !has('mobile')) {
+    if (spot && spot !== key) return;
+    if (has('barhidden') && !spot && !tile.classList.contains('full')) return setSpot(key, true);
+  }
+  barTimer = setTimeout(() => call && setBar(!has('barhidden')), 250); // пауза, чтобы не мешать двойному щелчку
+}, true);
+$('stage').addEventListener('dblclick', () => clearTimeout(barTimer), true);
+
+// ---------- своё окошко камеры можно переносить по всему экрану ----------
+let minePos = null, mineDrag = null, draggedAt = 0; // положение хранится долями свободного места и переживает поворот
+const myBox = $('myCamBox');
+const mineFloats = () => !myBox.hidden && (has('mobile') ? !myBox.classList.contains('big') : has('barhidden') && !myBox.classList.contains('full'));
+function placeMine() {
+  const s = myBox.style, area = $('tiles');
+  if (!minePos || !mineFloats() || !area.clientWidth || !myBox.offsetWidth) return void (s.left = s.top = s.right = s.bottom = '');
+  s.left = Math.round(minePos.x * Math.max(0, area.clientWidth - myBox.offsetWidth)) + 'px';
+  s.top = Math.round(minePos.y * Math.max(0, area.clientHeight - myBox.offsetHeight)) + 'px';
+  s.right = s.bottom = 'auto';
+}
+myBox.addEventListener('pointerdown', (e) => {
+  if (e.button || !mineFloats() || e.target.closest('button')) return;
+  mineDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: myBox.offsetLeft, top: myBox.offsetTop, moved: false };
+});
+window.addEventListener('pointermove', (e) => {
+  const d = mineDrag; if (!d || e.pointerId !== d.id) return;
+  const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if (!d.moved && Math.hypot(dx, dy) < 8) return;
+  d.moved = true;
+  const free = (a, b) => Math.max(1, a - b), part = (v, max) => Math.max(0, Math.min(1, v / max));
+  minePos = { x: part(d.left + dx, free($('tiles').clientWidth, myBox.offsetWidth)), y: part(d.top + dy, free($('tiles').clientHeight, myBox.offsetHeight)) };
+  placeMine();
+});
+const dropMine = (e) => {
+  if (!mineDrag || e.pointerId !== mineDrag.id) return;
+  if (mineDrag.moved) draggedAt = Date.now();
+  mineDrag = null;
+};
+window.addEventListener('pointerup', dropMine);
+window.addEventListener('pointercancel', dropMine);
+// перенос окошка — не щелчок
+window.addEventListener('click', (e) => { if (Date.now() - draggedAt < 350 && e.target.closest?.('#stage')) { draggedAt = 0; e.stopPropagation(); e.preventDefault(); } }, true);
+myBox.addEventListener('dragstart', (e) => e.preventDefault());
+const watch = new ResizeObserver(placeMine); // поворот экрана, скрытие панели, смена крупного плана
+watch.observe($('tiles')); watch.observe(myBox);
 
 // ---------- качество: сообщаем, что смотрим ----------
 let sentView = '';
@@ -134,6 +201,7 @@ function paintTray() {
 }
 function setMini(on) {
   if (!call) return;
+  if (on) setBar(false);
   document.body.classList.toggle('callmini', on);
   if (on) {
     document.body.classList.remove('calltalk'); $('cChat').classList.remove('on');

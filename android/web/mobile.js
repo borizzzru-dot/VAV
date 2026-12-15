@@ -400,6 +400,7 @@ document.querySelector('[data-pane="security"] h3 + p').textContent = 'Код, �
 // ---------- кнопка «Назад» ----------
 window.vavBack = () => {
   const has = (c) => document.body.classList.contains(c);
+  if (has('barhidden') && !menu && !document.querySelector('dialog[open]')) { setBar(false); return true; }
   if (has('overlock') && (has('incall') || $('ring').open)) return true; // телефон заблокирован: дальше звонка не пускаем
   if (menu) { closeMenu(); return true; }
   if (has('shooting')) { closeScreen(); return true; }
