@@ -289,8 +289,8 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
   });
 
   await check('оформление в духе iPhone: порядок вкладок, поиск, тема', async () => {
-    const r = await phoneDo(() => ({ ios: document.body.classList.contains('ios'), tabs: [...document.querySelectorAll('.tabs button')].map((b) => b.dataset.tab).join(','), find: !!document.querySelector('.findbox'), skins: !!SKINS.ios && !!SKINS.iosnight }));
-    if (!r.ios || r.tabs !== 'contacts,calls,chats,me' || !r.find || !r.skins) throw new Error(JSON.stringify(r));
+    const r = await phoneDo(() => ({ ios: document.body.classList.contains('ios'), tabs: [...document.querySelectorAll('.tabs button')].map((b) => b.dataset.tab).join(','), glass: !!document.querySelector('.bar-right.gl'), skins: !!SKINS.ios && !!SKINS.iosnight }));
+    if (!r.ios || r.tabs !== 'chats,contacts,set,calls,me' && r.tabs !== 'chats,calls,contacts,set,me' || !r.glass || !r.skins) throw new Error(JSON.stringify(r));
     await phoneDo(() => { cfg.theme = 'iosnight'; applyLook(); showPage('chats'); }); await sleep(500); await shot('21-ios-night');
     await phoneDo(() => { cfg.theme = 'ios'; applyLook(); }); await sleep(400); await shot('22-ios-day');
   });

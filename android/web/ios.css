@@ -1,60 +1,100 @@
-/* ========== оформление в духе iPhone (свои значки и цвета, системный шрифт) ========== */
-body.ios{font-family:-apple-system,"SF Pro Text",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.ios .fab{display:none}
-/* шапка */
-.ios .appbar{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;min-height:52px;padding:6px 6px;background:color-mix(in srgb,var(--bar) 86%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom:.5px solid var(--line);box-shadow:none}
-.ios .apptitle{padding:0;text-align:center}
-.ios .apptitle b{font-size:17px;font-weight:600;letter-spacing:0}
-.ios .apptitle .state{font-size:12px;color:var(--mute)}
-.ios .apptitle .state.on{color:var(--mute)}
-.ios .compose{justify-self:end;color:var(--accent)}
-.ios .findbox{display:flex;align-items:center;gap:6px;margin:8px 16px 4px;padding:0 10px;height:36px;border:0;border-radius:10px;background:var(--card);color:var(--mute);font-size:17px;justify-content:center}
-.ios .findbox svg{width:18px;height:18px}
-.ios .findbox[hidden]{display:none}
-.ios .filters{padding:6px 16px 4px;gap:18px}
-.ios .filters button,.mobile.ios .filters button{background:transparent!important;border-radius:0;padding:6px 0;font-size:15px;color:var(--mute);border-bottom:2px solid transparent}
-.mobile.ios .filters button.sel{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+/* ========== «мессенджер нового поколения»: стекло, круглые кнопки, мягкие карточки (свои значки и цвета, системный шрифт) ========== */
+body.ios{--pg:var(--card);--cd:var(--side);--gl:color-mix(in srgb,var(--cd) 72%,transparent);--shd:0 2px 12px rgba(0,0,0,.09);--hair:color-mix(in srgb,var(--text) 7%,transparent);font-family:-apple-system,"SF Pro Text",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+[data-skin=ios] body.ios{--pg:#f1f1f6;--cd:#fff}
+[data-skin=iosnight] body.ios{--pg:#000;--cd:#1c1c1e;--shd:0 2px 12px rgba(0,0,0,.55)}
+.ios aside,.ios .page,.ios #contacts,.ios .screen,.ios .screen-body{background:var(--pg)}
+.gl,.gb,.tg-menu,.ios .tabs{backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8)}
+.gl,.gb{background:var(--gl);box-shadow:var(--shd);border:.5px solid var(--hair)}
+/* верх */
+.ios .appbar{display:flex;align-items:center;gap:10px;padding:10px 12px 6px;min-height:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.bar-left:empty{display:none}
+.ios .apptitle{flex:1;min-width:0;padding:0;text-align:center}
+.ios .apptitle b{font-size:19px;font-weight:600}
+.ios .apptitle .state,.ios .apptitle .state.on{display:none;font-size:12px;color:var(--mute)}
+body[data-tab=chats] .apptitle{text-align:left;padding-left:6px}
+body[data-tab=chats] .apptitle b{font-size:26px;font-weight:700;color:var(--accent)}
+body[data-tab=chats] .apptitle .state{display:block}
+body[data-tab=me] .apptitle b,body[data-tab=set] .apptitle b{visibility:hidden}
+.ios .gb,.ios .bar-left .gl{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0;color:var(--text);flex:none}
+.ios .gb svg,.ios .bar-left .gl svg{width:24px;height:24px}
+.bar-right{display:flex;align-items:center;height:46px;border-radius:26px;padding:0 3px;flex:none}
+.bar-right .gb{background:transparent;box-shadow:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;width:44px}
+.ios .filters{justify-content:center;gap:0;margin:4px auto 6px;padding:4px;border-radius:24px;background:var(--gl);box-shadow:var(--shd);width:max-content;max-width:calc(100% - 24px)}
+.ios .filters button,.mobile.ios .filters button{background:transparent!important;border:0;border-radius:20px;padding:8px 14px;font-size:15px;font-weight:600;color:var(--mute)}
+.mobile.ios .filters button.sel{background:color-mix(in srgb,var(--accent) 14%,transparent)!important;color:var(--accent)}
 /* список чатов */
-.ios #contacts li,.ios .row-item{padding:8px 16px;gap:12px}
-.ios #contacts .ava,.ios .row-item .ava,.mobile.ios #contacts .ava{border-radius:50%;width:56px;height:56px;font-size:22px}
+.ios #contacts{padding-bottom:120px}
+.ios #contacts li,.ios .row-item{padding:9px 16px;gap:14px}
+.ios #contacts .ava,.ios .row-item .ava,.mobile.ios #contacts .ava{border-radius:50%;width:62px;height:62px;font-size:24px}
 .ios #contacts .ava.on::after{display:none}
-.ios #contacts li::after{content:"";position:absolute;left:84px;right:0;bottom:0;border-bottom:.5px solid var(--line)}
 .ios #contacts li b{font-size:17px;font-weight:600}
 .ios #contacts li small,.ios .row-item small{font-size:15px;color:var(--mute);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ios #contacts li time{top:12px;font-size:14px}
 .ios #contacts .badge{background:var(--accent);color:var(--accent-t);min-width:22px;height:22px;line-height:22px;padding:0 7px;border-radius:11px;font-size:14px;text-align:center}
-.ios #contacts li.pinned{background:var(--card)}
-/* нижняя панель */
-.ios .tabs{background:color-mix(in srgb,var(--bar) 86%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-top:.5px solid var(--line);padding:6px 4px 6px}
-.ios .tabs i,.ios .tabs .sel i{background:transparent;width:auto;height:auto;color:inherit}
-.ios .mobile .tabs button,.mobile.ios .tabs button{font-size:10px;gap:2px;color:var(--mute);font-weight:500}
-.mobile.ios .tabs button.sel{color:var(--accent);font-weight:500}
-.ios .tabs .sel i{color:var(--accent)}
-.ios .tabs svg{width:26px;height:26px}
-.ios .tabs em{left:calc(50% + 4px);top:-3px;background:var(--bad)}
-/* экраны и страницы: сгруппированные списки */
-.ios .page,.ios .screen-body{background:var(--card)}
-.ios .screen-head,.ios .set-head{background:color-mix(in srgb,var(--bar) 86%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:.5px solid var(--line);min-height:52px;font-size:17px;font-weight:600}
-.ios .card{margin:16px 16px;border:0;border-radius:12px;box-shadow:none;background:var(--side)}
-.ios .card .row-item{min-height:50px;padding:8px 16px}
-.ios .card .row-item+.row-item{border-top:.5px solid var(--line)}
-.ios .circle,.ios .circle.soft{border-radius:8px;width:30px;height:30px;background:var(--accent);color:#fff}
-.ios .circle svg{width:18px;height:18px}
-.ios .me{margin:16px;border-radius:12px;box-shadow:none;border:0;background:var(--side)}
-.ios .me .ava{border-radius:50%}
-.ios .hero-card .ava,.ios .mobile .me .ava{border-radius:50%}
-.ios .quick button,.mobile.ios .quick button{border:0;background:var(--side);border-radius:12px}
-.ios .segments{background:color-mix(in srgb,var(--text) 8%,var(--side));border-radius:9px}
-.mobile.ios .segments button{border-radius:7px}
-.ios .blank svg{color:var(--mute)}
+.ios #contacts li.pinned{background:transparent}
+.ios .fab{display:grid;place-items:center;right:18px;bottom:calc(100px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 45%,transparent)}
+.ios .fab[hidden]{display:none}
+.ios .fab svg{width:28px;height:28px}
+/* плавающая панель вкладок */
+.ios .tabs{position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:6px;gap:2px;border-radius:34px;background:var(--gl);border:.5px solid var(--hair);box-shadow:0 8px 28px rgba(0,0,0,.16);z-index:6}
+.ios .tabs button,.mobile.ios .tabs button{border-radius:28px;padding:7px 0 5px;gap:3px;font-size:12px;font-weight:600;color:var(--text)}
+.mobile.ios .tabs button.sel{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);font-weight:600}
+.ios .tabs i,.ios .tabs .sel i{background:transparent!important;width:auto;height:30px;color:inherit;box-shadow:none}
+.ios .tabs svg{width:28px;height:28px}
+.ios .tabs .tabava{width:30px;height:30px;border-radius:50%;font-size:14px;box-shadow:none}
+.ios .tabs em{left:calc(50% + 6px);top:-1px;background:var(--accent);color:#fff}
+.ios .page{padding-bottom:120px}
+/* карточки и ряды */
+.ios .card{margin:12px;border:0;border-radius:24px;box-shadow:none;background:var(--cd);overflow:hidden}
+.ios .card .row-item{min-height:58px;padding:10px 16px}
+.ios .row-item .who b{font-size:17px;font-weight:500}
+.ios .row-item .who small{font-size:15px}
+.ios .row-item.on small{color:var(--accent)}
+.tgico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none}
+.tgico svg{width:25px;height:25px}
+.tg-cap{padding:14px 16px 4px;color:var(--accent);font-weight:600;font-size:15px}
+.ios .card .row-item .ava{width:52px;height:52px;font-size:20px}
+/* шапка профиля и настроек */
+.tg-hero{display:flex;flex-direction:column;align-items:center;padding:4px 16px 14px;text-align:center}
+.herava{position:relative}
+.ava.big{width:130px;height:130px;font-size:52px;border-radius:50%;background-size:cover;background-position:center}
+.camb{position:absolute;right:-2px;bottom:-2px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:3px solid var(--pg);display:grid;place-items:center;padding:0}
+.camb svg{width:22px;height:22px}
+.tg-hero h2{margin:12px 0 2px;font-size:26px;font-weight:700}
+.tg-hero p{margin:0;font-size:17px;color:var(--mute)}
+.tg-actions{display:flex;gap:10px;margin:4px 12px 4px}
+.tg-actions button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 12px;border:0;border-radius:22px;background:var(--cd);color:var(--text);font-size:15px;font-weight:600}
+.tg-actions svg{width:28px;height:28px}
+.ios .screen-head,.ios .set-head{background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:10px 12px;min-height:0;font-size:19px;font-weight:600}
+.ios .screen-head>.ib:first-child,.ios .set-head>.ib:first-child{width:46px;height:46px;border-radius:50%;background:var(--gl);box-shadow:var(--shd);border:.5px solid var(--hair)}
+.ios .screen-head input{background:var(--gl);box-shadow:var(--shd);border:0}
+.ios .circle,.ios .circle.soft{border-radius:12px;width:40px;height:40px;background:var(--accent);color:#fff}
+.ios .circle svg{width:22px;height:22px}
+.ios .quick button,.mobile.ios .quick button{border:0;background:var(--cd);border-radius:22px}
+.ios .hero-card .ava{border-radius:50%}
+.ios .segments{background:var(--gl);border-radius:22px;padding:4px}
+.mobile.ios .segments button{border-radius:18px}
+/* меню */
+.tg-wrap{position:fixed;inset:0;z-index:40}
+.tg-shade{position:absolute;inset:0;background:transparent}
+.tg-menu{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:min(300px,calc(100% - 24px));border-radius:24px;overflow:hidden;background:var(--cd);box-shadow:0 10px 40px rgba(0,0,0,.22);animation:tgpop .16s ease-out;transform-origin:top right}
+@keyframes tgpop{from{opacity:0;transform:scale(.9)}}
+.tg-menu button{display:flex;align-items:center;gap:18px;width:100%;padding:14px 20px;border:0;background:transparent;color:var(--text);text-align:left;font-size:18px}
+.tg-menu button svg{width:26px;height:26px;flex:none}
+.tg-menu button span{display:flex;flex-direction:column}
+.tg-menu small{font-size:14px;color:var(--mute)}
+.tg-gap{height:8px;background:var(--pg)}
 /* переписка */
-.ios.mobile #chat header,.mobile.ios #chat header{background:color-mix(in srgb,var(--bar) 86%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom:.5px solid var(--line);min-height:52px;padding:4px 4px}
-.mobile.ios #chat header>div:not(.ava):not(.actions){text-align:center}
+.mobile.ios #chat{background:var(--pg)}
+.mobile.ios #chat header{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;min-height:0;padding:10px 10px 4px;gap:8px}
+.mobile.ios #chat header>.ib:first-child{width:44px;height:44px;border-radius:50%;background:var(--gl);box-shadow:var(--shd);border:.5px solid var(--hair);flex:none}
+.mobile.ios #chat header>div:not(.ava):not(.actions){flex:1;min-width:0;text-align:center;background:var(--gl);border-radius:26px;padding:4px 12px;box-shadow:var(--shd);border:.5px solid var(--hair);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8)}
 .mobile.ios #chat header b{font-size:17px;font-weight:600}
 .mobile.ios #chat header small{font-size:12px;color:var(--mute)}
-.mobile.ios #headAva{order:5;border-radius:50%;width:38px;height:38px;font-size:16px;margin-right:6px}
-.mobile.ios #chat header .actions{order:4}
-.mobile.ios .feed{background-color:var(--bg)}
+.mobile.ios #headAva{order:5;border-radius:50%;width:42px;height:42px;font-size:17px;flex:none}
+.mobile.ios #chat header .actions{order:4;display:flex;background:var(--gl);border-radius:24px;box-shadow:var(--shd);border:.5px solid var(--hair);padding:0 2px;flex:none}
+.mobile.ios #chat header .actions .ib,.mobile.ios #chat header .actions button{width:38px;height:42px}
+.mobile.ios .feed{background-color:var(--pg)}
 .mobile.ios .msg{position:relative;max-width:80%;padding:6px 12px 7px;font-size:17px;line-height:1.28;border-radius:18px;box-shadow:none;--bub:var(--in);background:var(--bub);color:var(--text)}
 .mobile.ios .msg.out{--bub:var(--accent);background:var(--bub);color:var(--accent-t)}
 .mobile.ios .msg.out a{color:inherit;text-decoration:underline}
@@ -66,15 +106,16 @@ body.ios{font-family:-apple-system,"SF Pro Text",system-ui,Roboto,sans-serif;-we
 .mobile.ios .msg.cont{margin-top:-3px}
 .mobile.ios .msg time{font-size:11px;opacity:.7}
 .mobile.ios .msg.out time{color:var(--accent-t)}
-.mobile.ios .day{background:color-mix(in srgb,var(--text) 42%,transparent);color:#fff;backdrop-filter:blur(8px);font-size:13px;font-weight:500;padding:3px 10px}
-/* поле ввода */
-.mobile.ios #sendForm{background:color-mix(in srgb,var(--bar) 90%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:.5px solid var(--line);padding:6px 8px 8px;align-items:flex-end}
-.mobile.ios #sendForm textarea{border:.5px solid var(--line);background:var(--side);border-radius:19px;padding:8px 14px;font-size:17px;min-height:38px}
-.mobile.ios #sendForm #btnFile{background:transparent;color:var(--mute);border:0}
-.mobile.ios #sendForm .round{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--accent);color:var(--accent-t)}
-.mobile.ios #sendForm #btnVoice{background:transparent;color:var(--accent)}
+.mobile.ios .day{background:var(--gl);color:var(--text);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px;font-weight:500;padding:4px 12px;box-shadow:var(--shd)}
+/* поле ввода: плавающие стеклянные элементы */
+.mobile.ios #sendForm{background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:6px 10px calc(10px + env(safe-area-inset-bottom,0px));gap:8px;align-items:flex-end}
+.mobile.ios #sendForm textarea{background:var(--gl);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);border:.5px solid var(--hair);box-shadow:var(--shd);border-radius:24px;padding:11px 16px;font-size:17px;min-height:46px}
+.mobile.ios #sendForm #btnFile{width:46px;height:46px;border-radius:50%;background:var(--gl);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:var(--shd);border:.5px solid var(--hair);color:var(--text)}
+.mobile.ios #sendForm .round{width:46px;height:46px;padding:11px;border-radius:50%;background:var(--accent);color:var(--accent-t);flex:none}
 .mobile.ios #sendForm.rec #btnVoice{background:var(--bad);color:#fff}
-/* движение: переход «вглубь» */
 .ios .screen,.ios.mobile.inchat main{animation-duration:.3s}
 @keyframes slide-in{from{transform:translateX(100%)}}
 @keyframes slide-out{to{transform:translateX(100%)}}
+.ios #contacts li::after,.ios #contacts li::before{display:none}
+.ios .row-item,.ios .card .row-item,.ios .card .row-item+.row-item,.ios .row-item+.row-item{border:0;border-top:0;box-shadow:none}
+.ios .apptitle .state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
