@@ -91,7 +91,7 @@ const keepMe = mk('div'); keepMe.hidden = true; keepMe.append(meBlock); pages.me
 // ---------- вкладки ----------
 const paintBefore = paintPage;
 paintPage = function () {
-  paintBefore(); paintMeAva();
+  paintBefore(); keepMe.append(meBlock); paintMeAva();
   if (!contacts || !cfg) return;
   if (tab === 'contacts') {
     const ids = Object.keys(contacts).filter((id) => !contacts[id].pending);
