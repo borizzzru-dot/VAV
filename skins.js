@@ -3,6 +3,8 @@
 // фон, поверхность, карточки, линии, текст, вторичный текст, шапка, чужой пузырь, свой пузырь, акцент, ссылки
 const palette = (name, dark, c) => { const [bg, side, card, line, text, mute, bar, inn, out, accent, link] = c.split(' '); return { name, dark, bg, side, card, line, text, mute, bar, in: inn, out, accent, link }; };
 const SKINS = {
+  ios: palette('Дневная (iPhone)', false, '#ffffff #ffffff #f2f2f7 #d1d1d6 #000000 #8e8e93 #f9f9f9 #ffffff #007aff #007aff #007aff'),
+  iosnight: palette('Ночная (iPhone)', true, '#000000 #000000 #1c1c1e #38383a #ffffff #8e8e93 #1c1c1e #262628 #0a84ff #0a84ff #5eb0ff'),
   pure: palette('Pure White', false, '#f6f7f9 #ffffff #eef1f5 #e5e9ef #12161c #5f6976 #ffffff #ffffff #dbe7ff #2f5fe0 #2455c9'),
   milk: palette('Milk White', false, '#f5f2ea #fdfbf6 #eeeadf #e4ded0 #201c16 #6c6558 #fdfbf6 #fffdf8 #ffe1cd #b34a1b #9c4117'),
   pearl: palette('Pearl White', false, '#f0eff5 #fbfaff #e9e7f1 #dcd9e8 #1b1a22 #656275 #fbfaff #ffffff #e3ddfa #6450bd #5541a8'),
@@ -22,7 +24,9 @@ const SKINS = {
 const skinId = () => {
   if (cfg.theme === 'light') return 'pure';
   if (SKINS[cfg.theme]) return cfg.theme;
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'milk';
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  if (typeof droid !== 'undefined') return dark ? 'iosnight' : 'ios'; // на телефоне по умолчанию оформление в духе iPhone
+  return dark ? 'dark' : 'milk';
 };
 const THEMES = [['system', 'Как в системе'], ...Object.entries(SKINS).map(([id, s]) => [id, s.name])];
 const hex = (c) => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = c; return x.fillStyle; };

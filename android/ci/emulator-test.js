@@ -288,6 +288,13 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     if (!r.off || !r.on || !r.key || !r.seal) throw new Error(JSON.stringify(r));
   });
 
+  await check('оформление в духе iPhone: порядок вкладок, поиск, тема', async () => {
+    const r = await phoneDo(() => ({ ios: document.body.classList.contains('ios'), tabs: [...document.querySelectorAll('.tabs button')].map((b) => b.dataset.tab).join(','), find: !!document.querySelector('.findbox'), skins: !!SKINS.ios && !!SKINS.iosnight }));
+    if (!r.ios || r.tabs !== 'contacts,calls,chats,me' || !r.find || !r.skins) throw new Error(JSON.stringify(r));
+    await phoneDo(() => { cfg.theme = 'iosnight'; applyLook(); showPage('chats'); }); await sleep(500); await shot('21-ios-night');
+    await phoneDo(() => { cfg.theme = 'ios'; applyLook(); }); await sleep(400); await shot('22-ios-day');
+  });
+
   console.log('ошибки страницы:', JSON.stringify(errs, null, 1));
   fs.writeFileSync(OUT + '/logcat.txt', adb('logcat', '-d', '-t', '1500', '*:W'));
   await app.close(); turn.kill();
