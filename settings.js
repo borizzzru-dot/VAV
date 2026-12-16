@@ -1,6 +1,6 @@
 'use strict';
 const CHECKS = { sUnknown: 'unknownCalls', sAutoAnswer: 'autoAnswer', sFront: 'front', sAutoRec: 'autoRec', sRecSelf: 'recSelf', sPtt: 'ptt', sReceipts: 'receipts', sTyping: 'typing', sSpell: 'spell', sAutoFile: 'autoFile', sAutoReplyOn: 'autoReplyOn', sNoise: 'noise', sEcho: 'echo', sGain: 'gain', sMirror: 'mirror', sMirrorPeer: 'mirrorPeer', sBlur: 'blur', sNotify: 'notify', sRelay: 'relay', sXenc: 'xenc' };
-const VALUES = { sName: 'name', sLayout: 'layout', sEnter: 'enter', sLimit: 'limit', sAutoReply: 'autoReply', sMic: 'mic', sOut: 'out', sRingOut: 'ringOut', sCam: 'cam', sRes: 'res', sFps: 'fps', sScreenFps: 'screenFps', sCodec: 'codec', sTheme: 'theme', sZoom: 'zoom', sConn: 'conn', sServer: 'server', sTurn: 'turn', sTurnUser: 'turnUser', sTurnPass: 'turnPass' };
+const VALUES = { sName: 'name', sLayout: 'layout', sEnter: 'enter', sLimit: 'limit', sAutoReply: 'autoReply', sMic: 'mic', sOut: 'out', sRingOut: 'ringOut', sCam: 'cam', sRes: 'res', sFps: 'fps', sScreenFps: 'screenFps', sCodec: 'codec', sTheme: 'theme', sZoom: 'zoom', sConn: 'conn', sServer: 'server', sTurn: 'turn', sTurnUser: 'turnUser', sTurnPass: 'turnPass', sMetered: 'metered' };
 let draft = null, preview = null, meter = null;
 
 function applyLook() {
@@ -106,9 +106,11 @@ async function saveSettings() {
     try { new RTCPeerConnection({ iceServers: [{ urls: turn, username: $('sTurnUser').value || 'x', credential: $('sTurnPass').value || 'x' }] }).close(); }
     catch { return toast('Неверный адрес TURN. Пример: turn:example.com:3478'); }
   }
+  const metered = $('sMetered').value.trim();
+  if (metered && !meteredUrl(metered)) return toast('Metered: введите имя приложения и ключ через двоеточие, например myapp:AbCd… или ссылку из панели Metered');
   const conn = $('sConn').value.trim();
   if (conn && !parseConn(conn)) return toast('Строка подключения повреждена: скопируйте её целиком');
-  const net = () => [cfg.conn, cfg.server, cfg.turn, cfg.turnUser, cfg.turnPass, cfg.relay].join('|');
+  const net = () => [cfg.conn, cfg.server, cfg.turn, cfg.turnUser, cfg.turnPass, cfg.relay, cfg.metered].join('|');
   const dev = () => [cfg.mic, cfg.cam, cfg.res, cfg.fps, cfg.noise, cfg.echo, cfg.gain].join('|');
   const before = net(), devBefore = dev(), xBefore = !!cfg.xenc;
   for (const [el, k] of Object.entries(CHECKS)) cfg[k] = $(el).checked;

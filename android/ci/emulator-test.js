@@ -288,6 +288,11 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     if (!r.off || !r.on || !r.key || !r.seal) throw new Error(JSON.stringify(r));
   });
 
+  await check('ретранслятор Metered: поле есть, ссылка и ключ разбираются', async () => {
+    const r = await phoneDo(() => ({ field: !!document.getElementById('sMetered'), a: meteredUrl('myapp:AbCdEfGh12345678'), b: meteredUrl('https://x.metered.live/api/v1/turn/credentials?apiKey=ABCDEFGHIJKL1234'), bad: meteredUrl('https://evil.example/credentials?apiKey=ABCDEFGHIJKL1234'), ok: meteredOk([{ urls: 'stun:a:1' }, { urls: ['turn:a:2'], username: 'u', credential: 'p' }]) }));
+    if (!r.field || r.a !== 'https://myapp.metered.live/api/v1/turn/credentials?apiKey=AbCdEfGh12345678' || !r.b || r.bad || !r.ok) throw new Error(JSON.stringify(r));
+  });
+
   await check('оформление в духе iPhone: порядок вкладок, поиск, тема', async () => {
     const r = await phoneDo(() => ({ ios: document.body.classList.contains('ios'), tabs: [...document.querySelectorAll('.tabs button')].map((b) => b.dataset.tab).join(','), glass: !!document.querySelector('.bar-right.gl'), skins: !!SKINS.ios && !!SKINS.iosnight }));
     if (!r.ios || r.tabs !== 'chats,contacts,set,calls,me' && r.tabs !== 'chats,calls,contacts,set,me' || !r.glass || !r.skins) throw new Error(JSON.stringify(r));

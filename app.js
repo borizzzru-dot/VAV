@@ -9,7 +9,7 @@ const DEFAULTS = {
   mic: '', out: '', ringOut: '', noise: true, echo: true, gain: true,
   autoUpdate: true, autoSpot: false, mirrorPeer: false, volAll: 100, volVoice: 200, volSys: 100, conn: '',
   cam: '', res: '720', fps: '30', screenFps: '30', codec: '', mirror: true,
-  xenc: false, relay: false, server: '', turn: '', turnUser: '', turnPass: ''
+  xenc: false, relay: false, server: '', turn: '', turnUser: '', turnPass: '', metered: ''
 };
 let cfg, myId, contacts, blocked, hasPassword = false;
 // У одного человека может быть несколько устройств: «контакт» один, а у него список устройств.
@@ -124,11 +124,38 @@ function parseConn(s) {
     return ok ? c : null;
   } catch { return null; }
 }
+// ---------- ретранслятор Metered: имя приложения и ключ → список ICE-серверов ----------
+// Ключ приложения (apiKey) рассчитан на клиентскую часть; секретный ключ аккаунта Metered в программу вводить не нужно.
+function meteredUrl(s) {
+  s = (s || '').trim();
+  let m = s.match(/^https:\/\/([a-z0-9-]+)\.metered\.live\/api\/v1\/turn\/credentials\?(?:[^#]*&)?apiKey=([A-Za-z0-9_-]+)/i);
+  if (!m) m = s.match(/^([a-z0-9-]+)\s*[:\s]\s*([A-Za-z0-9_-]{12,})$/i);
+  return m ? `https://${m[1].toLowerCase()}.metered.live/api/v1/turn/credentials?apiKey=${m[2]}` : null;
+}
+const meteredOk = (a) => Array.isArray(a) && a.length > 0 && a.every((x) => x && /^(stun|turns?):/.test([].concat(x.urls || '')[0] || ''));
+async function loadMetered(force) {
+  const url = meteredUrl(cfg.metered);
+  if (!url) return false;
+  const have = () => cfg.meteredUrl === url && meteredOk(cfg.meteredIce);
+  if (!force && have() && Date.now() - (cfg.meteredAt || 0) < 6 * 3600e3) return true;
+  try {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' }).finally(() => clearTimeout(timer));
+    if (!r.ok) throw new Error(r.status === 401 ? 'ключ не принят' : 'ответ ' + r.status);
+    const list = await r.json();
+    if (!meteredOk(list)) throw new Error('неожиданный ответ');
+    Object.assign(cfg, { meteredIce: list, meteredUrl: url, meteredAt: Date.now() }); save();
+    log('Metered: данные ретранслятора получены');
+    return true;
+  } catch (e) { log('Metered: ' + e.message); return have(); }
+}
+setInterval(() => { if (typeof cfg !== 'undefined' && cfg?.metered) loadMetered(); }, 3600e3);
 function iceConfig() {
   const own = parseConn(cfg.conn);
   const iceServers = own
     ? [{ urls: `stun:${own.h}:${own.t}` }, { urls: [`turn:${own.h}:${own.t}?transport=udp`, `turn:${own.h}:${own.t}?transport=tcp`], username: own.u, credential: own.w }]
     : [{ urls: ['stun:stun.sipnet.ru:3478', 'stun:stun.l.google.com:19302'] }, ...peerjs.util.defaultConfig.iceServers];
+  if (!own && cfg.metered && cfg.meteredUrl === meteredUrl(cfg.metered) && meteredOk(cfg.meteredIce)) iceServers.unshift(...cfg.meteredIce);
   if (!own && cfg.turn) iceServers.unshift({ urls: cfg.turn, username: cfg.turnUser, credential: cfg.turnPass });
   return { iceServers, sdpSemantics: 'unified-plan', iceTransportPolicy: cfg.relay ? 'relay' : 'all' };
 }
@@ -149,6 +176,7 @@ let starting = 0;
 async function startPeer() {
   const run = ++starting, own = parseConn(cfg.conn);
   if (typeof ensureAccount === 'function') await ensureAccount();
+  if (!own) await loadMetered();
   await native.pin(own?.h || '', own?.f || '');
   if (run !== starting) return;
   const p = peer = new peerjs.Peer(myId, peerOptions());
@@ -242,7 +270,9 @@ async function gather(config) {
   return found;
 }
 async function testNetwork() {
+  const mt = !!cfg.metered && !parseConn(cfg.conn) ? await loadMetered(true) : null;
   const out = [`Сервер знакомств: ${peer?.open ? 'доступен' : 'НЕ доступен'} (${parseConn(cfg.conn) ? 'свой' : cfg.server || 'общедоступный, зарубежный'})`];
+  if (cfg.metered && !parseConn(cfg.conn)) out.push(`Ретранслятор Metered: ${mt ? 'данные получены' : 'данные НЕ получены (проверьте имя приложения и ключ)'}`);
   const all = await gather({ ...iceConfig(), iceTransportPolicy: 'all' });
   out.push(`Прямое соединение (STUN): ${all.has('srflx') ? 'внешний адрес определён' : 'внешний адрес НЕ определён'}`);
   const relay = await gather({ ...iceConfig(), iceTransportPolicy: 'relay' });
