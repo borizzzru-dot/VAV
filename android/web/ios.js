@@ -67,7 +67,10 @@ function mainMenu() {
     { icon: 'server', text: 'Сервер', sub: parseConn(cfg.conn) ? 'Свой' : 'Общий', run: () => settingsTab('net') }
   ];
 }
-async function settingsTab(name) { await openMobileSettings(); showTab(name); }
+// раздел открывается сразу, а «Назад» возвращает на экран «Настройки», а не в старый список разделов
+async function settingsTab(name) { await openMobileSettings(); showTab(name); settings.dataset.direct = '1'; }
+new MutationObserver(() => { if (settings.dataset.direct && !settings.classList.contains('inpane')) { delete settings.dataset.direct; if (settings.open) settings.close(); } }).observe(settings, { attributes: true, attributeFilter: ['class'] });
+settings.addEventListener('close', () => { delete settings.dataset.direct; });
 
 // ---------- общие части экранов ----------
 const tgIcon = (icon, color) => { const d = mk('div', 'tgico', svgOf(icon)); d.style.background = color; return d; };
