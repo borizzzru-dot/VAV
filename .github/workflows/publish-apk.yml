@@ -9,9 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Проверить файл и добавить в выпуск 2.13
+      - name: Проверить файл и добавить в выпуск 2.14
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "c90825de232911fa27a53019e3c8253480afac8ecf89f0031edbcbf9afbfa4fb  VAV.apk" | sha256sum -c -
-          gh release upload 2.13 VAV.apk --clobber
+          echo "d3b84ef378ca0a8c59f09f62582881df36df7e55c6f983e0129cbf1017e3ab6c  VAV.apk" | sha256sum -c -
+          gh release upload 2.14 VAV.apk --clobber
