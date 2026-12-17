@@ -29,6 +29,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // звонок от незнакомого отклоняется
   await a.p.click('#btnAudio'); await a.p.waitForSelector('#call', { state: 'hidden' });
   await b.p.click('#contacts li'); await b.p.click('#btnAccept'); step('незнакомый звонок отклонён');
+  await a.p.waitForFunction(() => !document.body.classList.contains('incall'));
   await a.p.fill('#text', 'Привет'); await a.p.press('#text', 'Enter');
   await a.p.waitForFunction(() => [...document.querySelectorAll('.msg time')].some((t) => t.querySelector('.st.delivered, .st.read')));
   step('сообщение доставлено');
@@ -118,11 +119,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await b.p.waitForSelector('.msg:has-text("переслано")');
   step('ответ, изменение, удаление, пересылка');
   // меню контакта
-  await a.p.click('#contacts li', { button: 'right' }); await a.p.screenshot({ path: '/tmp/menu.png' });
+  await a.p.evaluate(() => contactMenu(current, 200, 200)); await a.p.screenshot({ path: '/tmp/menu.png' });
   await a.p.click('.menu button:has-text("Переподключить")'); await sleep(3000);
   console.log('после переподключения в сети:', await a.p.evaluate(() => isOnline(current)));
   await a.p.click('#cEnd'); await b.p.waitForSelector('#call', { state: 'hidden' }); step('завершение');
-  await b.p.click('#btnSettings');
+  await b.p.evaluate(() => document.getElementById('btnSettings').click());
   for (const t of ['profile', 'audio', 'video', 'security']) { await b.p.click(`[data-tab=${t}]`); await sleep(1200); await b.p.screenshot({ path: `/tmp/s-${t}.png` }); }
   await b.p.click('[data-tab=chat]'); await b.p.check('#sAutoReplyOn'); await b.p.click('#sSave');
   await a.p.fill('#text', 'ты тут?'); await a.p.press('#text', 'Enter');

@@ -222,7 +222,14 @@ $('updInstall').onclick = async () => {
   $('updState').textContent = r.error; $('updBar').hidden = true;
   $('updInstall').disabled = $('updCheck').disabled = false;
 };
-$('diagCopy').onclick = () => navigator.clipboard.writeText(logs.join('\n')).then(() => toast('Журнал скопирован'));
+// отчёт без личных данных: без кодов, имён, паролей и ключей
+async function bugReport() {
+  let ver = '?'; try { ver = await native.version(); } catch {}
+  const head = ['VAV ' + ver, navigator.userAgent, 'экран ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio, 'связь: ' + ($('netState')?.textContent || '').replace('● ', ''), 'контактов: ' + Object.keys(contacts).length, 'ошибок за сеанс: ' + errorCount.n, ''];
+  return head.concat(logs.map((l) => l.replace(/\b[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}\b/g, '****-****-****'))).join('\n');
+}
+$('diagCopy').textContent = 'Копировать отчёт об ошибках';
+$('diagCopy').onclick = async () => { await navigator.clipboard.writeText(await bugReport()); toast('Отчёт скопирован — можно отправить разработчику'); };
 
 // ---------- запуск ----------
 function start(res) {

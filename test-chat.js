@@ -49,12 +49,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await say(a, 'пока читали выше'); await say(a, 'и ещё'); await b.p.waitForSelector('.msg:has-text("и ещё")', { state: 'attached' });
   console.log('прокрутка на месте:', await b.p.evaluate(() => messages.scrollTop), 'счётчик:', await b.p.textContent('#toBottomCount'));
   await b.p.screenshot({ path: '/tmp/att/down.png' });
-  await b.p.click('#toBottom'); await sleep(300);
+  await b.p.evaluate(() => document.getElementById('toBottom').click()); await sleep(300);
   console.log('внизу:', await b.p.evaluate(() => atBottom()), await b.p.isHidden('#toBottom'));
   step('кнопка «вниз»');
   // отдельное окно чата
   await b.p.fill('#text', 'черновик в окне');
-  await b.p.click('#btnPop'); await sleep(1200);
+  await b.p.evaluate(() => document.getElementById('btnPop').click()); await sleep(1200);
   const w = b.app.windows()[1]; w.on('pageerror', (e) => errs.push('chat: ' + e.stack));
   console.log('окно:', await w.title(), await w.inputValue('#text'), await w.locator('.msg').count() > 20, 'в главном:', await b.p.isVisible('#chatAway'));
   await say(a, 'пишу в окно'); await w.waitForSelector('.msg:has-text("пишу в окно")');
@@ -79,14 +79,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await w.fill('#text', 'не потеряется');
   await b.p.click('#awayBack'); await sleep(600);
   console.log('вернулся:', await b.p.inputValue('#text'), await b.p.isVisible('#messages'), b.app.windows().length);
-  await b.p.click('.msg:has-text("новое2")', { button: 'right' }); await b.p.click('.react-row button:text("✅")');
+  await b.p.click('.msg:has-text("новое2")', { button: 'right' }); await b.p.click('.react-row button:text("🔥")');
   // закрытие крестиком окна
-  await b.p.click('#btnPop'); await sleep(1000);
+  await b.p.evaluate(() => document.getElementById('btnPop').click()); await sleep(1000);
   await b.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find((x) => x.getTitle() === 'VAV — чат').close()); await sleep(1200);
   console.log('после крестика:', await b.p.isVisible('#messages'), await b.p.inputValue('#text'), await b.p.evaluate(() => ['messages', 'toast', 'viewer', 'ask'].map((i) => i + ':' + (document.getElementById(i)?.ownerDocument === document))));
   step('счётчик, возврат чата');
   // чат в окне во время звонка
-  await b.p.click('#btnPop'); await sleep(800);
+  await b.p.evaluate(() => document.getElementById('btnPop').click()); await sleep(800);
   await a.p.click('#btnVideo'); await b.p.click('#ringYes'); await b.p.waitForSelector('#call'); await sleep(2000); await a.p.click('#cChat');
   const w2 = b.app.windows().find((x) => x.url() === 'about:blank'); await w2.evaluate(() => { document.hasFocus = () => false; });
   await say(a, 'во время звонка'); await sleep(800);

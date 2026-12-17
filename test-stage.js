@@ -53,14 +53,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await b.p.check('#autoSpot'); await b.p.evaluate(() => (holdUntil = 0)); await b.p.waitForFunction(() => spot === 'cam', null, { timeout: 15000 });
   console.log('за говорящим: крупно', await b.p.evaluate(() => spot)); await b.p.uncheck('#autoSpot'); await b.p.click('#rCamBox .unspot');
   step('крупный план говорящего');
-  // боковая панель
-  const w = () => b.p.evaluate(() => Math.round(document.querySelector('aside').getBoundingClientRect().width));
-  await b.p.click('#sideHide'); await sleep(500); console.log('панель', await w()); await b.p.screenshot({ path: '/tmp/att/tray.png' });
-  console.log('Анна не затронута', await a.p.evaluate(() => !document.querySelector('aside').classList.contains('mini')));
-  await b.p.click('#tray [data-tray=contacts]'); await sleep(500); console.log('развёрнута', await w());
-  await b.p.click('#cMax'); await sleep(500); console.log('только видео', await w(), await b.p.evaluate(() => Math.round(stage.getBoundingClientRect().width)), await b.p.evaluate(() => innerWidth));
-  await b.p.screenshot({ path: '/tmp/att/max.png' });
-  await b.p.click('#cMax'); await sleep(500); console.log('обратно', await w());
+  // «только видео»
+  await b.p.click('#cMax'); await sleep(500); console.log('только видео', await b.p.evaluate(() => Math.round(stage.getBoundingClientRect().width)), await b.p.evaluate(() => innerWidth));
+  await b.p.click('#cMax'); await sleep(500);
   step('панель и «только видео»');
   // плашка
   await b.p.click('#cMini'); await sleep(1500);

@@ -30,6 +30,10 @@ let peer, current = null;
 // ---------- журнал ----------
 const logs = [];
 function log(text) { logs.push(new Date().toLocaleTimeString('ru') + '  ' + text); if (logs.length > 300) logs.shift(); }
+// необработанные ошибки попадают в тот же журнал: по нему можно разобраться, что пошло не так
+const errorCount = { n: 0 };
+window.addEventListener('error', (e) => { errorCount.n++; log('ОШИБКА: ' + String(e.message).slice(0, 200) + (e.filename ? ' (' + String(e.filename).split('/').pop() + ':' + e.lineno + ')' : '')); });
+window.addEventListener('unhandledrejection', (e) => { errorCount.n++; log('ОШИБКА (promise): ' + String(e.reason?.message || e.reason).slice(0, 200)); });
 
 // ---------- хранилище ----------
 function newId(n = 12) {
