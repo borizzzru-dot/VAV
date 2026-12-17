@@ -19,7 +19,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     if (fresh) {
       await p.evaluate((n) => { Object.assign(cfg, { name: n, server: 'http://127.0.0.1:9000/' }); renderMe(); restartPeer(); }, n);
     }
-    await p.waitForSelector('.state.on');
+    await p.waitForFunction(() => document.getElementById('netState').classList.contains('on'));
     return { app, p, id: await p.textContent('#myId') };
   }
   const a = await launch('Anna', true); let b = await launch('Boris', true);

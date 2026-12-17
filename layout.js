@@ -52,6 +52,7 @@ function paintPanel() {
 $('upMic').onclick = () => { LAY.muted = !LAY.muted; paintPanel(); if (typeof roomApplyAudio === 'function') roomApplyAudio(); if (call && !!call.mic?.enabled === LAY.muted) $('cMic').click(); };
 $('upDeaf').onclick = () => { LAY.deaf = !LAY.deaf; if (LAY.deaf) LAY.muted = true; else if (LAY.deaf === false) LAY.muted = LAY.muted; paintPanel(); if (typeof roomApplyAudio === 'function') roomApplyAudio(); document.querySelectorAll('#rOut,#rVoice,#rSystem').forEach((a) => { a.dataset.deaf = LAY.deaf ? '1' : ''; if (LAY.deaf) a.volume = 0; else a.volume = 1; }); };
 function syncPanel() {
+  if (!cfg) return; // данные ещё загружаются: панель обновится из renderMe
   paintAva($('upAva'), myId, cfg.name, cfg.avatar); $('upAva').className = 'ava on';
   $('upName').textContent = cfg.name || 'Без имени';
   $('upState').textContent = ($('netState').textContent || '').replace('● ', '');

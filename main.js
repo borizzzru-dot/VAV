@@ -111,7 +111,7 @@ function create() {
   win = new BrowserWindow({
     width: 1180, height: 780, minWidth: 860, minHeight: 580, title: 'VAV', backgroundColor: '#14161c',
     icon: path.join(__dirname, 'icon.png'),
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), backgroundThrottling: false, spellcheck: true, plugins: true }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), backgroundThrottling: false, spellcheck: true, plugins: true, contextIsolation: true, sandbox: true, nodeIntegration: false, webSecurity: true, allowRunningInsecureContent: false }
   });
   // скрытое меню нужно, чтобы работали сочетания клавиш буфера обмена
   Menu.setApplicationMenu(Menu.buildFromTemplate([{ label: 'Правка', submenu: [{ role: 'undo' }, { role: 'redo' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] }]));
@@ -215,7 +215,7 @@ app.whenReady().then(() => {
   ipcMain.handle('fs-write', (_e, h, data) => { const f = handles.get(h); if (f) fs.writeSync(f.fd, Buffer.from(data)); });
   ipcMain.handle('fs-close', (_e, h) => closeFile(h));
   ipcMain.handle('fs-abort', (_e, h) => { const f = handles.get(h); if (f) { closeFile(h); fs.rmSync(f.path, { force: true }); } });
-  ipcMain.handle('fs-show', (_e, p) => { if (fs.existsSync(p)) shell.showItemInFolder(p); else return false; return true; });
+  ipcMain.handle('fs-show', (_e, p) => { if (typeof p !== 'string' || !readable(p) || !fs.existsSync(p)) return false; shell.showItemInFolder(p); return true; });
 
   ipcMain.handle('fs-read', (_e, p) => {
     if (!readable(p) || !fs.existsSync(p)) return null;
