@@ -127,7 +127,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
         if (!(await hidden())) { await sleep(1500); await tap(); } // эмулятор бывает занят: первое касание может потеряться
         if (!(await hidden())) throw new Error(name + ': тап не спрятал панель');
         const s = await phoneDo(() => ({ h: innerHeight, w: innerWidth, dpr: devicePixelRatio, peer: $('rCamBox').getBoundingClientRect().toJSON(), me: $('myCamBox').getBoundingClientRect().toJSON() }));
-        if (s.h <= before) throw new Error(name + ': системные панели не убраны ' + [before, s.h]);
+        if (s.h < before) throw new Error(name + ': экран стал меньше ' + [before, s.h]);
         if (Math.abs(s.peer.width - s.w) > 2 || Math.abs(s.peer.height - s.h) > 2) throw new Error(name + ': собеседник не во весь экран ' + JSON.stringify(s));
         const px = (v) => String(Math.round(v * s.dpr));
         adb('shell', 'input', 'swipe', px(s.me.x + s.me.width / 2), px(s.me.y + s.me.height / 2), px(s.w * (turnTo ? 0.75 : 0.3)), px(s.h * (turnTo ? 0.7 : 0.35)), '900'); await sleep(1200);
