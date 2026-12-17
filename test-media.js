@@ -1,3 +1,13 @@
+// имена файлов с кириллицей: в системе без UTF-8 браузер их не откроет — перезапускаемся с нужной локалью
+if (!/utf-?8/i.test(process.env.LC_ALL || process.env.LANG || '')) {
+  const r = require('child_process').spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit', env: { ...process.env, LANG: 'C.UTF-8', LC_ALL: 'C.UTF-8' } });
+  process.exit(r.status ?? 1);
+}
+// недостающие файлы для проверки создаются сами
+{
+  const fs_ = require('fs'), dir = '/tmp/att/'; fs_.mkdirSync(dir, { recursive: true });
+  if (!fs_.existsSync(dir + 'заметки.txt')) fs_.writeFileSync(dir + 'заметки.txt', 'Заметки для проверки\nвторая строка\n');
+}
 const { _electron } = require('playwright-core');
 const { PeerServer } = require('peer');
 const fs = require('fs');
