@@ -119,3 +119,11 @@ body[data-tab=me] .apptitle b,body[data-tab=set] .apptitle b{visibility:hidden}
 .ios #contacts li::after,.ios #contacts li::before{display:none}
 .ios .row-item,.ios .card .row-item,.ios .card .row-item+.row-item,.ios .row-item+.row-item{border:0;border-top:0;box-shadow:none}
 .ios .apptitle .state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+
+/* настройки: весь поясняющий текст — в аккуратных плитках с мелким шрифтом */
+.mobile .panes p,.mobile .panes pre,.mobile .panes .hint,.mobile .panes small,.mobile .panes progress+p{background:var(--cd,var(--card));border-radius:14px;padding:10px 14px;margin:8px 0;font-size:12.5px;line-height:1.4;color:var(--mute);box-shadow:var(--shd,none);white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+.mobile .panes p:empty{display:none}
+.mobile .panes pre{font-family:inherit}
+.mobile .panes h2{font-size:15px}.mobile .panes h3{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:16px 4px 4px}
+.mobile .panes b{color:var(--text)}
+.mobile .abbr{background:var(--cd,var(--card));border-radius:14px;padding:10px 14px;margin:12px 16px;font-size:12px}

@@ -121,7 +121,7 @@ body.mobile.inchat main,body.mobile.incall main{display:flex}
 .mobile .tile:not(.big){width:28vw;max-width:150px;aspect-ratio:3/4;right:10px;top:92px;z-index:2;box-shadow:0 6px 20px #0008}
 .mobile .tile:not(.big) video{object-fit:cover}
 .mobile #myCamBox:not(.big){top:auto;bottom:12px}
-.mobile .tile.big#rCamBox video,.mobile .tile.big#myCamBox video{object-fit:cover}
+.mobile .tile.big#rCamBox video,.mobile .tile.big#myCamBox video{object-fit:contain}
 .mobile #tiles .who-tag{display:none}
 .mobile #tiles .tools,.mobile #tiles .unspot,.mobile #chips{display:none!important}
 .mobile #noVideo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font-size:24px}
@@ -222,3 +222,10 @@ body.pip .bar,body.pip .info,body.pip .flags,body.pip .tile:not(.big),body.pip #
 
 /* панель спрятана на телефоне: имя и время убираются, своё окошко остаётся */
 body.mobile.barhidden #call{background:#000}
+
+/* видеозвонок во весь экран: картинка под вырезом камеры, кнопки и подписи — в безопасной зоне */
+.mobile #call .info{top:calc(10px + var(--sat,0px));left:calc(10px + var(--sal,0px))}
+.mobile #call .bar{padding-bottom:calc(14px + var(--sab,0px));padding-left:var(--sal,0px);padding-right:var(--sar,0px)}
+.mobile .tile:not(.big){top:calc(92px + var(--sat,0px));right:calc(10px + var(--sar,0px))}
+.mobile #myCamBox:not(.big){top:auto;bottom:calc(12px + var(--sab,0px))}
+@media (orientation:landscape){.mobile #call .bar{padding-top:6px;padding-bottom:calc(8px + var(--sab,0px))}.mobile .tile:not(.big){top:calc(60px + var(--sat,0px))}}

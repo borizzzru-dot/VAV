@@ -80,6 +80,8 @@ function messageMenu(id, m, x, y) {
   if (m.fname && m.kind !== 'audio') items.push({ text: '👁 Открыть', run: () => openViewer(id, m) });
   if (m.kind === 'image') items.push({ text: '🖼 Копировать картинку', run: () => copyImage(m) });
   if (m.mid) items.push({ text: '➡ Переслать…', run: () => forwardMenu(id, m, x, y) });
+  if (m.mid) items.push({ text: contacts[id]?.pinMid === m.mid ? '📌 Открепить' : '📌 Закрепить', run: () => pinMessage(id, m) });
+  if (m.mid && !m.out) items.push({ text: '⚠️ Пожаловаться', bad: true, run: () => reportMessage(id, m) });
   if (m.out && m.status && !m.fname) items.push({ text: '✏️ Изменить', run: () => setCompose({ mode: 'edit', m }) });
   if (m.out && m.mid) items.push({ text: '🗑 Удалить у всех', bad: true, run: async () => { if (await ask('Удалить сообщение у вас и у собеседника?')) deleteMessage(id, m, true); } });
   items.push({ text: '🗑 Удалить у меня', bad: true, run: () => deleteMessage(id, m, false) });

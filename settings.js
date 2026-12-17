@@ -208,8 +208,8 @@ native.version().then((v) => ($('updCur').textContent = v));
 let installing = false; // запоздавшее сообщение о ходе загрузки не должно затирать итог
 native.onUpdateProgress((pct) => { if (!installing) return; $('updBar').value = pct; $('updState').textContent = `Скачиваю: ${pct}%`; });
 $('updCheck').onclick = checkUpdate;
-$('updRepo').onclick = () => native.updateOpen('repo');
-$('updReleases').onclick = () => native.updateOpen('releases');
+if ($('updRepo')) $('updRepo').onclick = () => native.updateOpen('repo'); // в Android-версии блока «Репозиторий» нет
+if ($('updReleases')) $('updReleases').onclick = () => native.updateOpen('releases');
 $('sAutoUpd').onchange = () => { cfg.autoUpdate = $('sAutoUpd').checked; save(); };
 $('updInstall').onclick = async () => {
   if (call) return ($('updState').textContent = 'Сначала завершите звонок.');

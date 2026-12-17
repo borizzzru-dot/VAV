@@ -610,9 +610,15 @@ function renderMessages() {
     const chips = reactChips(id, m);
     if (chips) d.append(chips);
     d.oncontextmenu = (e) => { e.preventDefault(); messageMenu(id, m, e.clientX, e.clientY); };
+    // нажатие на сообщение открывает то же меню (ссылки, кнопки, вложения и выделение текста не трогаем)
+    d.onclick = (e) => {
+      if (e.target.closest('a, button, audio, video, img, input, .quote, .tile, .chips') || String(window.getSelection()).trim()) return;
+      messageMenu(id, m, e.clientX, e.clientY);
+    };
     nodes.push(d);
   });
   box.replaceChildren(...nodes);
+  renderPin();
   if (bottom) box.scrollTop = box.scrollHeight;
   paintDown();
 }

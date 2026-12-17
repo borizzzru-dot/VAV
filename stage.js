@@ -56,42 +56,65 @@ $('stage').addEventListener('click', (e) => {
 }, true);
 $('stage').addEventListener('dblclick', () => clearTimeout(barTimer), true);
 
-// ---------- своё окошко камеры можно переносить по всему экрану ----------
-let minePos = null, mineDrag = null, draggedAt = 0; // положение хранится долями свободного места и переживает поворот
+// ---------- маленькие окошки можно переносить по всему экрану ----------
+// Положение хранится долями свободного места и переживает поворот и смену размера.
+const floatPos = { screen: null, cam: null, mine: null };
+let drag = null, draggedAt = 0;
 const myBox = $('myCamBox');
-const mineFloats = () => !myBox.hidden && (has('mobile') ? !myBox.classList.contains('big') : has('barhidden') && !myBox.classList.contains('full'));
-function placeMine() {
-  const s = myBox.style, area = $('tiles');
-  if (!minePos || !mineFloats() || !area.clientWidth || !myBox.offsetWidth) return void (s.left = s.top = s.right = s.bottom = '');
-  s.left = Math.round(minePos.x * Math.max(0, area.clientWidth - myBox.offsetWidth)) + 'px';
-  s.top = Math.round(minePos.y * Math.max(0, area.clientHeight - myBox.offsetHeight)) + 'px';
-  s.right = s.bottom = 'auto';
+const boxOf = (k) => $(TILES[k]);
+const floats = (k) => {
+  const b = boxOf(k); if (b.hidden) return false;
+  if (has('mobile')) return k === 'mine' && !b.classList.contains('big');
+  return has('barhidden') && !b.classList.contains('full');
+};
+function placeFloats() {
+  const area = $('tiles'); let top = 52;
+  for (const k of Object.keys(TILES)) {
+    const b = boxOf(k), s = b.style;
+    if (!floats(k) || !area.clientWidth || !b.offsetWidth) { s.left = s.top = s.right = s.bottom = ''; continue; }
+    const p = floatPos[k];
+    if (p) {
+      s.left = Math.round(p.x * Math.max(0, area.clientWidth - b.offsetWidth)) + 'px';
+      s.top = Math.round(p.y * Math.max(0, area.clientHeight - b.offsetHeight)) + 'px';
+      s.right = s.bottom = 'auto';
+    } else if (has('mobile') || k === 'mine') {
+      s.left = s.top = s.right = s.bottom = '';
+    } else { // по умолчанию окошки собеседника встают столбиком справа сверху
+      s.left = s.bottom = 'auto'; s.right = '12px'; s.top = top + 'px'; top += b.offsetHeight + 8;
+    }
+  }
 }
-myBox.addEventListener('pointerdown', (e) => {
-  if (e.button || !mineFloats() || e.target.closest('button')) return;
-  mineDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: myBox.offsetLeft, top: myBox.offsetTop, moved: false };
-});
+const placeMine = placeFloats;
+for (const k of Object.keys(TILES)) {
+  const b = boxOf(k);
+  b.addEventListener('pointerdown', (e) => {
+    if (e.button || !floats(k) || e.target.closest('button')) return;
+    drag = { k, id: e.pointerId, x: e.clientX, y: e.clientY, left: b.offsetLeft, top: b.offsetTop, moved: false };
+  });
+  b.addEventListener('dragstart', (e) => e.preventDefault());
+}
 window.addEventListener('pointermove', (e) => {
-  const d = mineDrag; if (!d || e.pointerId !== d.id) return;
+  const d = drag; if (!d || e.pointerId !== d.id) return;
   const dx = e.clientX - d.x, dy = e.clientY - d.y;
   if (!d.moved && Math.hypot(dx, dy) < 8) return;
   d.moved = true;
-  const free = (a, b) => Math.max(1, a - b), part = (v, max) => Math.max(0, Math.min(1, v / max));
-  minePos = { x: part(d.left + dx, free($('tiles').clientWidth, myBox.offsetWidth)), y: part(d.top + dy, free($('tiles').clientHeight, myBox.offsetHeight)) };
-  placeMine();
+  const b = boxOf(d.k), area = $('tiles');
+  const free = (a, c) => Math.max(1, a - c), part = (v, max) => Math.max(0, Math.min(1, v / max));
+  floatPos[d.k] = { x: part(d.left + dx, free(area.clientWidth, b.offsetWidth)), y: part(d.top + dy, free(area.clientHeight, b.offsetHeight)) };
+  placeFloats();
 });
-const dropMine = (e) => {
-  if (!mineDrag || e.pointerId !== mineDrag.id) return;
-  if (mineDrag.moved) draggedAt = Date.now();
-  mineDrag = null;
+const dropDrag = (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (drag.moved) draggedAt = Date.now();
+  drag = null;
 };
-window.addEventListener('pointerup', dropMine);
-window.addEventListener('pointercancel', dropMine);
+window.addEventListener('pointerup', dropDrag);
+window.addEventListener('pointercancel', dropDrag);
 // перенос окошка — не щелчок
 window.addEventListener('click', (e) => { if (Date.now() - draggedAt < 350 && e.target.closest?.('#stage')) { draggedAt = 0; e.stopPropagation(); e.preventDefault(); } }, true);
-myBox.addEventListener('dragstart', (e) => e.preventDefault());
-const watch = new ResizeObserver(placeMine); // поворот экрана, скрытие панели, смена крупного плана
-watch.observe($('tiles')); watch.observe(myBox);
+const watch = new ResizeObserver(placeFloats); // поворот экрана, скрытие панели, смена крупного плана
+watch.observe($('tiles'));
+for (const k of Object.keys(TILES)) watch.observe(boxOf(k));
 
 // ---------- качество: сообщаем, что смотрим ----------
 let sentView = '';
@@ -220,3 +243,11 @@ $('cMax').onclick = () => {
   uiSet('videoonly', on); applyFrame(); layout();
 };
 applyFrame();
+
+// ---------- верхняя панель звонка: свернуть / развернуть ----------
+(() => {
+  let min = false; try { min = localStorage.getItem('vav.infomin') === '1'; } catch {}
+  const apply = () => { document.body.classList.toggle('infohidden', min); $('infoMin').title = min ? 'Развернуть верхнюю панель' : 'Свернуть верхнюю панель'; };
+  $('infoMin').onclick = (e) => { e.stopPropagation(); min = !min; try { localStorage.setItem('vav.infomin', min ? '1' : '0'); } catch {} apply(); };
+  apply();
+})();

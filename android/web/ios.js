@@ -121,7 +121,8 @@ paintPage = function () {
         tgRow('data', '#6a7be0', 'Данные и система', 'Работа в фоне, батарея, память', () => settingsTab('system')),
         tgRow('pulse', '#8a8f98', 'Диагностика', 'Проверка связи и устройств', () => settingsTab('diag')),
         tgRow('refresh', '#2fb36a', 'Обновление', 'Новая версия VAV', () => settingsTab('update'))),
-      card(tgRow('star', '#f0b429', 'Избранное', '', openFavorites), tgRow('archive', '#8a8f98', 'Архив', '', openArchive)));
+      card(tgRow('star', '#f0b429', 'Избранное', '', openFavorites), tgRow('archive', '#8a8f98', 'Архив', '', openArchive)),
+      Object.assign(mk('p', 'abbr'), { innerHTML: '<b>VAV</b> — Verified Audio-Video' }));
   }
   if (tab === 'me') {
     const act = (icon, text, fn) => { const b = mk('button', '', svgOf(icon) + `<span>${text}</span>`); b.type = 'button'; b.onclick = fn; return b; };

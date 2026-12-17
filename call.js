@@ -188,7 +188,7 @@ function endCall(tell, reason) {
   clearTimeout(c.timeout); clearTimeout(c.lost);
   c.mirror?.stop(); c.mirror = null;
   [c.mic, c.cam, c.screen, c.sys].forEach((t) => t?.stop());
-  setBar(false); minePos = null;
+  setBar(false); floatPos.mine = floatPos.cam = floatPos.screen = null;
   spot = null; holdUntil = 0; sentView = '';
   c.pc?.close();
   closePops(); closeMenu(); stopAudio();

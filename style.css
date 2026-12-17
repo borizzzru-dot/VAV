@@ -256,5 +256,36 @@ body.barhidden .info,body.barhidden .who-tag,body.barhidden .unspot{opacity:0;po
 #myCamBox{touch-action:none;user-select:none}
 body.barhidden:not(.mobile) #tiles{display:block;padding:0}
 body.barhidden:not(.mobile) .tile{position:absolute;width:22%;min-width:140px;max-width:280px;aspect-ratio:16/9;right:12px;top:52px;z-index:2;box-shadow:0 6px 24px #000a;cursor:pointer}
-body.barhidden:not(.mobile) #myCamBox{top:auto;bottom:12px;cursor:grab}
+body.barhidden:not(.mobile) #myCamBox{top:auto;bottom:12px}
+body.barhidden:not(.mobile) .tile:not(.full){cursor:grab}
+body.barhidden:not(.mobile) .tile.full{top:0!important;bottom:0!important;left:0!important;right:0!important}
 body.barhidden:not(.mobile) .tile.full{position:absolute;inset:0;width:auto;height:auto;max-width:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:#000;z-index:0;cursor:default}
+
+/* верхняя панель звонка сворачивается в одну кнопку */
+.info #infoMin{padding:0 6px;line-height:1;font-size:15px;background:transparent;border:0;color:inherit}
+body.infohidden .info>*:not(#infoMin){display:none}
+body.infohidden .info{padding:3px 8px;gap:0}
+body.infohidden #tiles{padding-top:36px}
+body.infohidden .info #infoMin{transform:rotate(180deg)}
+body.barhidden .info #infoMin{pointer-events:none}
+
+/* чат во время звонка: своя широкая колонка, список контактов прячется, шапка компактная */
+body.calltalk:not(.callmini):not(.mobile) #call{flex:1 1 0;min-width:360px}
+body.calltalk:not(.callmini):not(.mobile) #chat{flex:0 0 clamp(340px,36vw,480px);max-width:none;min-height:0;border-left:1px solid var(--line)}
+body.calltalk:not(.callmini):not(.mobile) aside:not(#info),body.calltalk:not(.callmini):not(.mobile) #rail{display:none!important}
+body.calltalk #chat header{flex-wrap:nowrap;gap:6px;padding:8px 12px;min-height:0}
+body.calltalk #chat header .actions{flex:none;flex-wrap:nowrap}
+body.calltalk #chat header .actions #btnAudio,body.calltalk #chat header .actions #btnVideo,body.calltalk #chat header .actions #btnRename,body.calltalk #chat header .actions #btnDelete{display:none}
+body.calltalk #messages{min-height:0}
+body.calltalk .msg{max-width:88%}
+body.calltalk.bottom:not(.mobile) #chat{flex:0 0 40%;max-height:none;border-left:0;border-top:1px solid var(--line)}
+body.calltalk.bottom:not(.mobile) #call{min-height:200px;min-width:0}
+
+#pinBar{display:flex;align-items:center;gap:8px;padding:6px 14px;background:var(--card);border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+#pinBar .pin-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pinBar button{padding:0 6px}
+.menu .react-row.wrap{flex-wrap:wrap}
+.menu .react-row button.exp{color:var(--mute)}
+.menu .react-row button[hidden]{display:none}
+#pinBar[hidden]{display:none}
+.abbr{margin:10px 0 0;text-align:center;color:var(--mute);font-size:12px}

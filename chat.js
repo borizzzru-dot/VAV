@@ -54,7 +54,7 @@ function retry(id, m) {
 setInterval(() => { if (current && contacts[current]?.log.some((m) => m.status === 'sent') && !isOnline(current)) renderMessages(); }, 10000);
 
 // ---------- реакции ----------
-const EMOJI = ['👍', '❤️', '😂', '😮', '😢', '🔥', '👏', '✅'];
+const EMOJI = ['👍', '❤️', '👎', '🔥', '🥰', '👏', '😁', '😂', '😮', '😢', '✅'], FIRST_REACTS = 7;
 const goodReacts = (list) => (Array.isArray(list) ? EMOJI.filter((e) => list.includes(e)) : []);
 function toggleReact(id, m, emoji) {
   const c = contacts[id]; if (!c?.log.includes(m)) return;
@@ -66,11 +66,19 @@ function toggleReact(id, m, emoji) {
 }
 function reactPicker(id, m) {
   const row = document.createElement('div'); row.className = 'react-row';
-  for (const e of EMOJI) {
+  const more = EMOJI.slice(FIRST_REACTS).map((e) => {
+    const b = button(e, () => { closeMenu(); toggleReact(id, m, e); });
+    if (m.reacts?.includes(e)) b.className = 'sel';
+    b.hidden = true; return b;
+  });
+  for (const e of EMOJI.slice(0, FIRST_REACTS)) {
     const b = button(e, () => { closeMenu(); toggleReact(id, m, e); });
     if (m.reacts?.includes(e)) b.className = 'sel';
     row.append(b);
   }
+  const exp = button('⌄', () => { const open = more[0].hidden; more.forEach((b) => { b.hidden = !open; }); exp.textContent = open ? '⌃' : '⌄'; row.classList.toggle('wrap', open); });
+  exp.title = 'Ещё реакции'; exp.className = 'exp';
+  row.append(exp, ...more);
   return row;
 }
 function reactChips(id, m) {
@@ -163,3 +171,29 @@ window.addEventListener('beforeunload', dockChat);
 $('btnPop').onclick = () => (chatWin ? dockChat() : popChat());
 $('awayBack').onclick = dockChat;
 $('awayShow').onclick = () => chatWin?.focus();
+
+// ---------- закреплённое сообщение и жалоба ----------
+function pinMessage(id, m) {
+  const c = contacts[id]; if (!c || !m.mid) return;
+  if (c.pinMid === m.mid) delete c.pinMid; else c.pinMid = m.mid;
+  save(); renderPin(); toast(c.pinMid ? 'Сообщение закреплено' : 'Сообщение откреплено');
+}
+function renderPin() {
+  const bar = $('pinBar'); if (!bar) return;
+  const c = contacts[current], m = c?.pinMid && c.log.find((x) => x.mid === c.pinMid);
+  if (!m) { bar.hidden = true; if (c?.pinMid) delete c.pinMid; return; }
+  bar.hidden = false;
+  bar.querySelector('.pin-text').textContent = m.fname ? '📎 ' + m.fname : m.text.slice(0, 120);
+  bar.onclick = (e) => {
+    if (e.target.closest('button')) return;
+    const t = $('messages').querySelector(`[data-mid="${CSS.escape(m.mid)}"]`);
+    if (t) { t.scrollIntoView({ block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1500); }
+  };
+  bar.querySelector('button').onclick = () => pinMessage(current, m);
+}
+async function reportMessage(id, m) {
+  if (!(await ask('Пожаловаться на сообщение? Оно будет скрыто у вас, жалоба сохранится только на этом устройстве — сервера у VAV нет.'))) return;
+  m.reported = true; save();
+  deleteMessage(id, m, false);
+  toast('Жалоба сохранена. Можно заблокировать собеседника в его меню.');
+}

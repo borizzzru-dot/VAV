@@ -84,6 +84,8 @@ public class MainActivity extends Activity {
     private SharedPreferences prefs;
     private WebView web;
     private View top, bottom;
+    private LinearLayout rootBox;
+    private boolean fullBleed; // видеозвонок: картинка идёт под вырезом камеры и системными панелями
     private ValueCallback<Uri[]> picking;
     private PermissionRequest waiting;
     private int backupId;
@@ -134,16 +136,27 @@ public class MainActivity extends Activity {
         box.addView(top, new LinearLayout.LayoutParams(-1, 0));
         box.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
         box.addView(bottom, new LinearLayout.LayoutParams(-1, 0));
+        rootBox = box;
         setContentView(box);
+        if (Build.VERSION.SDK_INT >= 30) getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+        else if (Build.VERSION.SDK_INT >= 28) getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
         // от края до края: сами отступаем под системные панели, вырез и клавиатуру
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
             box.setOnApplyWindowInsetsListener((v, insets) -> {
                 Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
                 Insets ime = insets.getInsets(WindowInsets.Type.ime());
-                height(top, bars.top);
-                height(bottom, Math.max(bars.bottom, ime.bottom));
-                box.setPadding(bars.left, 0, bars.right, 0);
+                float d = getResources().getDisplayMetrics().density;
+                Insets cut = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                if (fullBleed) { // во весь экран: отступы отдаём странице, она сама уводит кнопки из-под выреза
+                    height(top, 0); height(bottom, ime.bottom); box.setPadding(0, 0, 0, 0);
+                } else {
+                    height(top, bars.top);
+                    height(bottom, Math.max(bars.bottom, ime.bottom));
+                    box.setPadding(bars.left, 0, bars.right, 0);
+                }
+                final String js = "(function(){var s=document.documentElement.style;s.setProperty('--sat','" + (fullBleed ? Math.round(cut.top / d) : 0) + "px');s.setProperty('--sab','" + (fullBleed ? Math.round(cut.bottom / d) : 0) + "px');s.setProperty('--sal','" + (fullBleed ? Math.round(cut.left / d) : 0) + "px');s.setProperty('--sar','" + (fullBleed ? Math.round(cut.right / d) : 0) + "px');})()";
+                if (web != null) web.evaluateJavascript(js, null);
                 return WindowInsets.CONSUMED;
             });
         }
@@ -492,6 +505,7 @@ public class MainActivity extends Activity {
     /** Во весь экран на время видеозвонка: строка состояния и кнопки возвращаются свайпом от края. */
     @SuppressWarnings("deprecation")
     private void immersive(boolean on) {
+        if (!on && fullBleed) return; // в видеозвонке панели остаются скрытыми
         if (Build.VERSION.SDK_INT >= 30) {
             WindowInsetsController c = getWindow().getInsetsController();
             if (c == null) return;
@@ -511,6 +525,8 @@ public class MainActivity extends Activity {
         inCall = on;
         videoCall = video;
         if (!changed) return;
+        boolean bleed = on && video;
+        if (bleed != fullBleed) { fullBleed = bleed; immersive(bleed); if (rootBox != null) rootBox.requestApplyInsets(); }
         if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else {
             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
