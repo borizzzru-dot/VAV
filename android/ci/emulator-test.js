@@ -100,6 +100,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
   });
   await sleep(500); await shot('03-chat');
 
+  adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed'); // подсказку о полном экране человек закрывает один раз
   await check('видеозвонок: картинка в обе стороны', async () => {
     await phoneDo(() => $('btnVideo').click());
     await pc.waitForSelector('#ring[open]'); await pc.click('#ringYes');
