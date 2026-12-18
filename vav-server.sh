@@ -22,6 +22,8 @@ mkdir -p "$DIR"; cd "$DIR"
 if [ ! -f secrets ]; then
   printf 'KEY=%s\nUSER_=%s\nPASS=%s\n' "$(openssl rand -hex 12)" "vav$(openssl rand -hex 3)" "$(openssl rand -hex 16)" > secrets
 fi
+# общий секрет для временных паролей ретранслятора (добавляется и к старой установке)
+grep -q '^SECRET=' secrets || printf 'SECRET=%s\n' "$(openssl rand -hex 24)" >> secrets
 . ./secrets
 if [ ! -f cert.pem ]; then
   openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 3650 \
@@ -32,8 +34,21 @@ fi
 cat > server.js <<JS
 const fs = require('fs');
 const { PeerServer } = require('peer');
-PeerServer({ port: $PORT, host: '0.0.0.0', path: '/', key: '$KEY', allow_discovery: false,
+const crypto = require('crypto');
+const app = PeerServer({ port: $PORT, host: '0.0.0.0', path: '/', key: '$KEY', allow_discovery: false,
   ssl: { key: fs.readFileSync('$DIR/key.pem'), cert: fs.readFileSync('$DIR/cert.pem') } });
+// временные данные для ретранслятора: приложению не нужно хранить постоянный пароль
+const hits = new Map();
+setInterval(() => hits.clear(), 60000).unref();
+app.get('/vav/turn', (req, res) => {
+  const n = (hits.get(req.ip) || 0) + 1; hits.set(req.ip, n);
+  res.set('Cache-Control', 'no-store');
+  if (n > 20) return res.status(429).json({ error: 'slow down' });
+  if (req.query.key !== '$KEY') return res.status(403).json({ error: 'bad key' });
+  const ttl = 6 * 3600, user = String(Math.floor(Date.now() / 1000) + ttl);
+  const pass = crypto.createHmac('sha1', '$SECRET').update(user).digest('base64');
+  res.json({ u: user, w: pass, ttl, t: 3478 });
+});
 JS
 
 id vav >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin vav
@@ -49,6 +64,10 @@ fingerprint
 lt-cred-mech
 realm=vav
 user=$USER_:$PASS
+use-auth-secret
+static-auth-secret=$SECRET
+user-quota=20
+total-quota=400
 no-tls
 no-dtls
 no-cli

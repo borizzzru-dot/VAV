@@ -9,7 +9,7 @@ const DEFAULTS = {
   mic: '', out: '', ringOut: '', noise: true, echo: true, gain: true,
   autoUpdate: true, autoSpot: false, mirrorPeer: false, volAll: 100, volVoice: 200, volSys: 100, conn: '',
   cam: '', res: '720', fps: '30', screenFps: '30', codec: '', mirror: true,
-  xenc: false, relay: false, server: '', turn: '', turnUser: '', turnPass: '', metered: ''
+  xenc: false, relay: false, server: '', turn: '', turnUser: '', turnPass: '', metered: '', builtin: true
 };
 let cfg, myId, contacts, blocked, hasPassword = false;
 // У одного человека может быть несколько устройств: «контакт» один, а у него список устройств.
@@ -128,6 +128,32 @@ function parseConn(s) {
     return ok ? c : null;
   } catch { return null; }
 }
+// ---------- встроенный сервер VAV: адрес известен приложению, пароль ретранслятора выдаётся на 6 часов ----------
+const BUILTIN = { h: '152.228.96.40', p: 443, t: 3478, k: '908e6b32e777fe4115a95fe0', f: 'sha256/7par529W3sijNIEcCjWeYqzNSHaQpFBpuFrt7QPtP18=' };
+const builtinOn = () => cfg.builtin !== false && !cfg.conn && !cfg.server;
+function builtinConn() {
+  if (!builtinOn()) return null;
+  const b = cfg.bi, fresh = b && b.u && Date.now() < b.exp - 60e3;
+  return fresh ? { ...BUILTIN, u: b.u, w: b.w } : { ...BUILTIN };
+}
+const serverConn = () => parseConn(cfg.conn) || builtinConn();
+async function loadBuiltin(force) {
+  if (!builtinOn()) return false;
+  const b = cfg.bi;
+  if (!force && b?.u && Date.now() < b.exp - 3600e3) return true;
+  try {
+    await native.pin(BUILTIN.h, BUILTIN.f);
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(`https://${BUILTIN.h}:${BUILTIN.p}/vav/turn?key=${BUILTIN.k}`, { signal: ctl.signal, cache: 'no-store' }).finally(() => clearTimeout(timer));
+    if (!r.ok) throw new Error('ответ ' + r.status);
+    const d = await r.json();
+    if (!d.u || !d.w || !(d.ttl > 0)) throw new Error('неожиданный ответ');
+    cfg.bi = { u: String(d.u), w: String(d.w), exp: Date.now() + d.ttl * 1000 }; save();
+    log('Встроенный сервер: временный пароль ретранслятора получен');
+    return true;
+  } catch (e) { log('Встроенный сервер: ' + (e.message || e) + ' (обновите скрипт на сервере, если пароль не выдаётся)'); return !!(b?.u && Date.now() < b.exp); }
+}
+setInterval(() => { if (typeof cfg !== 'undefined' && cfg) loadBuiltin(); }, 1800e3);
 // ---------- ретранслятор Metered: имя приложения и ключ → список ICE-серверов ----------
 // Ключ приложения (apiKey) рассчитан на клиентскую часть; секретный ключ аккаунта Metered в программу вводить не нужно.
 function meteredUrl(s) {
@@ -155,16 +181,16 @@ async function loadMetered(force) {
 }
 setInterval(() => { if (typeof cfg !== 'undefined' && cfg?.metered) loadMetered(); }, 3600e3);
 function iceConfig() {
-  const own = parseConn(cfg.conn);
+  const own = serverConn();
   const iceServers = own
-    ? [{ urls: `stun:${own.h}:${own.t}` }, { urls: [`turn:${own.h}:${own.t}?transport=udp`, `turn:${own.h}:${own.t}?transport=tcp`], username: own.u, credential: own.w }]
+    ? [{ urls: `stun:${own.h}:${own.t}` }, ...(own.u ? [{ urls: [`turn:${own.h}:${own.t}?transport=udp`, `turn:${own.h}:${own.t}?transport=tcp`], username: own.u, credential: own.w }] : [])]
     : [{ urls: ['stun:stun.sipnet.ru:3478', 'stun:stun.l.google.com:19302'] }, ...peerjs.util.defaultConfig.iceServers];
   if (!own && cfg.metered && cfg.meteredUrl === meteredUrl(cfg.metered) && meteredOk(cfg.meteredIce)) iceServers.unshift(...cfg.meteredIce);
   if (!own && cfg.turn) iceServers.unshift({ urls: cfg.turn, username: cfg.turnUser, credential: cfg.turnPass });
   return { iceServers, sdpSemantics: 'unified-plan', iceTransportPolicy: cfg.relay ? 'relay' : 'all' };
 }
 function peerOptions() {
-  const own = parseConn(cfg.conn), opt = { config: iceConfig(), pingInterval: 5000 };
+  const own = serverConn(), opt = { config: iceConfig(), pingInterval: 5000 };
   if (own) Object.assign(opt, { host: own.h, port: own.p, path: '/', secure: true, key: own.k });
   else if (cfg.server) {
     try {
@@ -178,13 +204,15 @@ function setNet(text, cls) { $('netState').textContent = text; $('netState').cla
 const autoContacts = () => [...new Set([...Object.keys(contacts).filter((id) => !contacts[id].pending).flatMap(devsOf), ...(cfg.devs || []).map((d) => d.id).filter((id) => id !== myId)])];
 let starting = 0;
 async function startPeer() {
-  const run = ++starting, own = parseConn(cfg.conn);
+  const run = ++starting;
   if (typeof ensureAccount === 'function') await ensureAccount();
+  await loadBuiltin();
+  const own = serverConn();
   if (!own) await loadMetered();
   await native.pin(own?.h || '', own?.f || '');
   if (run !== starting) return;
   const p = peer = new peerjs.Peer(myId, peerOptions());
-  p.on('open', () => { setNet(own ? '● В сети (свой сервер)' : '● В сети', 'on'); autoContacts().forEach(connect); });
+  p.on('open', () => { setNet(own ? (parseConn(cfg.conn) ? '● В сети (свой сервер)' : '● В сети (сервер VAV)') : '● В сети', 'on'); autoContacts().forEach(connect); });
   p.on('connection', wire);
   p.on('disconnected', () => { if (p !== peer) return; setNet('● Нет связи с сервером, переподключаюсь…', 'off'); setTimeout(() => { if (p === peer && p.disconnected && !p.destroyed) p.reconnect(); }, 2000); });
   p.on('error', (e) => {
@@ -273,10 +301,13 @@ async function gather(config) {
   } finally { pc.close(); }
   return found;
 }
+let out0 = '';
 async function testNetwork() {
-  const mt = !!cfg.metered && !parseConn(cfg.conn) ? await loadMetered(true) : null;
-  const out = [`Сервер знакомств: ${peer?.open ? 'доступен' : 'НЕ доступен'} (${parseConn(cfg.conn) ? 'свой' : cfg.server || 'общедоступный, зарубежный'})`];
-  if (cfg.metered && !parseConn(cfg.conn)) out.push(`Ретранслятор Metered: ${mt ? 'данные получены' : 'данные НЕ получены (проверьте имя приложения и ключ)'}`);
+  out0 = builtinOn() ? ((await loadBuiltin(true)) ? 'выдан' : 'НЕ выдан (обновите скрипт на сервере)') : '';
+  const mt = !!cfg.metered && !serverConn() ? await loadMetered(true) : null;
+  const out = [`Сервер знакомств: ${peer?.open ? 'доступен' : 'НЕ доступен'} (${parseConn(cfg.conn) ? 'свой' : builtinConn() ? 'сервер VAV, Москва' : cfg.server || 'общедоступный, зарубежный'})`];
+  if (out0) out.push('Временный пароль ретранслятора: ' + out0);
+  if (cfg.metered && !serverConn()) out.push(`Ретранслятор Metered: ${mt ? 'данные получены' : 'данные НЕ получены (проверьте имя приложения и ключ)'}`);
   const all = await gather({ ...iceConfig(), iceTransportPolicy: 'all' });
   out.push(`Прямое соединение (STUN): ${all.has('srflx') ? 'внешний адрес определён' : 'внешний адрес НЕ определён'}`);
   const relay = await gather({ ...iceConfig(), iceTransportPolicy: 'relay' });
