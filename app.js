@@ -138,6 +138,7 @@ function builtinConn() {
   return fresh ? { ...BUILTIN, u: b.u, w: b.w } : { ...BUILTIN };
 }
 const serverConn = () => parseConn(cfg.conn) || builtinConn();
+let turnBase = () => `https://${BUILTIN.h}:${BUILTIN.p}`;
 async function loadBuiltin(force) {
   if (!builtinOn()) return false;
   const b = cfg.bi;
@@ -145,7 +146,7 @@ async function loadBuiltin(force) {
   try {
     await native.pin(BUILTIN.h, BUILTIN.f);
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
-    const r = await fetch(`https://${BUILTIN.h}:${BUILTIN.p}/vav/turn?key=${BUILTIN.k}`, { signal: ctl.signal, cache: 'no-store' }).finally(() => clearTimeout(timer));
+    const r = await fetch(`${turnBase()}/vav/turn?key=${BUILTIN.k}`, { signal: ctl.signal, cache: 'no-store' }).finally(() => clearTimeout(timer));
     if (!r.ok) throw new Error('ответ ' + r.status);
     const d = await r.json();
     if (!d.u || !d.w || !(d.ttl > 0)) throw new Error('неожиданный ответ');

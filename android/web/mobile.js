@@ -345,15 +345,17 @@ window.vavAction = async (action, id) => {
 // ---------- свой сервер: туннель с проверкой отпечатка ----------
 let tunnelPort = 0;
 native.pin = async () => {
-  const own = parseConn(cfg.conn);
+  const own = serverConn();
   tunnelPort = own ? await native.pinTunnel(own.h, own.p, own.f) : await native.pinTunnel('', 0, '');
 };
 const baseOptions = peerOptions;
 peerOptions = function () {
   const o = baseOptions();
-  if (parseConn(cfg.conn) && tunnelPort) Object.assign(o, { host: '127.0.0.1', port: tunnelPort, secure: false });
+  if (serverConn() && tunnelPort) Object.assign(o, { host: '127.0.0.1', port: tunnelPort, secure: false });
   return o;
 };
+// выдача временного пароля встроенного сервера тоже идёт через туннель: WebView не доверяет самоподписанному сертификату
+turnBase = () => (tunnelPort ? `http://127.0.0.1:${tunnelPort}` : `https://${BUILTIN.h}:${BUILTIN.p}`);
 
 // ---------- настройки ----------
 const settings = $('settings');

@@ -22,9 +22,13 @@ import javax.net.ssl.X509TrustManager;
  */
 final class Tunnel {
     private ServerSocket server;
+    private String key = "";
 
     synchronized int open(String host, int port, String fingerprint) throws Exception {
+        // тот же сервер уже открыт: порт не меняем, иначе уже работающее соединение потеряет туннель при повторном вызове
+        if (server != null && !server.isClosed() && key.equals(host + ":" + port + ":" + fingerprint)) return server.getLocalPort();
         close();
+        key = host + ":" + port + ":" + fingerprint;
         X509TrustManager trust = new X509TrustManager() {
             public void checkClientTrusted(X509Certificate[] c, String a) throws CertificateException { throw new CertificateException(); }
             public void checkServerTrusted(X509Certificate[] chain, String a) throws CertificateException {
@@ -86,5 +90,6 @@ final class Tunnel {
     synchronized void close() {
         try { if (server != null) server.close(); } catch (Exception ignored) { }
         server = null;
+        key = "";
     }
 }
