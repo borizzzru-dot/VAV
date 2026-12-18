@@ -137,6 +137,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
         if (!(await hidden())) throw new Error(name + ': перенос переключил панель');
         await shot('04-full-' + name);
         await tap();
+        for (let i = 0; i < 6 && (await hidden()); i++) { await sleep(2500); if (await hidden()) await tap(); }
         if (await hidden()) throw new Error(name + ': панель не вернулась');
       }
       await tap(); adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); await sleep(1500);
