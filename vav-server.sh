@@ -42,7 +42,7 @@ const hits = new Map();
 setInterval(() => hits.clear(), 60000).unref();
 app.get('/vav/turn', (req, res) => {
   const n = (hits.get(req.ip) || 0) + 1; hits.set(req.ip, n);
-  res.set('Cache-Control', 'no-store');
+  res.set({ 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' }); // приложение запрашивает с другого источника
   if (n > 20) return res.status(429).json({ error: 'slow down' });
   if (req.query.key !== '$KEY') return res.status(403).json({ error: 'bad key' });
   const ttl = 6 * 3600, user = String(Math.floor(Date.now() / 1000) + ttl);
