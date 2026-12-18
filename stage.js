@@ -143,6 +143,8 @@ function tune() {
     cam = Math.min(cam, Math.max(100e3, c.avail * 0.6));
     screen = Math.max(150e3, c.avail - cam);
   }
+  // узкий канал и без показа экрана: камера не должна занимать больше, чем канал выдерживает (запас 15%)
+  if (c.avail && !screen) cam = Math.min(cam, Math.max(150e3, c.avail * 0.85));
   c.pc.getTransceivers().forEach((t, i) => {
     if (i !== 1 && i !== 2) return;
     const p = t.sender.getParameters(), e = p.encodings?.[0];
@@ -162,7 +164,9 @@ setInterval(async () => {
   const all = await c.pc.getStats(); let avail;
   all.forEach((r) => { if (r.type === 'transport' && r.selectedCandidatePairId) avail = all.get(r.selectedCandidatePairId)?.availableOutgoingBitrate; });
   if (call !== c) return;
-  c.avail = avail; if (c.screen) tune();
+  c.avail = avail;
+  const key = c.screen ? 1 : Math.round((avail || 0) / 100e3); // без показа экрана подстраиваем только при заметном изменении канала
+  if (c.screen || key !== c.tuneKey) { c.tuneKey = key; tune(); }
 }, 4000);
 
 // ---------- крупный план говорящего ----------
