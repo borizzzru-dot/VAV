@@ -197,3 +197,32 @@ async function reportMessage(id, m) {
   deleteMessage(id, m, false);
   toast('Жалоба сохранена. Можно заблокировать собеседника в его меню.');
 }
+
+// ---------- оформление текста: **жирный**, __курсив__, ~~зачёркнутый~~, ||скрытый||, `код`, ссылки ----------
+// Разбор идёт в узлы DOM, а не в HTML: текст собеседника не может подставить свою разметку.
+const RICH = /(`[^`\n]+`)|(\*\*[^\n]+?\*\*)|(__[^\n]+?__)|(~~[^\n]+?~~)|(\|\|[^\n]+?\|\|)|(https?:\/\/[^\s<>"'`]+)/g;
+function richText(text, depth = 0) {
+  const frag = document.createDocumentFragment(); text = String(text); let last = 0, m;
+  const re = new RegExp(RICH.source, 'g'); // свой счётчик позиции: функция вызывает сама себя
+  while ((m = re.exec(text))) {
+    if (m.index > last) frag.append(text.slice(last, m.index));
+    last = re.lastIndex;
+    const s = m[0];
+    if (m[1]) frag.append(Object.assign(document.createElement('code'), { textContent: s.slice(1, -1) }));
+    else if (m[6]) {
+      let url = s, tail = ''; const cut = url.match(/[.,;:!?)\]]+$/); if (cut) { tail = cut[0]; url = url.slice(0, -tail.length); }
+      let ok = null; try { const u = new URL(url); if (u.protocol === 'http:' || u.protocol === 'https:') ok = u; } catch {}
+      if (ok) {
+        const a = document.createElement('a'); a.textContent = url; a.href = '#'; a.rel = 'noopener noreferrer';
+        a.onclick = async (e) => { e.preventDefault(); e.stopPropagation(); if (await ask('Открыть ссылку в браузере?\n' + ok.href)) native.openLink(ok.href); };
+        frag.append(a, tail);
+      } else frag.append(s);
+    } else {
+      const tag = m[2] ? 'b' : m[3] ? 'i' : m[4] ? 's' : 'span', inner = s.slice(2, -2), el = document.createElement(tag);
+      if (m[5]) { el.className = 'spoiler'; el.onclick = (e) => { if (el.classList.contains('spoiler')) { e.stopPropagation(); el.classList.remove('spoiler'); } }; }
+      el.append(depth < 2 ? richText(inner, depth + 1) : inner); frag.append(el);
+    }
+  }
+  if (last < text.length) frag.append(text.slice(last));
+  return frag;
+}

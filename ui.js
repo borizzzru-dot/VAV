@@ -33,6 +33,7 @@ function contactMenu(id, x, y) {
     ...deviceItems(id),
     { text: '👁 Профиль', run: () => openPeerProfile(id) },
     ...(!document.body.classList.contains('mobile') && id === current ? [{ text: chatWin ? '🗗 Вернуть чат в окно' : '🗗 Чат в отдельном окне', run: () => $('btnPop').click() }] : []),
+    { text: contacts[id]?.muted ? '🔔 Включить уведомления' : '🔕 Без уведомлений', run: () => { contacts[id].muted = !contacts[id].muted; save(); renderContacts(); toast(contacts[id].muted ? 'Уведомления выключены' : 'Уведомления включены'); } },
     { text: '🔄 Переподключить', run: () => reconnect(id) },
     { text: '✏️ Переименовать', run: () => renameContact(id) },
     { text: '📋 Копировать код', run: () => copyText(id).then(() => toast('Код скопирован')) },

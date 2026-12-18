@@ -51,6 +51,7 @@
     updateCheck: () => call('updateCheck'),
     updateInstall: () => Promise.race([call('updateInstall'), new Promise((r) => (installDone = r))]),
     updateOpen: async (which) => A.openUrl(which),
+    openLink: async (u) => A.openLink(String(u)),
     onUpdateProgress: (fn) => (progress = fn),
     cacheSize: () => call('cacheSize'),
     cacheClear: () => call('cacheClear'),

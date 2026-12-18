@@ -289,3 +289,11 @@ body.calltalk.bottom:not(.mobile) #call{min-height:200px;min-width:0}
 .menu .react-row button[hidden]{display:none}
 #pinBar[hidden]{display:none}
 .abbr{margin:10px 0 0;text-align:center;color:var(--mute);font-size:12px}
+
+.msg code{font-family:Consolas,monospace;background:rgba(127,127,127,.22);padding:1px 5px;border-radius:5px;font-size:.92em}
+.msg .spoiler{background:currentColor;color:transparent;border-radius:4px;cursor:pointer;user-select:none}
+.msg .spoiler *{color:transparent}
+.msg a{text-decoration:underline}
+.badge.quiet{background:var(--mute);color:var(--bg)}
+#gSearch{margin:6px 8px;width:calc(100% - 16px);box-sizing:border-box}
+#contacts li.none{opacity:.6;cursor:default}

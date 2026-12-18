@@ -215,7 +215,8 @@ app.whenReady().then(() => {
   ipcMain.handle('fs-write', (_e, h, data) => { const f = handles.get(h); if (f) fs.writeSync(f.fd, Buffer.from(data)); });
   ipcMain.handle('fs-close', (_e, h) => closeFile(h));
   ipcMain.handle('fs-abort', (_e, h) => { const f = handles.get(h); if (f) { closeFile(h); fs.rmSync(f.path, { force: true }); } });
-  ipcMain.handle('fs-show', (_e, p) => { if (typeof p !== 'string' || !readable(p) || !fs.existsSync(p)) return false; shell.showItemInFolder(p); return true; });
+  ipcMain.handle('open-link', (_e, u) => { try { const x = new URL(String(u)); if (x.protocol === 'https:' || x.protocol === 'http:') shell.openExternal(x.href); } catch {} });
+ipcMain.handle('fs-show', (_e, p) => { if (typeof p !== 'string' || !readable(p) || !fs.existsSync(p)) return false; shell.showItemInFolder(p); return true; });
 
   ipcMain.handle('fs-read', (_e, p) => {
     if (!readable(p) || !fs.existsSync(p)) return null;

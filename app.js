@@ -113,7 +113,8 @@ function paintAva(el, id, name, avatar) {
   el.style.backgroundImage = goodAvatar(avatar) ? `url(${avatar})` : '';
   el.textContent = goodAvatar(avatar) ? '' : (name || '?')[0].toUpperCase();
 }
-function notify(title, body) {
+function notify(title, body, id) {
+  if (id && contacts[id]?.muted) return; // тихий чат: без всплывающих уведомлений
   if (document.hasFocus() || chatWin?.document.hasFocus() || !cfg.notify) return;
   native.attention();
   try { new Notification(title, { body }); } catch {}
@@ -404,7 +405,7 @@ async function onData(id, d) {
     send(id, { t: 'ack', mids: [mid] });
     if (x.log.some((m) => !m.out && m.mid === mid)) return;
     typingAt[id] = 0;
-    addLog(id, { mid, dv: deviceKind(originDev), text: String(d.text).slice(0, 4000), fwd: !!d.fwd, reply: d.reply ? { mid: String(d.reply.mid).slice(0, 40), text: String(d.reply.text).slice(0, 120) } : undefined }); notify(nameOf(id), 'Новое сообщение'); markRead(id);
+    addLog(id, { mid, dv: deviceKind(originDev), text: String(d.text).slice(0, 4000), fwd: !!d.fwd, reply: d.reply ? { mid: String(d.reply.mid).slice(0, 40), text: String(d.reply.text).slice(0, 120) } : undefined }); notify(nameOf(id), 'Новое сообщение', id); markRead(id);
     if (cfg.autoReplyOn && cfg.autoReply && !d.auto && !x.pending && Date.now() - (replied[id] || 0) > 3600e3) { replied[id] = Date.now(); sendText(id, cfg.autoReply, { auto: true }); }
   } else if (d.t === 'ack' && c && Array.isArray(d.mids)) {
     for (const m of c.log) if (m.out && d.mids.includes(m.mid) && m.status !== 'read') m.status = d.read ? 'read' : 'delivered';
@@ -491,7 +492,7 @@ async function onFileOffer(id, d) {
   Object.assign(entry, { text: title, offer: fid, size: d.size, kind: kindOf(name), thumb: goodThumb(d.thumb) ? d.thumb : undefined, dur: Number(d.dur) > 0 ? Number(d.dur) : undefined });
   incoming[id + fid] = { name, size: d.size, got: 0, entry, base: title, at: Date.now() };
   refresh(id);
-  notify(nameOf(id), 'Файл: ' + name);
+  notify(nameOf(id), 'Файл: ' + name, id);
   if (current !== id || call) toast(`${nameOf(id)} прислал файл`);
   if (cfg.autoFile && d.size <= cfg.limit * 1048576) await acceptFile(id, fid);
 }
@@ -563,16 +564,39 @@ async function toggleVoice() {
 }
 
 // ---------- отрисовка ----------
+// поиск по всем перепискам: контакты по имени и сообщения по тексту
+function searchRows(q) {
+  const rows = [], low = q.toLowerCase();
+  for (const id of Object.keys(contacts)) if (nameOf(id).toLowerCase().includes(low)) {
+    const li = document.createElement('li'); const w = document.createElement('div'); w.className = 'who';
+    const b = document.createElement('b'); b.textContent = nameOf(id); w.append(b); li.append(w); li.onclick = () => select(id); rows.push(li);
+  }
+  const hits = [];
+  for (const id of Object.keys(contacts)) for (const m of contacts[id].log) if (m.text && m.text.toLowerCase().includes(low)) hits.push({ id, m });
+  hits.sort((x, y) => y.m.time - x.m.time);
+  for (const { id, m } of hits.slice(0, 40)) {
+    const i = m.text.toLowerCase().indexOf(low), snip = (i > 30 ? '…' : '') + m.text.slice(Math.max(0, i - 30), i + 60).replace(/\s+/g, ' ');
+    const li = document.createElement('li'), w = document.createElement('div'); w.className = 'who';
+    const b = document.createElement('b'), s = document.createElement('small');
+    b.textContent = nameOf(id) + ' · ' + new Date(m.time).toLocaleDateString('ru'); s.textContent = snip; w.append(b, s); li.append(w);
+    li.onclick = () => { select(id); setTimeout(() => { const t = $('messages').querySelector(`[data-mid="${CSS.escape(m.mid || '')}"]`); if (t) { t.scrollIntoView({ block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1500); } }, 80); };
+    rows.push(li);
+  }
+  if (!rows.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'Ничего не найдено'; rows.push(li); }
+  return rows;
+}
 function renderContacts() {
   paintTray();
+  const gq = $('gSearch')?.value.trim() || '';
+  if (gq.length >= 2) return $('contacts').replaceChildren(...searchRows(gq));
   $('contacts').replaceChildren(...Object.keys(contacts).map((id) => {
     const li = document.createElement('li'); li.className = id === current ? 'sel' : '';
     const a = document.createElement('div'); paintAva(a, id, nameOf(id), contacts[id].avatar); a.className = 'ava' + (isOnline(id) ? ' on' : '');
     const w = document.createElement('div'); w.className = 'who';
-    const b = document.createElement('b'); b.textContent = nameOf(id);
+    const b = document.createElement('b'); b.textContent = (contacts[id].muted ? '🔕 ' : '') + nameOf(id);
     const s = document.createElement('small'); s.textContent = contacts[id].log.at(-1)?.text || (contacts[id].pending ? 'Запрос' : '');
     w.append(b, s); li.append(a, w);
-    if (unread[id]) { const n = document.createElement('span'); n.className = 'badge'; n.textContent = unread[id]; li.append(n); }
+    if (unread[id]) { const n = document.createElement('span'); n.className = 'badge' + (contacts[id].muted ? ' quiet' : ''); n.textContent = unread[id]; li.append(n); }
     li.onclick = () => select(id);
     li.oncontextmenu = (e) => { e.preventDefault(); contactMenu(id, e.clientX, e.clientY); };
     return li;
@@ -622,7 +646,7 @@ function renderMessages() {
     if (tile) d.append(tile);
     // на плитке документа имя и размер уже есть — под ней остаётся только состояние
     const prefix = `📎 ${m.fname} · `;
-    d.append(tile?.classList.contains('doc') && m.text.startsWith(prefix) ? m.text.slice(prefix.length).replace(/^[^—]*(— )?/, '') : m.text);
+    d.append(tile?.classList.contains('doc') && m.text.startsWith(prefix) ? m.text.slice(prefix.length).replace(/^[^—]*(— )?/, '') : (m.fname ? m.text : richText(m.text)));
     if (m.url && m.kind === 'audio') {
       let a = audioNodes.get(m.mid);
       if (!a) { a = document.createElement('audio'); a.controls = true; audioNodes.set(m.mid, a); }
@@ -702,3 +726,5 @@ async function renameContact(id) { const v = await ask('Имя контакта'
 async function askRemove(id) { if (await ask('Удалить контакт и переписку?')) removeContact(id); }
 $('btnRename').onclick = () => renameContact(current);
 $('btnDelete').onclick = () => askRemove(current);
+
+$('gSearch')?.addEventListener('input', () => renderContacts());

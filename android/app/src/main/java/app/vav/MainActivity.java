@@ -746,6 +746,17 @@ public class MainActivity extends Activity {
             main.post(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) { } });
         }
 
+        @JavascriptInterface public void openLink(String url) {
+            main.post(() -> {
+                try {
+                    Uri u = Uri.parse(url);
+                    String sch = u.getScheme();
+                    if (sch == null || !(sch.equals("https") || sch.equals("http")) || u.getHost() == null) return;
+                    startActivity(new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE));
+                } catch (Exception ignored) { }
+            });
+        }
+
         @JavascriptInterface public void battery() {
             main.post(() -> {
                 try { startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName()))); }

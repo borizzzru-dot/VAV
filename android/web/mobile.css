@@ -229,3 +229,4 @@ body.mobile.barhidden #call{background:#000}
 .mobile .tile:not(.big){top:calc(92px + var(--sat,0px));right:calc(10px + var(--sar,0px))}
 .mobile #myCamBox:not(.big){top:auto;bottom:calc(12px + var(--sab,0px))}
 @media (orientation:landscape){.mobile #call .bar{padding-top:6px;padding-bottom:calc(8px + var(--sab,0px))}.mobile .tile:not(.big){top:calc(60px + var(--sat,0px))}}
+.mobile #gSearch{display:none}
