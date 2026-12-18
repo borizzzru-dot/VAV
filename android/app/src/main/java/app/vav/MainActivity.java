@@ -72,7 +72,7 @@ import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private static final int PICK = 1, SAVE_BACKUP = 2, OPEN_BACKUP = 3, UNLOCK = 4;
-    private static MainActivity instance;
+    static MainActivity instance;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
@@ -372,6 +372,7 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         foreground = true;
+        Notify.clearWake(this);
         guard();
         if (locked || prefs.getBoolean("lock", false) && leftAt > 0 && System.currentTimeMillis() - leftAt > 30000 && !inCall) unlock();
         leftAt = 0;
@@ -396,7 +397,9 @@ public class MainActivity extends Activity {
         ringStop();
         audio(false, false);
         tunnel.close();
-        stopService(new Intent(this, LinkService.class));
+        // с включённой работой в фоне и push-каналом служба живёт после закрытия приложения
+        if (prefs.getBoolean("background", true) && !prefs.getString("push_t", "").isEmpty()) link(false, false);
+        else stopService(new Intent(this, LinkService.class));
         if (web != null) web.destroy();
         web = null;
         super.onDestroy();
@@ -658,6 +661,14 @@ public class MainActivity extends Activity {
                     String host = a.getString(0);
                     if (host.isEmpty()) { tunnel.close(); resolve(id, 0); }
                     else resolve(id, tunnel.open(host, a.getInt(1), a.getString(2)));
+                    break;
+                }
+                case "pushConfig": {
+                    SharedPreferences.Editor e = prefs.edit();
+                    e.putString("push_h", a.getString(0)).putInt("push_p", a.getInt(1)).putString("push_f", a.getString(2))
+                            .putString("push_k", a.getString(3)).putString("push_t", a.getString(4)).apply();
+                    if (prefs.getBoolean("background", true)) main.post(() -> link(false, false));
+                    resolve(id, null);
                     break;
                 }
                 case "prefs": {

@@ -49,6 +49,33 @@ app.get('/vav/turn', (req, res) => {
   const pass = crypto.createHmac('sha1', '$SECRET').update(user).digest('base64');
   res.json({ u: user, w: pass, ttl, t: 3478 });
 });
+// push-канал (как ntfy, но внутри VAV): приложение держит это соединение, собеседник шлёт сигнал без содержимого
+const subs = new Map(), last = new Map(), wakes = new Map();
+setInterval(() => wakes.clear(), 60000).unref();
+const topicOk = (t) => /^[a-f0-9]{32}\$/.test(t || '');
+app.get('/vav/push', (req, res) => {
+  if (req.query.key !== '$KEY' || !topicOk(req.query.t)) return res.status(403).end();
+  const t = req.query.t;
+  res.set({ 'Cache-Control': 'no-store', 'Content-Type': 'text/event-stream', 'Connection': 'keep-alive', 'X-Accel-Buffering': 'no' });
+  res.flushHeaders();
+  if (!subs.has(t)) subs.set(t, new Set());
+  subs.get(t).add(res);
+  res.write('retry: 5000\n\n');
+  const l = last.get(t);
+  if (l && Date.now() - l.at < 15 * 60000) { res.write('data: ' + JSON.stringify({ k: l.k }) + '\n\n'); last.delete(t); }
+  const hb = setInterval(() => res.write(': \n\n'), 25000);
+  req.on('close', () => { clearInterval(hb); const s = subs.get(t); if (s) { s.delete(res); if (!s.size) subs.delete(t); } });
+});
+app.get('/vav/wake', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
+  const n = (wakes.get(req.ip) || 0) + 1; wakes.set(req.ip, n);
+  if (n > 60) return res.status(429).json({ error: 'slow down' });
+  if (req.query.key !== '$KEY' || !topicOk(req.query.t)) return res.status(403).json({ error: 'bad request' });
+  const k = req.query.k === 'call' ? 'call' : 'msg', s = subs.get(req.query.t);
+  if (s && s.size) { s.forEach((r) => r.write('data: ' + JSON.stringify({ k }) + '\n\n')); return res.json({ ok: true, live: s.size }); }
+  last.set(req.query.t, { k, at: Date.now() }); // телефон на связи не был: покажем сигнал, когда он подключится (до 15 минут)
+  res.json({ ok: true, live: 0 });
+});
 JS
 
 id vav >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin vav

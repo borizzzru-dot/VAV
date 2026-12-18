@@ -37,8 +37,15 @@ public class LinkService extends Service {
             try { startForeground(1, n, Build.VERSION.SDK_INT >= 34 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE : 0); }
             catch (Exception ignored) { stopSelf(); }
         }
-        return START_NOT_STICKY;
+        // в фоне служба держит push-канал; без звонка система может перезапустить её после нехватки памяти
+        if (!call) Push.start(this);
+        return call ? START_NOT_STICKY : START_STICKY;
     }
 
-    @Override public void onTaskRemoved(Intent rootIntent) { stopSelf(); }
+    @Override public void onTaskRemoved(Intent rootIntent) {
+        // смахнули приложение из недавних: с включённой работой в фоне служба и push-канал остаются
+        if (!getSharedPreferences("vav", MODE_PRIVATE).getBoolean("background", true)) stopSelf();
+    }
+
+    @Override public void onDestroy() { Push.stop(); super.onDestroy(); }
 }

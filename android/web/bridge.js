@@ -40,6 +40,7 @@
     pathOf: async () => null, // у выбранных файлов нет пути: приложение сохраняет свою копию
     pinTunnel: (host, port, fp) => call('pin', host, port, fp),
     pin: async () => {},
+    pushSet: (h, port, fp, key, topic) => call('pushConfig', h, port, fp, key, topic),
     sources: async () => [],
     choose: async () => {},
     prefs: async () => ({ ...(await call('prefs')), tray: false, hwAccel: true, autostart: false, downloadDir: 'Загрузки/VAV' }),

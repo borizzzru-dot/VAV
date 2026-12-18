@@ -355,7 +355,7 @@ peerOptions = function () {
   return o;
 };
 // выдача временного пароля встроенного сервера тоже идёт через туннель: WebView не доверяет самоподписанному сертификату
-turnBase = () => (tunnelPort ? `http://127.0.0.1:${tunnelPort}` : `https://${BUILTIN.h}:${BUILTIN.p}`);
+turnBase = () => { const o = serverConn(); return tunnelPort ? `http://127.0.0.1:${tunnelPort}` : `https://${o.h}:${o.p}`; };
 
 // ---------- настройки ----------
 const settings = $('settings');

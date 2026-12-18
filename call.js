@@ -45,7 +45,12 @@ async function newCall(id, cid, caller, video) {
 async function startCall(video) {
   const id = current;
   if (call) return toast('Звонок уже идёт');
-  if (!isOnline(id)) { connect(id); return toast('Собеседник не в сети'); }
+  if (!isOnline(id)) {
+    // собеседник не в сети: будим его телефон и ждём до 30 с, потом звоним
+    connect(id); wakeAll(id, 'call'); toast('Собеседник не в сети. Отправляю сигнал…');
+    for (let i = 0; i < 10 && !isOnline(id); i++) { await new Promise((r) => setTimeout(r, 3000)); if (call || current !== id) return; connect(id); }
+    if (!isOnline(id)) return toast('Собеседник не отвечает');
+  }
   accept(id);
   const c = await newCall(id, newId(), true, video);
   if (!c) return;

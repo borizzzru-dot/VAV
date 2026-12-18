@@ -43,6 +43,28 @@ final class Notify {
         c.getSystemService(NotificationManager.class).notify(contact.hashCode() | 16, n);
     }
 
+    /** Сигнал от push-канала: приложение было закрыто. Имён и текста в сигнале нет, их приложение получит напрямую. */
+    static void wake(Context c, boolean call) {
+        channels(c);
+        PendingIntent show = intent(c, 20, "show", "");
+        Notification.Builder b = new Notification.Builder(c, call ? CALLS : MESSAGES).setSmallIcon(R.drawable.ic_stat)
+                .setContentTitle(call ? "Вам звонят" : "Новое сообщение").setContentText(call ? "Нажмите, чтобы ответить в VAV" : "Откройте VAV")
+                .setAutoCancel(true).setContentIntent(show)
+                .setCategory(call ? Notification.CATEGORY_CALL : Notification.CATEGORY_MESSAGE).setVisibility(Notification.VISIBILITY_PRIVATE);
+        if (call) b.setFullScreenIntent(show, true);
+        try {
+            c.getSystemService(NotificationManager.class).notify(call ? 3 : 4, b.build());
+        } catch (Exception e) {
+            b.setFullScreenIntent(null, false);
+            c.getSystemService(NotificationManager.class).notify(call ? 3 : 4, b.build());
+        }
+    }
+
+    static void clearWake(Context c) {
+        NotificationManager m = c.getSystemService(NotificationManager.class);
+        m.cancel(3); m.cancel(4);
+    }
+
     static void clearMessage(Context c, String contact) {
         c.getSystemService(NotificationManager.class).cancel(contact.hashCode() | 16);
     }

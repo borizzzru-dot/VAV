@@ -138,7 +138,7 @@ function builtinConn() {
   return fresh ? { ...BUILTIN, u: b.u, w: b.w } : { ...BUILTIN };
 }
 const serverConn = () => parseConn(cfg.conn) || builtinConn();
-let turnBase = () => `https://${BUILTIN.h}:${BUILTIN.p}`;
+let turnBase = () => { const o = serverConn(); return `https://${o.h}:${o.p}`; };
 async function loadBuiltin(force) {
   if (!builtinOn()) return false;
   const b = cfg.bi;
@@ -182,6 +182,32 @@ async function loadMetered(force) {
   } catch (e) { log('Metered: ' + e.message); return have(); }
 }
 setInterval(() => { if (typeof cfg !== 'undefined' && cfg?.metered) loadMetered(); }, 3600e3);
+// ---------- push-канал: сервер лишь передаёт сигнал «проснись», содержимого в нём нет ----------
+async function topicOf(id) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('vav-push:' + id));
+  return [...new Uint8Array(d).slice(0, 16)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function pushRegister() {
+  if (!native.pushSet || typeof myId === 'undefined' || !myId) return;
+  try {
+    const own = serverConn();
+    if (own) await native.pushSet(own.h, own.p, own.f, own.k, await topicOf(myId));
+    else await native.pushSet('', 0, '', '', '');
+  } catch (e) { log('Push: ' + (e.message || e)); }
+}
+const wakeAt = {};
+async function wakePeer(id, kind) {
+  const own = serverConn();
+  if (!own || Date.now() - (wakeAt[id + kind] || 0) < 20000) return;
+  wakeAt[id + kind] = Date.now();
+  try {
+    await native.pin(own.h, own.f);
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch(`${turnBase()}/vav/wake?key=${own.k}&t=${await topicOf(id)}&k=${kind}`, { signal: ctl.signal, cache: 'no-store' }).finally(() => clearTimeout(timer));
+    if (r.ok) log('Сигнал «проснись» отправлен: ' + nameOf(id));
+  } catch (e) { log('Сигнал «проснись» не отправлен: ' + (e.message || e)); }
+}
+const wakeAll = (id, kind) => devsOf(id).filter((d) => d !== myId).forEach((d) => wakePeer(d, kind));
 function iceConfig() {
   const own = serverConn();
   const iceServers = own
@@ -214,7 +240,7 @@ async function startPeer() {
   await native.pin(own?.h || '', own?.f || '');
   if (run !== starting) return;
   const p = peer = new peerjs.Peer(myId, peerOptions());
-  p.on('open', () => { setNet(own ? (parseConn(cfg.conn) ? '● В сети (свой сервер)' : '● В сети (сервер VAV)') : '● В сети', 'on'); autoContacts().forEach(connect); });
+  p.on('open', () => { pushRegister(); setNet(own ? (parseConn(cfg.conn) ? '● В сети (свой сервер)' : '● В сети (сервер VAV)') : '● В сети', 'on'); autoContacts().forEach(connect); });
   p.on('connection', wire);
   p.on('disconnected', () => { if (p !== peer) return; setNet('● Нет связи с сервером, переподключаюсь…', 'off'); setTimeout(() => { if (p === peer && p.disconnected && !p.destroyed) p.reconnect(); }, 2000); });
   p.on('error', (e) => {
@@ -350,7 +376,7 @@ function flushOutbox(id) {
 function sendText(id, text, extra = {}) {
   const ttl = contacts[id]?.ttl || 0; // исчезающие сообщения: срок действует с момента отправки
   const m = addLog(id, { out: true, mid: newId(), text, status: 'wait', ...(ttl ? { ttl, exp: Date.now() + ttl * 1000 } : {}), ...extra });
-  if (send(id, wireMsg(m))) m.status = 'sent'; else connect(id);
+  if (send(id, wireMsg(m))) m.status = 'sent'; else { connect(id); wakeAll(id, 'msg'); }
   refresh(id);
 }
 function queueOp(id, op) {
