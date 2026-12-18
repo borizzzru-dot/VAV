@@ -335,7 +335,7 @@ function addLog(id, entry) {
   return m;
 }
 function refresh(id) { save(); if (current === id) renderMessages(); renderContacts(); viewerRefresh(id); }
-const wireMsg = (m) => ({ t: 'msg', mid: m.mid, text: m.text, auto: m.auto, reply: m.reply, fwd: m.fwd });
+const wireMsg = (m) => ({ t: 'msg', mid: m.mid, text: m.text, auto: m.auto, reply: m.reply, fwd: m.fwd, ttl: m.ttl });
 // всё неотправленное уходит, как только собеседник появляется в сети
 function flushOutbox(id) {
   const c = contacts[id]; if (!c) return;
@@ -347,7 +347,8 @@ function flushOutbox(id) {
   refresh(id);
 }
 function sendText(id, text, extra = {}) {
-  const m = addLog(id, { out: true, mid: newId(), text, status: 'wait', ...extra });
+  const ttl = contacts[id]?.ttl || 0; // исчезающие сообщения: срок действует с момента отправки
+  const m = addLog(id, { out: true, mid: newId(), text, status: 'wait', ...(ttl ? { ttl, exp: Date.now() + ttl * 1000 } : {}), ...extra });
   if (send(id, wireMsg(m))) m.status = 'sent'; else connect(id);
   refresh(id);
 }
@@ -405,7 +406,7 @@ async function onData(id, d) {
     send(id, { t: 'ack', mids: [mid] });
     if (x.log.some((m) => !m.out && m.mid === mid)) return;
     typingAt[id] = 0;
-    addLog(id, { mid, dv: deviceKind(originDev), text: String(d.text).slice(0, 4000), fwd: !!d.fwd, reply: d.reply ? { mid: String(d.reply.mid).slice(0, 40), text: String(d.reply.text).slice(0, 120) } : undefined }); notify(nameOf(id), 'Новое сообщение', id); markRead(id);
+    addLog(id, { mid, dv: deviceKind(originDev), text: String(d.text).slice(0, 4000), ...(TTLS.includes(d.ttl) && d.ttl ? { ttl: d.ttl, exp: Date.now() + d.ttl * 1000 } : {}), fwd: !!d.fwd, reply: d.reply ? { mid: String(d.reply.mid).slice(0, 40), text: String(d.reply.text).slice(0, 120) } : undefined }); notify(nameOf(id), 'Новое сообщение', id); markRead(id);
     if (cfg.autoReplyOn && cfg.autoReply && !d.auto && !x.pending && Date.now() - (replied[id] || 0) > 3600e3) { replied[id] = Date.now(); sendText(id, cfg.autoReply, { auto: true }); }
   } else if (d.t === 'ack' && c && Array.isArray(d.mids)) {
     for (const m of c.log) if (m.out && d.mids.includes(m.mid) && m.status !== 'read') m.status = d.read ? 'read' : 'delivered';
@@ -417,6 +418,7 @@ async function onData(id, d) {
     if (m && d.t === 'del') { c.log = c.log.filter((x) => x !== m); forgetTransfers(id, d.mid); }
     send(id, { t: 'opack', oid: d.oid }); refresh(id);
   } else if (d.t === 'opack' && c) { c.ops = (c.ops || []).filter((o) => o.oid !== d.oid); save(); }
+  else if (d.t === 'ttl' && c) { c.ttl = TTLS.includes(d.v) ? d.v : 0; send(id, { t: 'opack', oid: d.oid }); refresh(id); toast(nameOf(id) + (c.ttl ? ': исчезающие сообщения — ' + ttlName(c.ttl) : ': исчезающие сообщения выключены')); }
   else if (d.t === 'react' && c) {
     const m = c.log.find((x) => x.mid && x.mid === d.mid);
     if (m) m.theirs = goodReacts(d.list);
@@ -588,12 +590,13 @@ function searchRows(q) {
 function renderContacts() {
   paintTray();
   const gq = $('gSearch')?.value.trim() || '';
+  if (typeof renderFolders === 'function') renderFolders();
   if (gq.length >= 2) return $('contacts').replaceChildren(...searchRows(gq));
-  $('contacts').replaceChildren(...Object.keys(contacts).map((id) => {
+  $('contacts').replaceChildren(...Object.keys(contacts).filter((id) => !cfg.folderSel || contacts[id].folder === cfg.folderSel).map((id) => {
     const li = document.createElement('li'); li.className = id === current ? 'sel' : '';
     const a = document.createElement('div'); paintAva(a, id, nameOf(id), contacts[id].avatar); a.className = 'ava' + (isOnline(id) ? ' on' : '');
     const w = document.createElement('div'); w.className = 'who';
-    const b = document.createElement('b'); b.textContent = (contacts[id].muted ? '🔕 ' : '') + nameOf(id);
+    const b = document.createElement('b'); b.textContent = (contacts[id].muted ? '🔕 ' : '') + (contacts[id].ttl ? '⏱ ' : '') + nameOf(id);
     const s = document.createElement('small'); s.textContent = contacts[id].log.at(-1)?.text || (contacts[id].pending ? 'Запрос' : '');
     w.append(b, s); li.append(a, w);
     if (unread[id]) { const n = document.createElement('span'); n.className = 'badge' + (contacts[id].muted ? ' quiet' : ''); n.textContent = unread[id]; li.append(n); }

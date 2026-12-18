@@ -226,3 +226,70 @@ function richText(text, depth = 0) {
   if (last < text.length) frag.append(text.slice(last));
   return frag;
 }
+
+// ---------- исчезающие сообщения ----------
+const TTLS = [0, 3600, 86400, 604800];
+const ttlName = (s) => ({ 3600: '1 час', 86400: '1 день', 604800: '1 неделя' }[s] || 'выкл');
+function ttlMenu(id, x, y) {
+  openMenu(x, y, TTLS.map((v) => ({ text: (contacts[id].ttl || 0) === v ? '✓ ' + (v ? ttlName(v) : 'Выключено') : (v ? ttlName(v) : 'Выключено'), run: () => {
+    contacts[id].ttl = v;
+    contacts[id].ops = (contacts[id].ops || []).filter((o) => o.t !== 'ttl'); // важен только последний выбор
+    queueOp(id, { t: 'ttl', v }); refresh(id);
+    toast(v ? 'Новые сообщения исчезают через ' + ttlName(v) + ' у обоих' : 'Исчезающие сообщения выключены');
+  } })));
+}
+function sweepExpired() {
+  let changed = false;
+  for (const id of Object.keys(contacts)) {
+    const c = contacts[id], keep = c.log.filter((m) => !(m.exp && m.exp <= Date.now() && !m.xfer));
+    if (keep.length !== c.log.length) { c.log = keep; changed = true; if (c.pinMid && !keep.some((m) => m.mid === c.pinMid)) delete c.pinMid; }
+  }
+  if (changed) { save(); renderContacts(); if (current) renderMessages(); }
+}
+setInterval(sweepExpired, 20000);
+
+// ---------- папки чатов (Windows) ----------
+function renderFolders() {
+  const bar = $('folderBar'); if (!bar) return;
+  const names = cfg.folders || [];
+  bar.hidden = !names.length;
+  if (!names.length) { cfg.folderSel = ''; return; }
+  if (cfg.folderSel && !names.includes(cfg.folderSel)) cfg.folderSel = '';
+  const chip = (text, val) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.className = 'chip' + ((cfg.folderSel || '') === val ? ' on' : ''); b.onclick = () => { cfg.folderSel = val; save(); renderContacts(); }; if (val) b.oncontextmenu = (e) => { e.preventDefault(); removeFolder(val); }; return b; };
+  bar.replaceChildren(chip('Все', ''), ...names.map((n) => chip(n, n)));
+}
+async function removeFolder(name) {
+  if (!(await ask('Удалить папку «' + name + '»? Чаты останутся, просто выйдут из папки.'))) return;
+  cfg.folders = (cfg.folders || []).filter((n) => n !== name);
+  for (const id of Object.keys(contacts)) if (contacts[id].folder === name) delete contacts[id].folder;
+  if (cfg.folderSel === name) cfg.folderSel = '';
+  save(); renderContacts();
+}
+function folderMenu(id, x, y) {
+  const set = (n) => { if (n) contacts[id].folder = n; else delete contacts[id].folder; save(); renderContacts(); };
+  openMenu(x, y, [
+    { text: 'Без папки', run: () => set('') },
+    ...(cfg.folders || []).map((n) => ({ text: (contacts[id].folder === n ? '✓ ' : '') + n, run: () => set(n) })),
+    { text: '＋ Новая папка…', run: async () => { const n = (await ask('Название папки', ''))?.slice(0, 24); if (!n) return; cfg.folders = [...new Set([...(cfg.folders || []), n])].slice(0, 12); set(n); } }
+  ]);
+}
+
+// ---------- отложенная отправка: правый щелчок по «Отправить» ----------
+async function scheduleSend() {
+  const text = $('text').value.trim(); if (!text || !current) return toast('Сначала напишите сообщение');
+  const v = await ask('Через сколько минут отправить? (до 1440)', '30', 'number'); if (!v) return;
+  const min = Math.max(1, Math.min(1440, Math.round(Number(v)))); if (!Number.isFinite(min)) return;
+  (cfg.sched ||= []).push({ id: current, text: text.slice(0, 4000), at: Date.now() + min * 60000 });
+  $('text').value = ''; save(); toast('Отправлю в ' + new Date(Date.now() + min * 60000).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' }));
+}
+function schedMenu(id, x, y) {
+  openMenu(x, y, (cfg.sched || []).filter((s) => s.id === id).map((s) => ({ text: '✖ ' + new Date(s.at).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' }) + ' — ' + s.text.slice(0, 30), run: () => { cfg.sched = cfg.sched.filter((q) => q !== s); save(); toast('Отменено'); } })));
+}
+function runSched() {
+  const due = (cfg.sched || []).filter((s) => s.at <= Date.now());
+  if (!due.length) return;
+  cfg.sched = cfg.sched.filter((s) => !due.includes(s)); save();
+  for (const s of due) if (contacts[s.id]) sendText(s.id, s.text);
+}
+setInterval(runSched, 10000);
+document.querySelector('#sendForm .accent').oncontextmenu = (e) => { e.preventDefault(); scheduleSend(); };

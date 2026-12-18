@@ -297,3 +297,7 @@ body.calltalk.bottom:not(.mobile) #call{min-height:200px;min-width:0}
 .badge.quiet{background:var(--mute);color:var(--bg)}
 #gSearch{margin:6px 8px;width:calc(100% - 16px);box-sizing:border-box}
 #contacts li.none{opacity:.6;cursor:default}
+#folderBar{display:flex;gap:6px;flex-wrap:wrap;padding:4px 8px}
+#folderBar .chip{padding:3px 10px;border-radius:12px;font-size:12px;background:var(--card);border:0;color:inherit}
+#folderBar .chip.on{background:var(--accent);color:var(--accent-t)}
+.mobile #folderBar{display:none}
