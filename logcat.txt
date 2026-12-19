@@ -1,0 +1,332 @@
+--------- beginning of main
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.534   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.535   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.535   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.535   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.535   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:31.535   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+--------- beginning of system
+12-19 03:58:31.548   578   679 W ActivityTaskManager: Unable to send transaction to client proc app.vav.messenger: no app thread
+12-19 03:58:31.596   578   694 W KernelCpuProcStringReader: File not found. It's normal if not implemented: /proc/uid_concurrent_policy_time
+12-19 03:58:31.661  1012  1107 W Looper  : Slow dispatch took 70ms wmshell.main app=com.android.systemui main=false group=FOREGROUND h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@f035de m=0
+12-19 03:58:31.681   578  1829 E IPCThreadState: Binder transaction failure. id: 369869, BR_*: 29189, error: -22 (Invalid argument)
+12-19 03:58:31.681   578  1829 W ActivityManager: pid 578 system sent binder code 7 with flags 1 to frozen apps and got error -32
+12-19 03:58:31.681   578  1829 W WindowManager: Exception thrown during dispatchAppVisibility Window{4a05160 u0 app.vav.messenger/app.vav.MainActivity EXITING}
+12-19 03:58:31.681   578  1829 W WindowManager: android.os.DeadObjectException
+12-19 03:58:31.681   578  1829 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:592)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:557)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3151)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1311)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:389)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6650)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5561)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1391)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:1029)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:496)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:261)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:223)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1426)
+12-19 03:58:31.681   578  1829 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1365)
+12-19 03:58:31.682   578  1829 W Process : Unable to open /proc/2559/status
+12-19 03:58:31.707   578  1829 W PackageConfigPersister: App-specific configuration not found for packageName: com.google.android.apps.nexuslauncher and userId: 0
+12-19 03:58:31.739  1012  1107 W Looper  : Slow delivery took 49ms wmshell.main app=com.android.systemui main=false group=FOREGROUND h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@b76cf24 m=0
+12-19 03:58:31.742  1012  1107 W Looper  : Slow dispatch took 78ms wmshell.main app=com.android.systemui main=false group=FOREGROUND h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@b76cf24 m=0
+12-19 03:58:31.748  1012  1107 W Looper  : Drained
+12-19 03:58:31.783   517   517 E BpTransactionCompletedListener: Failed to transact (-32)
+12-19 03:58:33.049   578  1072 W ActivityTaskManager: callingPackage for (uid=2000, pid=6726) has no WPC
+12-19 03:58:33.049   578  1072 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-19 03:58:33.049   578  1072 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-19 03:58:33.049   578  1072 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-19 03:58:33.050   578  1072 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-19 03:58:33.052   578  1072 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-19 03:58:33.065  1296  1296 W SplitSelectStateCtor: Missing session instanceIds
+12-19 03:58:33.120   578   685 W ActivityManager: Slow operation: 54ms so far, now at startProcess: done updating pids map
+12-19 03:58:33.121   578   678 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:33.289  6730  6730 W p.vav.messenger: Unexpected CPU variant for x86: x86_64.
+12-19 03:58:33.289  6730  6730 W p.vav.messenger: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-19 03:58:33.424   578  1832 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-19 03:58:33.441  6730  6730 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-19 03:58:33.460  6730  6730 W p.vav.messenger: Failed to find entry 'classes.dex': Entry not found
+12-19 03:58:33.474  6730  6745 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 03:58:33.504  6730  6749 E chromium: [1219/035833.503881:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-19 03:58:33.532  6752  6752 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-19 03:58:33.532  6752  6752 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-19 03:58:33.537  6752  6752 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+--------- beginning of kernel
+12-19 03:58:33.778     0     0 W servicemanager: Isolated app with UID 99002 requested 'network_management', but the service is not allowed for isolated apps.
+12-19 03:58:33.787     0     0 W servicemanager: Isolated app with UID 99002 requested 'connectivity', but the service is not allowed for isolated apps.
+12-19 03:58:33.797     0     0 W servicemanager: Isolated app with UID 99002 requested 'content_capture', but the service is not allowed for isolated apps.
+12-19 03:58:33.607   578  1032 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:33.622   578  1032 W ProcessStats: Tracking association SourceState{5cb6cf6 app.vav.messenger/10216 BTop #5654} whose proc state 2 is better than process ProcessState{ec9c4b5 com.google.android.webview:webview_service/10168 pkg=com.google.android.webview} proc state 15 (72 skipped)
+12-19 03:58:33.689  6752  6776 W SystemServiceRegistry: No service published for: uimode
+12-19 03:58:33.910     0     0 W servicemanager: Isolated app with UID 99002 requested 'uimode', but the service is not allowed for isolated apps.
+12-19 03:58:33.701  6752  6776 W chromium: [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-19 03:58:33.702  6752  6776 W chromium: [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-19 03:58:33.703  6752  6776 W chromium: [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-19 03:58:33.706  6730  6787 W libc    : Access denied finding property "vendor.mesa.log"
+12-19 03:58:33.706  6730  6787 W libc    : Access denied finding property "vendor.mesa.log.file"
+12-19 03:58:33.706  6730  6787 E MESA    : Failed to open rendernode: No such file or directory
+12-19 03:58:33.733  6730  6787 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-19 03:58:33.733  6730  6787 W libc    : Access denied finding property "vendor.mesa.gallium.print.optio"
+12-19 03:58:33.734  6730  6787 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-19 03:58:33.739  6730  6730 W HWUI    : Unknown dataspace 0
+12-19 03:58:33.741  6730  6787 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-19 03:58:33.845   578  1832 W ForegroundServiceTypeLoggerModule: Foreground service start for UID: 10216 does not have any types
+12-19 03:58:33.951  6730  6787 W chromium: [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-19 03:58:34.079  1012  1144 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@7b0af84
+12-19 03:58:34.223   578   640 W PackageConfigPersister: App-specific configuration not found for packageName: app.vav.messenger and userId: 0
+12-19 03:58:35.698   578  3029 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-19 03:58:36.276  6752  6840 W chromium: [WARNING:codec.cc(390)] Explicitly added H264 constrained baseline to list of supported formats.
+12-19 03:58:38.797  3933  4058 W BugleSpam: trimming memory: closing msg model.
+12-19 03:58:38.797  3933  4058 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-19 03:58:39.105  6752  6840 W chromium: [WARNING:codec.cc(390)] Explicitly added H264 constrained baseline to list of supported formats.
+12-19 03:58:39.127  6752  6841 W chromium: [WARNING:openssl_stream_adapter.cc(154)] WebRTC-ForceDtls13: 
+12-19 03:58:39.154  6752  6841 W chromium: [WARNING:stun_port.cc(472)] Port[c0b800:0:1:0:host:Net[any:0:0:0:x:x:x:x:x/0:Wildcard:id=0]]: STUN server address is incompatible.
+12-19 03:58:39.217  6752  6841 W chromium: [WARNING:basic_port_allocator.cc(978)] Discarding candidate because port is already done gathering.
+12-19 03:58:39.221  6752  6841 W chromium: [WARNING:turn_port.cc(551)] Port[9c2a00:0:1:0:relay:Net[any:0.0.0.x/0:Wildcard:id=0]]: Socket is bound to the address:10.0.2.x:42412, rather than an address associated with network:Net[any:0.0.0.x/0:Wildcard:id=0]. Still allowing it since it's the 'any' address, possibly caused by multiple_routes being disabled.
+12-19 03:58:39.248  6752  6841 W chromium: [WARNING:basic_port_allocator.cc(978)] Discarding candidate because port is already done gathering.
+12-19 03:58:40.172  6879  6879 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:58:40.172  6879  6879 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:40.172  6879  6879 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:40.175   517   586 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:58:40.175   517   586 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:58:43.414  6910  6910 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:58:43.414  6910  6910 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:43.414  6910  6910 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:43.416   517   586 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:58:43.416   517   586 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:58:44.054   578   578 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-19 03:58:44.057  1650  2126 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-19 03:58:44.966  6921  6921 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:58:44.966  6921  6921 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:44.966  6921  6921 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:44.968   517   586 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:58:44.968   517   586 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:58:48.559  6956  6956 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:58:48.559  6956  6956 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:48.559  6956  6956 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:48.561   517   586 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:58:48.561   517   586 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:58:49.864   578  1072 W ProcessStats: Tracking association SourceState{866afd9 com.google.android.gms.persistent/10147 BFgs #5712} whose proc state 4 is better than process ProcessState{4d0cbc0 com.google.android.gms.unstable/10147 pkg=com.google.android.gms} proc state 15 (4 skipped)
+12-19 03:58:50.115  2856  6975 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-19 03:58:50.115  2856  6975 W libc    : Access denied finding property "service.adb.tls.port"
+12-19 03:58:50.112  2856  2856 W binder:2856_6: type=1400 audit(0.0:41): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=338 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-19 03:58:50.112  2856  2856 W binder:2856_6: type=1400 audit(0.0:42): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=63 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-19 03:58:50.242  2856  6975 W SystemServiceRegistry: No service published for: persistent_data_block
+12-19 03:58:50.282  1352  2609 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-19 03:58:50.333  1352  2609 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-19 03:58:50.333  1352  2609 W GLSUser : java.util.concurrent.ExecutionException: cilv: Parse Proto Exception with response code 400
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at ggaz.j(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at ggbi.u(:com.google.android.gms@252635038@25.26.35 (260800-783060121):71)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at agui.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):439)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at agug.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):45)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at agub.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at ague.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):58)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at acba.call(:com.google.android.gms@252635038@25.26.35 (260800-783060121):56)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at java.lang.Thread.run(Thread.java:1119)
+12-19 03:58:50.333  1352  2609 W GLSUser : Caused by: cilv: Parse Proto Exception with response code 400
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at cina.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):71)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at cipp.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):18)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at ciqg.onSucceeded(:com.google.android.gms@252635038@25.26.35 (260800-783060121):9)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at m1.ng.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):3)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at m1.md.run(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):21)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at m1.lx.run(:com.google.android.gms.dynamite_cronetdynamite@252635038@25.26.35 (260800-0):31)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	... 6 more
+12-19 03:58:50.333  1352  2609 W GLSUser : Caused by: gztt: Protocol message contained an invalid tag (zero).
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at gzqp.k(:com.google.android.gms@252635038@25.26.35 (260800-783060121):43)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at gzut.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):398)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at gzut.i(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at gzsx.oo(:com.google.android.gms@252635038@25.26.35 (260800-783060121):23)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at gzss.g(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at gzql.e(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at gzql.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at gzql.p(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at cina.g(:com.google.android.gms@252635038@25.26.35 (260800-783060121):69)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	at cina.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):11)
+12-19 03:58:50.333  1352  2609 W GLSUser : 	... 11 more
+12-19 03:58:52.095  7006  7006 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:58:52.095  7006  7006 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:52.095  7006  7006 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:52.097   517   586 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:58:52.097   517   586 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:58:55.339  7037  7037 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:58:55.339  7037  7037 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:55.339  7037  7037 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:55.341   517   586 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:58:55.341   517   586 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:58:58.872  7066  7066 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:58:58.872  7066  7066 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:58.872  7066  7066 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:58.873   517   586 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:58:58.873   517   586 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:59:01.139  7092  7092 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:59:01.139  7092  7092 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:59:01.139  7092  7092 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:59:01.140   517   529 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:59:01.140   517   529 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:59:02.171  7104  7104 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:59:02.172  7104  7104 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:59:02.172  7104  7104 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:59:02.173   517   529 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:59:02.173   517   529 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:59:02.365  6730  6730 W InputMethodManager: Ignoring showSoftInput() as view=app.vav.MainActivity$2{343f4a8 VFEDH.C.. ........ 0,128-1080,2337} is not served.
+12-19 03:59:02.382   578  1072 W FillRequestEventLogger: Couldn't find packageName: com.google.android.inputmethod.latin
+12-19 03:59:03.236  7118  7118 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:59:03.236  7118  7118 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:59:03.236  7118  7118 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:59:03.238   517   586 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:59:03.238   517   586 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:59:03.517  6730  6730 W HWUI    : Image decoding logging dropped!
+12-19 03:59:04.404   469   669 W EmulatedCameraDeviceInfo: InitializeControlDefaults: No available post RAW boost! Setting default!
+12-19 03:59:04.404   469   669 W StreamConfigurationMap: StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_STREAM_CONFIGURATIONS missing, maxResolution ? true!
+12-19 03:59:04.404   469   669 W StreamConfigurationMap: StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_MIN_FRAME_DURATIONS missing!, max resolution ? true
+12-19 03:59:04.404   469   669 W StreamConfigurationMap: StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_STALL_DURATIONS missing! maxResolution ? true
+12-19 03:59:04.408   469   669 W EmulatedCameraDeviceInfo: InitializeControlDefaults: No available post RAW boost! Setting default!
+12-19 03:59:04.408   469  4401 E EmulatedRequestProcessor: onEvent: unexpected event received type: 33
+12-19 03:59:04.408   469  4401 E EmulatedRequestProcessor: onEvent: unexpected event received type: 33
+12-19 03:59:04.408   469  4519 E EmulatedRequestProcessor: onEvent: unexpected event received type: 33
+12-19 03:59:04.417   469   669 W ServiceManagerCppClient: Failed to get isDeclared for android.hardware.thermal.IThermal/default: Status(-1, EX_SECURITY): 'SELinux denied for service.'
+12-19 03:59:04.417   469   669 W GCH_AidlCameraDeviceSession: Thermal AIDL service is not declared
+12-19 03:59:04.418   469   669 E GCH_AidlCameraDeviceSession: RegisterThermalChangedCallback: thermal was not initialized.
+12-19 03:59:04.418   469   669 W GCH_CameraDeviceSession: SetSessionCallback: Registering thermal callback failed: No such device(-19)
+12-19 03:59:04.636     0     0 E SELinux : avc:  denied  { find } for pid=469 uid=1000 name=android.hardware.thermal.IThermal/default scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:hal_thermal_service:s0 tclass=service_manager permissive=0
+12-19 03:59:04.422  6730  7131 E cr_VideoCapture: CameraDevice.StateCallback onOpened
+12-19 03:59:04.426  1012  1012 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 03:59:04.432   469   469 W binder:469_3: type=1400 audit(0.0:43): avc:  denied  { sys_nice } for  capability=23  scontext=u:r:hal_camera_default:s0 tcontext=u:r:hal_camera_default:s0 tclass=capability permissive=0
+12-19 03:59:04.529  6730  7131 W p.vav.messenger: Attempt to remove non-JNI local reference
+12-19 03:59:05.415   578   678 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-19 03:59:06.126  7159  7159 W oid.apps.photos: Unexpected CPU variant for x86: x86_64.
+12-19 03:59:06.126  7159  7159 W oid.apps.photos: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-19 03:59:06.129  7159  7159 E oid.apps.photos: Not starting debugger since process cannot load the jdwp agent.
+12-19 03:59:06.365     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-19 03:59:06.302  7159  7170 W libc    : Access denied finding property "ro.debuggable"
+12-19 03:59:06.300  7159  7159 W binder:7159_4: type=1400 audit(0.0:44): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=375 scontext=u:r:untrusted_app:s0:c159,c256,c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0 app=com.google.android.apps.photos
+12-19 03:59:06.417  7159  7183 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-19 03:59:06.432  7159  7159 W JobInfo : Job 'com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskJobService#1043' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-19 03:59:06.433   578  1829 W JobInfo : Job 'com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskJobService#1043' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-19 03:59:06.483  7159  7186 W JobInfo : Requested important-while-foreground flag for job555000000 is ignored and takes no effect
+12-19 03:59:06.751  7159  7203 W oid.apps.photos: Long monitor contention with owner ptz-ui-2-ITEM_PAGE_MANAGER (7192) at jse axtz.h()(PG:52) waiters=0 in axtv uiv.a() for 103ms
+12-19 03:59:07.447   578  1124 W SignedPackage: Package doesn't have required signing certificate: com.google.android.retaildemo
+12-19 03:59:07.447   578  1124 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-19 03:59:07.449   578  1124 W SignedPackage: Package doesn't have required signing certificate: com.google.android.apps.work.clouddpc
+12-19 03:59:07.461   578   640 W ProcessStats: Tracking association SourceState{f5f6729 system/1000 ImpFg #5760} whose proc state 5 is better than process ProcessState{6deffaa com.google.android.permissioncontroller/10205 pkg=com.google.android.permissioncontroller} proc state 14 (9 skipped)
+12-19 03:59:07.472   578  1124 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+12-19 03:59:07.483  1174  1174 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-19 03:59:07.484   578   640 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10145, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.486   578  1124 W SignedPackage: Cannot get ApplicationInfo for package: com.google.android.devicelockcontroller
+12-19 03:59:07.486   578   640 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.490   578  1829 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.491   578  1829 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.491   578  1829 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.495   578  1072 W ParceledListSlice: Element #26 is 19556 bytes.
+12-19 03:59:07.495   578  1072 W ParceledListSlice: Element #27 is 19592 bytes.
+12-19 03:59:07.495   578  1829 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.496   578  1072 W ParceledListSlice: Element #28 is 19432 bytes.
+12-19 03:59:07.496   578  1072 W ParceledListSlice: Element #29 is 19520 bytes.
+12-19 03:59:07.496   578  1072 W ParceledListSlice: Element #30 is 19456 bytes.
+12-19 03:59:07.500   578   779 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 03:59:07.501   578   578 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:59:07.506   578   578 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:59:07.506   578   578 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:59:07.506   578   578 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:59:07.506   578   578 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:59:07.506   578   578 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:59:07.512  1174  1174 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-19 03:59:07.512   578  1829 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10145, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.513   578   640 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.517   578  1829 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.518   578  1830 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.518   578  1830 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.518   578  1072 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-19 03:59:07.519  1296  1331 W HWUI    : Image decoding logging dropped!
+12-19 03:59:07.526  1296  1331 W HWUI    : Image decoding logging dropped!
+12-19 03:59:07.537   578  1829 W ParceledListSlice: Element #26 is 19556 bytes.
+12-19 03:59:07.538   578  1829 W ParceledListSlice: Element #27 is 19592 bytes.
+12-19 03:59:07.538   578  1829 W ParceledListSlice: Element #28 is 19432 bytes.
+12-19 03:59:07.538   578  1829 W ParceledListSlice: Element #29 is 19520 bytes.
+12-19 03:59:07.538   578  1829 W ParceledListSlice: Element #30 is 19456 bytes.
+12-19 03:59:07.543   578   683 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:59:07.547  1296  1331 W HWUI    : Image decoding logging dropped!
+12-19 03:59:07.553  1296  1331 W HWUI    : Image decoding logging dropped!
+12-19 03:59:07.593  1296  1331 W HWUI    : Image decoding logging dropped!
+12-19 03:59:07.606  1579  7222 W FeatureMgr: Attempted to request and unrequest the same feature: appsearch_impl. Ignoring unrequest.
+12-19 03:59:07.606  1579  7222 W FeatureMgr: Attempted to request and unrequest the same feature: wasmlibs. Ignoring unrequest.
+12-19 03:59:07.642  1579  7222 W ZappDownloader: No successful Zapp module downloads for requested modules [MlkitOcrCommon.optional:252635100800:permitMetered, VisionOcr.optional:252635100000:permitMetered, TfliteDynamiteDynamite.integ:264010405100800:permitMetered].
+12-19 03:59:07.649  1579  7222 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-19 03:59:07.654  1579  7220 W Vision  : Request for optional module download of ocr failed. Request again.
+12-19 03:59:07.654  1579  7220 W Vision  : Would have logged:
+12-19 03:59:07.654  1579  7220 W Vision  : # gptm@37884fe7
+12-19 03:59:07.660  1296  2529 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 03:59:07.672  1296  1331 W HWUI    : Image decoding logging dropped!
+12-19 03:59:07.738  1296  1308 W System  : A resource failed to call release. 
+12-19 03:59:07.738  1296  1308 W System  : A resource failed to call release. 
+12-19 03:59:07.738  1296  1308 W System  : A resource failed to call release. 
+12-19 03:59:08.864  7234  7234 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:59:08.865  7234  7234 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:59:08.867  7234  7234 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:59:08.877   517   529 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:59:08.877   517   529 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:59:09.835  1012  1012 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 03:59:09.842  6730  6817 W p.vav.messenger: Long monitor contention with owner VideoCaptureCamera2_CameraThread (7131) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1800) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 470ms
+12-19 03:59:11.137  7258  7258 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:59:11.137  7258  7258 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:59:11.137  7258  7258 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:59:11.138   517   530 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:59:11.138   517   530 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:59:11.377  6730  6730 W InputMethodManager: Ignoring showSoftInput() as view=app.vav.MainActivity$2{343f4a8 VFEDH.C.. ........ 0,128-1080,2337 aid=1073741824} is not served.
+12-19 03:59:11.400   578   640 W AutofillManagerServiceImpl: logViewEntered(): not logging event because history is null
+12-19 03:59:11.400   578   640 W FillRequestEventLogger: FillRequestEventLogger is not empty before starting for a new request
+12-19 03:59:11.401   578   640 W FillRequestEventLogger: Couldn't find packageName: com.google.android.inputmethod.latin
+12-19 03:59:11.402   578   640 W PresentationStatsEventLogger: Empty dataset. Autofill ignoring log
+12-19 03:59:11.402   578   578 W AutofillInlineSuggestionsRequestSession: Never received an InlineSuggestionsRequest from the IME for 1073741824:i65595@1929865947
+12-19 03:59:12.240  7269  7269 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:59:12.241  7269  7269 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:59:12.241  7269  7269 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:59:12.242   517   529 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:59:12.242   517   529 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:59:12.549   578   640 W FillRequestEventLogger: FillRequestEventLogger is not empty before starting for a new request
+12-19 03:59:12.549   578   640 W FillRequestEventLogger: Couldn't find packageName: com.google.android.inputmethod.latin
+12-19 03:59:12.550   578   640 W PresentationStatsEventLogger: Empty dataset. Autofill ignoring log
+12-19 03:59:12.550   578   578 W AutofillInlineSuggestionsRequestSession: Never received an InlineSuggestionsRequest from the IME for 1073741824:i131125@1929865947
+12-19 03:59:13.575  7286  7286 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:59:13.575  7286  7286 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:59:13.575  7286  7286 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:59:13.581   517   529 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:59:13.581   517   529 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:59:14.404  7293  7293 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:59:14.404  7293  7293 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:59:14.404  7293  7293 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:59:14.418   517   530 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:59:14.418   517   530 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:59:14.421   578   683 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:59:14.772  7301  7301 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-19 03:59:14.773  7301  7301 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:59:14.773  7301  7301 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:59:14.784   517   530 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-19 03:59:14.784   517   530 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-19 03:59:15.158   513   943 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:59:15.168   513  7310 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:59:15.168   454   454 E android.hardware.audio@7.1-impl.ranchu: updateSinkMetadata:387 failure: Result::NOT_SUPPORTED
+12-19 03:59:15.185   513  2345 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-19 03:59:15.197   578  1072 W ActivityManager: FGS type change for app.vav.messenger/app.vav.LinkService from 1073741824 to 1073741952
+12-19 03:59:15.219  6730  7309 W chromium: [WARNING:input_sync_writer.cc(401)] AISW: No room in socket buffer.: Broken pipe (32)
+12-19 03:59:15.265   578  1829 W ActivityManager: FGS type change for app.vav.messenger/app.vav.LinkService from 1073741952 to 1073741824

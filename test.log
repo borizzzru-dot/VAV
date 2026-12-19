@@ -1,0 +1,45 @@
+Downloading Electron binary...
+ok: программа на компьютере в сети
+ok: приложение запустилось, WebView Chrome/133.0.6943.137
+ok: экран разрешений при первом запуске объясняет каждое и закрывается
+ok: свой сервер через туннель с проверкой сертификата
+ok: чужой сертификат не принимается
+ok: сообщения в обе стороны
+ok: имя собеседника получено
+ok: файл с компьютера сохраняется на телефоне без искажений
+ok: PDF открывается внутри приложения
+ok: файл с телефона доходит на компьютер
+ok: видеозвонок: картинка в обе стороны
+ok: панель тапом, во весь экран, перенос своей камеры, поворот
+ok: смена камеры во время звонка
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+ok: картинка в картинке при сворачивании
+ok: завершение звонка
+ok: сообщение в фоне: уведомление
+Warning: Activity not started, its current task has been brought to the front
+ok: входящий звонок в фоне и ответ из уведомления
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+ok: звонок при выключенном экране: окно поверх блокировки, переписка закрыта
+ok: кнопка «Назад» из чата возвращает к списку
+ok: проверка обновлений отвечает без ошибки
+ok: данные сохраняются после перезапуска (ключ Android Keystore)
+ok: темы
+ok: тема liquid: 61 кадров в секунду на эмуляторе
+ok: тема geek: 61 кадров в секунду на эмуляторе
+ok: новые темы, навигация, профиль и поиск
+ok: камера в приложении
+ok: кэш после очистки: 23644 байт, освобождено 20835
+ok: очистка кэша не трогает переписку и файлы
+ok: меню скрепки без голосового, у аккаунта есть ключи
+ok: дополнительное шифрование: выключено по умолчанию, включается в настройках
+ok: ретранслятор Metered: поле есть, ссылка и ключ разбираются
+ok: оформление в духе iPhone: порядок вкладок, поиск, тема
+ok: голосовая комната на телефоне: создание, приглашение, вход и выход видны на компьютере
+ошибки страницы: [
+ "phone console: Failed to load resource: the server responded with a status of 404 (Not found)",
+ "phone console: WebSocket connection to 'ws://127.0.0.1:44545/peerjs?key=testkey&id=vkne-n6zq-79g3&token=7x5a385ndsd&version=1.5.5' failed: Error during WebSocket handshake: net::ERR_CONNECTION_RESET",
+ "phone console: WebSocket connection to 'ws://127.0.0.1:44545/peerjs?key=testkey&id=vkne-n6zq-79g3&token=7x5a385ndsd&version=1.5.5' failed: Error during WebSocket handshake: net::ERR_CONNECTION_RESET",
+ "phone console: WebSocket connection to 'ws://127.0.0.1:44545/peerjs?key=testkey&id=vkne-n6zq-79g3&token=7x5a385ndsd&version=1.5.5' failed: Error during WebSocket handshake: net::ERR_CONNECTION_RESET",
+ "phone console: Failed to load resource: the server responded with a status of 404 (Not found)"
+]
