@@ -1,0 +1,319 @@
+--------- beginning of main
+12-19 03:57:17.769  1156  1156 W TrustAgent: Ignoring trustlet Bluetooth's attempt to change its trust state to the current state which is false. [CONTEXT service_id=84 ]
+12-19 03:57:17.770  1156  1156 W TrustAgent: Ignoring trustlet Place's attempt to change its trust state to the current state which is false. [CONTEXT service_id=84 ]
+--------- beginning of system
+12-19 03:57:17.926   556   640 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:18.043   898  1009 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-19 03:57:18.044   898  1009 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-19 03:57:18.044   898  1009 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-19 03:57:18.077   556   640 W Transition: Transition already started id=39 state=2
+12-19 03:57:18.087   556   640 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:18.234  1274  5887 W SystemServiceRegistry: No service published for: persistent_data_block
+12-19 03:57:18.746   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:18.747   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:18.747   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:18.747   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:18.747   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:18.748  1156  1697 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:57:19.018   898   898 E KeyguardViewMediator: mHideAnimationFinishedRunnable#run
+12-19 03:57:19.140   898   902 W ndroid.systemui: Missing inline cache for void com.android.systemui.statusbar.notification.PropertyAnimator.startAnimation(android.view.View, com.android.systemui.statusbar.notification.AnimatableProperty, float, com.android.systemui.statusbar.notification.stack.AnimationProperties)
+12-19 03:57:19.152   487   542 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:19.193   898   898 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.systemui.back.domain.interactor.BackActionInteractor$callback$2@a22f04c
+12-19 03:57:19.260   898  1031 E FromLockscreenTransitionInteractor: Ignoring startTransition: This interactor asked to transition from LOCKSCREEN -> GONE, but we last transitioned to GONE, not LOCKSCREEN. This should never happen - check currentTransitionInfoInternal or use filterRelevantKeyguardState before starting transitions.
+12-19 03:57:19.268   426   426 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+12-19 03:57:19.280   556  1083 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 40
+12-19 03:57:19.432   898   939 W Looper  : Slow delivery took 55ms wmshell.main h=android.os.Handler c=com.android.wm.shell.sysui.ShellController$$ExternalSyntheticLambda2@b850dbd m=0
+12-19 03:57:19.440   556  1083 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:19.441   898   939 W Looper  : Drained
+12-19 03:57:19.447   556  1083 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:19.447   556  1083 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:19.464   556  1677 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:19.529   487   542 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:19.546   556  1677 W PackageConfigPersister: App-specific configuration not found for packageName: app.vav.messenger and userId: 0
+12-19 03:57:19.614   898  1031 E FromLockscreenTransitionInteractor: Ignoring startTransition: This interactor asked to transition from LOCKSCREEN -> GONE, but we last transitioned to GONE, not LOCKSCREEN. This should never happen - check currentTransitionInfoInternal or use filterRelevantKeyguardState before starting transitions.
+12-19 03:57:19.618   556  1677 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 40
+12-19 03:57:19.683   556  5561 W KeySyncTask: Credentials are not set for user 0
+12-19 03:57:19.683   556  2466 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:20.162   556  1670 W ProcessStats: Tracking association SourceState{bc5f4b2 com.google.android.googlequicksearchbox:interactor/10144 BFgs #6838} whose proc state 4 is better than process ProcessState{b0a2b01 com.google.android.googlequicksearchbox:search/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (0 skipped)
+12-19 03:57:20.532   556  2466 W ActivityTaskManager: callingPackage for (uid=2000, pid=5932) has no WPC
+12-19 03:57:20.533   556  2466 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-19 03:57:20.533   556  2466 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-19 03:57:20.533   556  2466 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-19 03:57:20.533   556  2466 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-19 03:57:20.533   556  2466 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-19 03:57:21.751   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:21.751   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:21.752  1156  1697 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:57:23.908  3464  3835 W JobInfo : Job 'com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService#302' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-19 03:57:23.909   556  1677 W JobInfo : Job 'com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService#302' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-19 03:57:23.939  1156  5968 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-19 03:57:23.939  1156  5968 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:170)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at dhwn.<init>(:com.google.android.gms@242335041@24.23.35 (190800-646585959):15)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at bpjj.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-19 03:57:23.939  1156  5968 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-19 03:57:24.755   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:24.755   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:24.755  1156  1697 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+--------- beginning of kernel
+12-19 03:57:26.493     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-19 03:57:27.745   556  1677 W ForegroundServiceTypeLoggerModule: FGS stop call for: 10209 has no types!
+12-19 03:57:27.746   556  1677 W ActivityTaskManager: Force removing ActivityRecord{60eceee u0 app.vav.messenger/app.vav.MainActivity t8 f}}: app died, no saved state
+12-19 03:57:27.763   556  2442 W InputManager-JNI: Input channel object '65ba1fa app.vav.messenger/app.vav.MainActivity (client)' was disposed without first being removed with the input manager!
+12-19 03:57:27.767   556   831 W AS.AudioDeviceBroker: Communication client died
+12-19 03:57:27.783   556   581 W ActivityManager: setHasOverlayUi called on unknown pid: 3167
+12-19 03:57:27.783   556   582 W ActivityTaskManager: Unable to send transaction to client proc app.vav.messenger: no app thread
+12-19 03:57:27.927     0     0 W binder_debug: 16 callbacks suppressed
+12-19 03:57:27.791   556   599 W KernelCpuProcStringReader: File not found. It's normal if not implemented: /proc/uid_concurrent_policy_time
+12-19 03:57:27.793   556  1506 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-19 03:57:27.874  1156  1842 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:57:27.886   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:27.886   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:27.890   556   819 E IPCThreadState: Binder transaction failure. id: 437057, BR_*: 29189, error: -22 (Invalid argument)
+12-19 03:57:27.890   556   819 W ActivityManager: pid 556 system sent binder code 1 with flags 1 to frozen apps and got error -32
+12-19 03:57:27.917   898   939 W Looper  : Slow dispatch took 48ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@a127924 m=0
+12-19 03:57:27.925   556   819 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ TRACK_DEFAULT id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: app.vav.messenger UnderlyingNetworks: Null] ]
+12-19 03:57:27.936   556   819 E IPCThreadState: Binder transaction failure. id: 437116, BR_*: 29189, error: -22 (Invalid argument)
+12-19 03:57:27.937   556   819 W ActivityManager: pid 556 system sent binder code 1 with flags 1 to frozen apps and got error -32
+12-19 03:57:27.937   556   819 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=96, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: app.vav.messenger UnderlyingNetworks: Null] ]
+12-19 03:57:27.959   556  1675 E IPCThreadState: Binder transaction failure. id: 437180, BR_*: 29189, error: -22 (Invalid argument)
+12-19 03:57:27.959   556  1675 W ActivityManager: pid 556 system sent binder code 7 with flags 1 to frozen apps and got error -32
+12-19 03:57:27.960   556  1675 W WindowManager: Exception thrown during dispatchAppVisibility Window{65ba1fa u0 app.vav.messenger/app.vav.MainActivity EXITING}
+12-19 03:57:27.960   556  1675 W WindowManager: android.os.DeadObjectException
+12-19 03:57:27.960   556  1675 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:553)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3253)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1289)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:403)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:7166)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5881)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5823)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1286)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:937)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:494)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:289)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:204)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-19 03:57:27.960   556  1675 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-19 03:57:27.960   556  1675 W Process : Unable to open /proc/3167/status
+12-19 03:57:27.999   430   430 E BpTransactionCompletedListener: Failed to transact (-32)
+12-19 03:57:28.031   556  1677 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:28.033   556  1677 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:28.033   556  1677 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:28.064   556  1675 W PackageConfigPersister: App-specific configuration not found for packageName: com.google.android.apps.nexuslauncher and userId: 0
+12-19 03:57:29.324   556  2466 W ActivityTaskManager: callingPackage for (uid=2000, pid=6026) has no WPC
+12-19 03:57:29.325   556  2466 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-19 03:57:29.325   556  2466 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-19 03:57:29.325   556  2466 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-19 03:57:29.325   556  2466 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-19 03:57:29.326   556  2466 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-19 03:57:29.337  1177  1177 W SplitSelectStateCtor: Missing session instanceIds
+12-19 03:57:29.358   487   542 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:29.409   556   591 W ActivityManager: Slow operation: 72ms so far, now at startProcess: returned from zygote!
+12-19 03:57:29.409   556   591 W ActivityManager: Slow operation: 72ms so far, now at startProcess: done updating battery stats
+12-19 03:57:29.409   556   591 W ActivityManager: Slow operation: 72ms so far, now at startProcess: building log message
+12-19 03:57:29.409   556   591 W ActivityManager: Slow operation: 72ms so far, now at startProcess: starting to update pids map
+12-19 03:57:29.409   556   591 W ActivityManager: Slow operation: 72ms so far, now at startProcess: done updating pids map
+12-19 03:57:29.451   556  2442 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:29.477   556  2441 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:29.477   556  2441 W UserManagerService: Requested status bar icon for non-badged user 0
+12-19 03:57:29.642  6030  6030 W p.vav.messenger: Unexpected CPU variant for x86: x86_64.
+12-19 03:57:29.642  6030  6030 W p.vav.messenger: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-19 03:57:29.655  1177  1177 W FrameTracker: Missed App frame:UNKNOWN: 74, 37294, 79675839, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.655  1177  1177 W FrameTracker: Missed SF frame:UNKNOWN: 74, 37294, 79675839, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.655  1177  1177 W FrameTracker: Missed App frame:UNKNOWN: 74, 37316, 126409544, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.655  1177  1177 W FrameTracker: Missed SF frame:UNKNOWN: 74, 37316, 126409544, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.655  1177  1177 W FrameTracker: Missed App frame:UNKNOWN: 10, 37401, 33528028, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.655  1177  1177 W FrameTracker: Missed SF frame:UNKNOWN: 10, 37401, 33528028, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.655  1177  1177 W FrameTracker: Missed App frame:UNKNOWN: 10, 37440, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.655  1177  1177 W FrameTracker: Missed SF frame:UNKNOWN: 10, 37440, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.655  1177  1177 W FrameTracker: Missing HWUI jank callback for vsyncId: 37440, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.655  1177  1177 W FrameTracker: Missed App frame:UNKNOWN: 74, 37455, 81971778, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.656  1177  1177 W FrameTracker: Missed SF frame:UNKNOWN: 74, 37455, 81971778, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-19 03:57:29.687  6030  6030 W ziparchive: Unable to open '/data/app/~~teucf_fNeA4ev5sPeELA3A==/app.vav.messenger-kqxXmN3riba8od4WoSesyQ==/base.dm': No such file or directory
+12-19 03:57:29.688  6030  6030 W ziparchive: Unable to open '/data/app/~~teucf_fNeA4ev5sPeELA3A==/app.vav.messenger-kqxXmN3riba8od4WoSesyQ==/base.dm': No such file or directory
+12-19 03:57:29.703   556  2441 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-19 03:57:29.730  6030  6030 W ziparchive: Unable to open '/data/app/~~iY5p6BETfoxbiASLiE7sNA==/com.google.android.trichromelibrary_636771938-hrzTYQUyZTDGGuO5ck8eQw==/TrichromeLibrary.dm': No such file or directory
+12-19 03:57:29.730  6030  6030 W ziparchive: Unable to open '/data/app/~~iY5p6BETfoxbiASLiE7sNA==/com.google.android.trichromelibrary_636771938-hrzTYQUyZTDGGuO5ck8eQw==/TrichromeLibrary.dm': No such file or directory
+12-19 03:57:29.730  6030  6030 W p.vav.messenger: Entry not found
+12-19 03:57:29.776  6030  6051 E chromium: [ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-19 03:57:29.803  6054  6054 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-19 03:57:29.803  6054  6054 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-19 03:57:29.804  6054  6054 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-19 03:57:29.957     0     0 W servicemanager: Isolated app with UID 99002 requested 'network_management', but the service is not allowed for isolated apps.
+12-19 03:57:29.960     0     0 W servicemanager: Isolated app with UID 99002 requested 'connectivity', but the service is not allowed for isolated apps.
+12-19 03:57:29.966     0     0 W servicemanager: Isolated app with UID 99002 requested 'content_capture', but the service is not allowed for isolated apps.
+12-19 03:57:29.838  6030  6077 E chromium: [ERROR:simple_backend_impl.cc(762)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/app.vav.messenger/cache/WebView/Default/HTTP Cache/Code Cache/wasm
+12-19 03:57:29.840  6030  6079 E chromium: [ERROR:disk_cache.cc(208)] Unable to create cache
+12-19 03:57:29.840  6030  6060 E chromium: [ERROR:simple_backend_impl.cc(762)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/app.vav.messenger/cache/WebView/Default/HTTP Cache/Code Cache/js
+12-19 03:57:29.842  6030  6079 E chromium: [ERROR:disk_cache.cc(208)] Unable to create cache
+12-19 03:57:29.844   556   884 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:29.925  6054  6078 W SystemServiceRegistry: No service published for: uimode
+12-19 03:57:30.062     0     0 W servicemanager: Isolated app with UID 99002 requested 'uimode', but the service is not allowed for isolated apps.
+12-19 03:57:29.929  6054  6078 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-19 03:57:29.929  6054  6078 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-19 03:57:29.944  6030  6030 W HWUI    : Unknown dataspace 0
+12-19 03:57:29.989   556  1677 W ForegroundServiceTypeLoggerModule: Foreground service start for UID: 10209 does not have any types
+12-19 03:57:30.040  6030  6046 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 03:57:30.185   556   578 W ziparchive: Unable to open '/data/app/~~teucf_fNeA4ev5sPeELA3A==/app.vav.messenger-kqxXmN3riba8od4WoSesyQ==/base.dm': No such file or directory
+12-19 03:57:30.206   487   542 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:30.217   898   983 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@2e274b5
+12-19 03:57:30.219   556  1677 W ProcessStats: Tracking association SourceState{429ba80 app.vav.messenger/10209 BTop #6921} whose proc state 2 is better than process ProcessState{c9121c3 com.google.android.webview:webview_service/10151 pkg=com.google.android.webview} proc state 14 (23 skipped)
+12-19 03:57:30.223   556  2466 W InputManager-JNI: Input channel object '8c92cfc Splash Screen app.vav.messenger (client)' was disposed without first being removed with the input manager!
+12-19 03:57:30.344   556  1677 W PackageConfigPersister: App-specific configuration not found for packageName: app.vav.messenger and userId: 0
+12-19 03:57:31.447  6054  6119 W chromium: [WARNING:codec.cc(515)] Explicitly added H264 constrained baseline to list of supported formats.
+12-19 03:57:31.853   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:31.990   556  2343 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-19 03:57:33.766   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:33.766   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:33.772  1156  1697 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:57:34.792  6054  6119 W chromium: [WARNING:codec.cc(515)] Explicitly added H264 constrained baseline to list of supported formats.
+12-19 03:57:34.867  6054  6120 W chromium: [WARNING:stun_port.cc(489)] STUN server address is incompatible.
+12-19 03:57:35.712  6170  6170 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:57:35.712  6170  6170 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:57:38.877  6197  6197 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:57:38.877  6197  6197 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:57:40.197   556   556 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-19 03:57:40.199  1472  1912 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-19 03:57:40.375  6208  6208 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:57:40.375  6208  6208 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:57:42.515  6030  6037 W p.vav.messenger: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~F5Gr1WjNYgGLEpNPayKwew==/com.google.android.webview-3MLPLqA5v5co5OmkB4LbAw==/WebViewGoogle.apk' with 2 weak references
+12-19 03:57:42.774   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:42.775   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:42.775   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:42.775   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:42.775   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:42.778  1156  1697 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:57:43.952  6243  6243 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:57:43.952  6243  6243 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:57:45.776   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:45.776   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:45.776   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:45.776   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:45.776   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:45.780  1156  1697 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:57:47.407  6276  6276 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:57:47.407  6276  6276 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:57:48.780   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:48.780   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:48.781   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:48.781   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:48.781   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:48.783  1156  1697 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:57:50.573  6303  6303 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:57:50.573  6303  6303 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:57:51.783   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:51.784   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:51.784   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:51.784   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:51.784   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:51.788  1156  1842 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:57:54.022  6335  6335 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:57:54.022  6335  6335 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:57:56.212  6359  6359 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:57:56.213  6359  6359 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:57:57.177  6371  6371 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:57:57.177  6371  6371 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:57:57.312  6030  6030 W InputMethodManager: Ignoring showSoftInput() as view=app.vav.MainActivity$2{52f8c7c VFEDH.C.. ........ 0,128-1080,2337} is not served.
+12-19 03:57:57.317   556  1677 W FillRequestEventLogger: Couldn't find packageName: com.google.android.inputmethod.latin
+12-19 03:57:57.789   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:57.789   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:57.789   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:57.790   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:57.790   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:57.796  1156  1697 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:57:58.157  6385  6385 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:57:58.157  6385  6385 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:57:59.000   487   542 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:59.000   487   542 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:59.000   487   542 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:57:59.001   370  4506 W EmulatedCameraDeviceInfo: InitializeControlDefaults: No available post RAW boost! Setting default!
+12-19 03:57:59.001   370  4506 W StreamConfigurationMap: StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_STREAM_CONFIGURATIONS missing, maxResolution ? true!
+12-19 03:57:59.001   370  4506 W StreamConfigurationMap: StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_MIN_FRAME_DURATIONS missing!, max resolution ? true
+12-19 03:57:59.001   370  4506 W StreamConfigurationMap: StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_STALL_DURATIONS missing! maxResolution ? true
+12-19 03:57:59.006   370  4506 W EmulatedCameraDeviceInfo: InitializeControlDefaults: No available post RAW boost! Setting default!
+12-19 03:57:59.006   370  4501 E EmulatedRequestProcessor: onEvent: unexpected event received type: 33
+12-19 03:57:59.006   370  4501 E EmulatedRequestProcessor: onEvent: unexpected event received type: 33
+12-19 03:57:59.006   370  4501 E EmulatedRequestProcessor: onEvent: unexpected event received type: 33
+12-19 03:57:59.007   898   898 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 03:57:59.014   370  4506 W ServiceManagerCppClient: Failed to get isDeclared for android.hardware.thermal.IThermal/default: Status(-1, EX_SECURITY): 'SELinux denied.'
+12-19 03:57:59.014   370  4506 W GCH_AidlCameraDeviceSession: Thermal AIDL service is not declared
+12-19 03:57:59.014   370  4506 E GCH_AidlCameraDeviceSession: RegisterThermalChangedCallback: thermal was not initialized.
+12-19 03:57:59.014   370  4506 W GCH_CameraDeviceSession: SetSessionCallback: Registering thermal callback failed: No such device(-19)
+12-19 03:57:59.149     0     0 E SELinux : avc:  denied  { find } for pid=370 uid=1000 name=android.hardware.thermal.IThermal/default scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:hal_thermal_service:s0 tclass=service_manager permissive=0
+12-19 03:57:59.020  6030  6394 E cr_VideoCapture: CameraDevice.StateCallback onOpened
+12-19 03:57:59.042   370   370 W GCH_HalUtils: IsStreamHdrplusCompatible: Getting kHdrplusPayloadFrames failed or number <= 0
+12-19 03:57:59.157  6030  6394 W p.vav.messenger: Attempt to remove non-JNI local reference
+12-19 03:58:00.019   898   898 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 03:58:00.791   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:00.791  1156  1842 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:58:00.792   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:00.792   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:00.792   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:00.792   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:03.462  6444  6444 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:03.462  6444  6444 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:03.796   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:03.800   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:03.800   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:03.800   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:03.801   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:03.806  1156  1697 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:58:04.178   487   487 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:04.181   487   487 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:04.182   487   487 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:04.186   898   898 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 03:58:05.268  6463  6463 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:05.268  6463  6463 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:05.437  6030  6030 W InputMethodManager: Ignoring showSoftInput() as view=app.vav.MainActivity$2{52f8c7c VFEDH.C.. ........ 0,128-1080,2337 aid=1073741824} is not served.
+12-19 03:58:05.444   556   884 W AutofillManagerServiceImpl: logViewEntered: not logging event because history is null
+12-19 03:58:05.444   556   884 W FillRequestEventLogger: FillRequestEventLogger is not empty before starting for a new request
+12-19 03:58:05.444   556   884 W FillRequestEventLogger: Couldn't find packageName: com.google.android.inputmethod.latin
+12-19 03:58:05.445   556   556 W AutofillInlineSuggestionsRequestSession: Never received an InlineSuggestionsRequest from the IME for 1073741824:i65595@1837982639
+12-19 03:58:06.275  6474  6474 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:06.276  6474  6474 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:06.428   556  1675 W FillRequestEventLogger: FillRequestEventLogger is not empty before starting for a new request
+12-19 03:58:06.428   556  1675 W FillRequestEventLogger: Couldn't find packageName: com.google.android.inputmethod.latin
+12-19 03:58:06.431   556   556 W AutofillInlineSuggestionsRequestSession: Never received an InlineSuggestionsRequest from the IME for 1073741824:i131125@1837982639
+12-19 03:58:06.799   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:06.800   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:06.800   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:06.800   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:06.800   556   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:06.803  1156  1697 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 03:58:07.373  6487  6487 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:07.373  6487  6487 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:08.064  6494  6494 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:08.065  6494  6494 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:08.317  6501  6501 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 03:58:08.317  6501  6501 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 03:58:08.536   426  3683 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.536   426  3683 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.536   426   523 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.537   426  3683 W AudioFlinger: createRecordTrack_l(): mismatch between requested flags (00000005) and input flags (00000000)
+12-19 03:58:08.538   426  3683 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.538   426  3683 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.539   426   523 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.540   426  3683 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.540   426  3683 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.540   426   523 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.544   426  6508 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.544   426  6508 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.547   368   395 E android.hardware.audio@7.1-impl.ranchu: updateSinkMetadata:364 failure: Result::NOT_SUPPORTED
+12-19 03:58:08.548   426   523 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.562   426  6007 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-19 03:58:08.582  6030  6505 W chromium: [WARNING:input_sync_writer.cc(335)] AISW: No room in socket buffer.: Broken pipe (32)
+12-19 03:58:08.615   426   523 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.662  6030  6517 W chromium: [WARNING:sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+12-19 03:58:08.663   426   523 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 03:58:08.666   556   834 W AS.AudioService: setLeAudioVolumeOnModeUpdate ignoring invalid device=2, mode=3, index=30 maxIndex=50 streamType=0
+12-19 03:58:08.678   368   395 E android.hardware.audio@7.1-impl.ranchu: updateSinkMetadata:364 failure: Result::NOT_SUPPORTED
