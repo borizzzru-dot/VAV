@@ -14,7 +14,7 @@ async function safetyCode(id) {
   const s = n.toString().padStart(36, '0').slice(-30);
   return s.match(/.{5}/g).join(' ');
 }
-async function showSafety(id) {
+async function showContactSafety(id) {
   if (!isOnline(id)) return toast('Собеседник должен быть в сети');
   const code = await safetyCode(id);
   if (!code) return toast('Код пока недоступен: подождите секунду и повторите');
@@ -31,6 +31,6 @@ const safetyBaseMenu = contactMenu;
 contactMenu = function (id, x, y) {
   if (isGroup?.(id)) return safetyBaseMenu(id, x, y);
   const orig = openMenu;
-  openMenu = (mx, my, items) => { openMenu = orig; const i = items.findIndex((it) => /Профиль/.test(it.text || '')); items.splice(i < 0 ? 0 : i + 1, 0, { text: '🔒 Код безопасности', run: () => showSafety(id) }); return orig(mx, my, items); };
+  openMenu = (mx, my, items) => { openMenu = orig; const i = items.findIndex((it) => /Профиль/.test(it.text || '')); items.splice(i < 0 ? 0 : i + 1, 0, { text: '🔒 Код безопасности', run: () => showContactSafety(id) }); return orig(mx, my, items); };
   try { return safetyBaseMenu(id, x, y); } finally { openMenu = orig; }
 };

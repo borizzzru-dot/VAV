@@ -310,6 +310,21 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
     await phoneDo(() => { cfg.theme = 'ios'; applyLook(); }); await sleep(400); await shot('22-ios-day');
   });
 
+  await check('голосовая комната на телефоне: создание, приглашение, вход и выход видны на компьютере', async () => {
+    const pcKey = await phoneDo(() => Object.keys(contacts).find((k) => !contacts[k].group));
+    await pc.evaluate((id) => { if (contacts[id]) contacts[id].pending = false; }, phoneId);
+    await phoneDo((pcId) => { openRooms(); const room = { id: 'rt' + Date.now(), name: 'Тестовая', members: [pcId] }; (cfg.rooms ||= []).push(room); R.cur = room.id; save(); rsend(pcId, { t: 'rinv', rid: room.id, name: room.name, mem: [myId, pcId] }); paint(); }, pcKey);
+    await pc.waitForFunction(() => (cfg.rooms || []).some((r) => r.name === 'Тестовая'), null, { timeout: 20000 });
+    if (!(await phoneDo(() => document.getElementById('roomsDlg').open && /Тестовая/.test(document.getElementById('roomsDlg').textContent)))) throw new Error('окно комнаты не открылось');
+    await shot('23-room');
+    await phoneDo(() => roomJoin());
+    await until(() => R.in && R.present[R.in]?.has(myId), null, 15000);
+    await pc.waitForFunction((id) => Object.values(R.present).some((s) => s.has(id)), phoneId, { timeout: 20000 });
+    await phoneDo(() => roomLeave());
+    await pc.waitForFunction((id) => !Object.values(R.present).some((s) => s.has(id)), phoneId, { timeout: 20000 });
+    await phoneDo(() => document.getElementById('roomsDlg').close());
+  });
+
   console.log('ошибки страницы:', JSON.stringify(errs, null, 1));
   fs.writeFileSync(OUT + '/logcat.txt', adb('logcat', '-d', '-t', '1500', '*:W'));
   await app.close(); turn.kill();
