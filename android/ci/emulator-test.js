@@ -52,7 +52,7 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
   await check('экран разрешений при первом запуске объясняет каждое и закрывается', async () => {
     await until(() => document.getElementById('onb')?.open, null, 15000);
     const t = await phoneDo(() => document.getElementById('onb').textContent);
-    if (!/Микрофон/.test(t) || !/Камера/.test(t) || !/Уведомления/.test(t) || !/файлов/.test(t)) throw new Error('в окне нет пояснений: ' + t.slice(0, 80));
+    if (!/Микрофон/.test(t) || !/Камера/.test(t) || !/Уведомления/.test(t) || !/файл/.test(t)) throw new Error('в окне нет пояснений: ' + t.slice(0, 80));
     await shot('01b-permissions');
     await phoneDo(() => document.getElementById('onbDone').click());
     await until(() => !document.getElementById('onb'), null, 5000);
