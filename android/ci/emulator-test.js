@@ -49,6 +49,14 @@ const check = async (name, fn) => { try { await fn(); step(name); } catch (e) { 
   await start();
   step('приложение запустилось, WebView ' + (await phoneDo(() => navigator.userAgent.match(/Chrome\/[\d.]+/)[0])));
   await shot('01-start');
+  await check('экран разрешений при первом запуске объясняет каждое и закрывается', async () => {
+    await until(() => document.getElementById('onb')?.open, null, 15000);
+    const t = await phoneDo(() => document.getElementById('onb').textContent);
+    if (!/Микрофон/.test(t) || !/Камера/.test(t) || !/Уведомления/.test(t) || !/файлов/.test(t)) throw new Error('в окне нет пояснений: ' + t.slice(0, 80));
+    await shot('01b-permissions');
+    await phoneDo(() => document.getElementById('onbDone').click());
+    await until(() => !document.getElementById('onb'), null, 5000);
+  });
 
   await check('свой сервер через туннель с проверкой сертификата', async () => {
     await phoneDo((c) => { Object.assign(cfg, { name: 'Телефон', conn: c }); renderMe(); save(); restartPeer(); }, conn('10.0.2.2'));
