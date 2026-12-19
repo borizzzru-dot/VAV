@@ -105,7 +105,7 @@ function openConn(id) {
   for (const dev of want) if (dev && list.includes(dev) && devConn(dev)) return devConn(dev);
   return list.map(devConn).filter(Boolean).sort((a, b) => b.seen - a.seen)[0];
 }
-const isOnline = (id) => !!openConn(id);
+const isOnline = (id) => (contacts[id]?.group ? contacts[id].members.some((m) => isOnline(m)) : !!openConn(id));
 function send(id, msg) { const c = openConn(id); if (c) c.send(msg); return !!c; }
 const goodAvatar = (s) => typeof s === 'string' && s.length < 60000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
 function paintAva(el, id, name, avatar) {
@@ -234,6 +234,7 @@ let starting = 0;
 async function startPeer() {
   const run = ++starting;
   if (typeof ensureAccount === 'function') await ensureAccount();
+  if (document.readyState !== 'complete') await new Promise((r) => window.addEventListener('load', r, { once: true })); // все скрипты должны быть загружены до первого соединения
   await loadBuiltin();
   const own = serverConn();
   if (!own) await loadMetered();
@@ -257,6 +258,7 @@ function restartPeer() {
   renderContacts(); return startPeer();
 }
 function connect(id) {
+  if (contacts[id]?.group) return contacts[id].members.forEach(connect);
   if (!peer?.open || devConn(id) || blocked.includes(canon(id))) return;
   if ((conns[id] || []).some((c) => Date.now() - c.born < 8000)) return;
   wire(peer.connect(id, { reliable: true }));
@@ -370,10 +372,12 @@ function flushOutbox(id) {
     if (m.out && m.mid && (m.status === 'wait' || m.status === 'sent') && send(id, wireMsg(m))) m.status = 'sent';
   }
   for (const op of c.ops || []) send(id, op);
+  if (typeof flushGroups === 'function') flushGroups(id);
   for (const [k, o] of Object.entries(outgoing)) if (k.startsWith(id)) send(id, wireFile(o));
   refresh(id);
 }
 function sendText(id, text, extra = {}) {
+  if (contacts[id]?.group) return groupText(id, text, extra);
   const ttl = contacts[id]?.ttl || 0; // исчезающие сообщения: срок действует с момента отправки
   const m = addLog(id, { out: true, mid: newId(), text, status: 'wait', ...(ttl ? { ttl, exp: Date.now() + ttl * 1000 } : {}), ...extra });
   if (send(id, wireMsg(m))) m.status = 'sent'; else { connect(id); wakeAll(id, 'msg'); }
@@ -404,6 +408,7 @@ function deleteMessage(id, m, everyone) {
 const chatVisible = (id) => current === id && !$('chat').hidden && $('chat').ownerDocument.hasFocus() && $('chat').offsetParent !== null;
 function markRead(id) {
   if (!id || !contacts[id] || !chatVisible(id) || contacts[id].pending) return;
+  if (contacts[id].group) { contacts[id].log.forEach((m) => (m.seen = true)); return; }
   const list = contacts[id].log.filter((m) => !m.out && m.mid && !m.seen && !m.fname);
   if (!list.length) return;
   if (cfg.receipts && !send(id, { t: 'ack', mids: list.map((m) => m.mid), read: true })) return;
@@ -451,6 +456,7 @@ async function onData(id, d) {
     if (m) m.theirs = goodReacts(d.list);
     send(id, { t: 'opack', oid: d.oid }); refresh(id);
   }
+  else if (/^g(msg|inv|upd|leave|ack)$/.test(d.t)) onGroupData(id, d);
   else if (d.t === 'typing') { typingAt[id] = Date.now(); renderTyping(); }
   else if (d.t === 'file') await onFileOffer(id, d);
   else if (d.t === 'file-ok') pushFile(id, String(d.fid), Number(d.from) || 0);
@@ -467,6 +473,7 @@ const kindOf = (name) => /\.(png|jpe?g|gif|webp|bmp)$/i.test(name) ? 'image' : /
 const wireFile = (o) => ({ t: 'file', fid: o.fid, name: o.file.name, size: o.file.size, thumb: o.entry.thumb, dur: o.entry.dur });
 const offerChain = {};
 function offerFile(id, file, label, extra = {}) {
+  if (contacts[id]?.group) return toast('В группах пока только текст');
   if (file.size > MAX_FILE) return toast('Файл больше 2 ГБ');
   if (cfg.limit > 0 && file.size > cfg.limit * 1048576) toast(`Большой файл (${size(file.size)}): передача займёт время, собеседнику может понадобиться принять его вручную`);
   const fid = newId(), title = (label || '📎 ' + file.name) + ' · ' + size(file.size), kind = kindOf(file.name);
@@ -666,7 +673,7 @@ function renderMessages() {
     if (!prev || dayKey(prev.time) !== dayKey(m.time)) { const day = document.createElement('div'); day.className = 'day'; day.textContent = dayLabel(m.time); nodes.push(day); }
     const d = document.createElement('div'); d.className = 'msg' + (m.out ? ' out' : '') + (sameGroup(prev, m) ? ' cont' : '') + (last ? '' : ' more');
     if (m.mid) d.dataset.mid = m.mid;
-    if (!sameGroup(prev, m)) { d.dataset.who = m.out ? cfg.name || 'Вы' : nameOf(id); d.dataset.at = new Date(m.time).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' }); }
+    if (!sameGroup(prev, m)) { d.dataset.who = m.out ? cfg.name || 'Вы' : m.who || nameOf(m.from || id); d.dataset.at = new Date(m.time).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' }); }
     if (m.reply) {
       const quote = document.createElement('span'); quote.className = 'quote'; quote.textContent = m.reply.text;
       quote.onclick = () => { const t = box.querySelector(`[data-mid="${CSS.escape(m.reply.mid)}"]`); if (t) { t.scrollIntoView({ block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1500); } };
@@ -713,6 +720,7 @@ function renderMessages() {
 }
 function removeContact(id) {
   id = canon(id);
+  if (contacts[id]?.group) contacts[id].members.forEach((m) => send(m, { t: 'gleave', gid: contacts[id].gid }));
   if (call && canon(call.id) === id) endCall(true);
   dropTransfers(id); for (const dev of devsOf(id)) { (conns[dev] || []).forEach((c) => c.close()); delete conns[dev]; }
   delete contactsRaw[id]; save();

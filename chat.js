@@ -16,7 +16,7 @@ function dayLabel(t) {
   if (d.toDateString() === yesterday.toDateString()) return 'Вчера';
   return d.toLocaleDateString('ru', { day: 'numeric', month: 'long', ...(d.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' }) });
 }
-const sameGroup = (a, b) => !!a && !!b && !!a.out === !!b.out && dayKey(a.time) === dayKey(b.time) && b.time - a.time < 5 * 60e3;
+const sameGroup = (a, b) => !!a && !!b && !!a.out === !!b.out && a.from === b.from && !a.sys === !b.sys && dayKey(a.time) === dayKey(b.time) && b.time - a.time < 5 * 60e3;
 
 // ---------- статусы ----------
 const STATUS = {
