@@ -30,6 +30,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelFileDescriptor;
 import android.os.PowerManager;
+import android.app.NotificationManager;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.provider.OpenableColumns;
@@ -118,7 +119,7 @@ public class MainActivity extends Activity {
         Notify.channels(this);
         registerReceiver(unlocked, new android.content.IntentFilter(Intent.ACTION_USER_PRESENT));
         build();
-        askPermissions();
+        // разрешения теперь просит экран первого запуска (android/web/mobile.js), с объяснением каждого
         if (prefs.getBoolean("background", true)) link(false, false);
         locked = prefs.getBoolean("lock", false);
         handle(getIntent());
@@ -668,6 +669,33 @@ public class MainActivity extends Activity {
                     e.putString("push_h", a.getString(0)).putInt("push_p", a.getInt(1)).putString("push_f", a.getString(2))
                             .putString("push_k", a.getString(3)).putString("push_t", a.getString(4)).apply();
                     if (prefs.getBoolean("background", true)) main.post(() -> link(false, false));
+                    resolve(id, null);
+                    break;
+                }
+                case "permState": {
+                    PowerManager pm = getSystemService(PowerManager.class);
+                    NotificationManager nm = getSystemService(NotificationManager.class);
+                    resolve(id, new JSONObject()
+                            .put("camera", checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
+                            .put("mic", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
+                            .put("notif", Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
+                            .put("bt", Build.VERSION.SDK_INT < 31 || checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED)
+                            .put("battery", pm.isIgnoringBatteryOptimizations(getPackageName()))
+                            .put("fsi", Build.VERSION.SDK_INT < 34 || nm.canUseFullScreenIntent()));
+                    break;
+                }
+                case "askPerm": {
+                    String what = a.getString(0);
+                    main.post(() -> {
+                        try {
+                            String perm = what.equals("camera") ? Manifest.permission.CAMERA : what.equals("mic") ? Manifest.permission.RECORD_AUDIO
+                                    : what.equals("notif") && Build.VERSION.SDK_INT >= 33 ? Manifest.permission.POST_NOTIFICATIONS
+                                    : what.equals("bt") && Build.VERSION.SDK_INT >= 31 ? Manifest.permission.BLUETOOTH_CONNECT : null;
+                            if (perm != null) requestPermissions(new String[] { perm }, 3);
+                            else if (what.equals("battery")) startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
+                            else if (what.equals("fsi") && Build.VERSION.SDK_INT >= 34) startActivity(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getPackageName())));
+                        } catch (Exception ignored) { }
+                    });
                     resolve(id, null);
                     break;
                 }

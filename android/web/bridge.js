@@ -40,6 +40,8 @@
     pathOf: async () => null, // у выбранных файлов нет пути: приложение сохраняет свою копию
     pinTunnel: (host, port, fp) => call('pin', host, port, fp),
     pin: async () => {},
+    permState: () => call('permState'),
+    askPerm: (what) => call('askPerm', what),
     pushSet: (h, port, fp, key, topic) => call('pushConfig', h, port, fp, key, topic),
     sources: async () => [],
     choose: async () => {},

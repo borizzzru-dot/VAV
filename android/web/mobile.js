@@ -378,7 +378,8 @@ const system = document.querySelector('[data-pane="system"]');
 system.append(mk('div', 'android-only', `<label class="check"><input type="checkbox" id="sBack"> Работать в фоне: сообщения и звонки приходят, когда приложение свёрнуто</label>
 <button type="button" id="sBattery" class="accent">Разрешить работу без ограничений батареи</button>
 <label class="check"><input type="checkbox" id="sLock"> Спрашивать отпечаток или код телефона при входе</label>
-<p id="sSpeakerNote">Если смахнуть VAV из списка недавних приложений, связь прекратится до следующего запуска.</p>`));
+<p id="sSpeakerNote">Если смахнуть VAV из списка недавних приложений, связь в фоне остаётся (нужен свой сервер VAV). «Принудительная остановка» в настройках Android её отключает.</p>
+<button type="button" id="sPerms" class="ghost">Проверить разрешения…</button>`));
 $('sBack').onchange = () => native.setPrefs({ background: $('sBack').checked });
 $('sLock').onchange = () => native.setPrefs({ lock: $('sLock').checked });
 $('sBattery').onclick = () => droid.battery();
@@ -432,3 +433,43 @@ startPeer = function () {
   if (!readySent) { readySent = true; droid.ready(); }
   return run;
 };
+
+// ---------- разрешения: экран первого запуска с объяснением каждого ----------
+const PERMS = [
+  ['mic', '🎤 Микрофон', 'Чтобы собеседник слышал вас в звонках и голосовых сообщениях.'],
+  ['camera', '📷 Камера', 'Для видеозвонков и фото в чат. Без видеозвонков можно не разрешать.'],
+  ['notif', '🔔 Уведомления', 'Чтобы видеть новые сообщения и входящие звонки, когда приложение закрыто.'],
+  ['bt', '🎧 Bluetooth-гарнитура', 'Чтобы звук звонка шёл в наушники и гарнитуру.'],
+  ['battery', '🔋 Работа в фоне', 'Без ограничений батареи система не усыпляет VAV, и звонки доходят при выключенном экране.'],
+  ['fsi', '📞 Звонок поверх экрана блокировки', 'Чтобы входящий звонок открывался на весь экран, как обычный вызов.']
+];
+async function onboard(force) {
+  let st = await native.permState();
+  if (!force && PERMS.every(([k]) => st[k])) { try { localStorage.setItem('vav.onb2', '1'); } catch {} return; }
+  if (document.getElementById('onb')) return;
+  const dlg = document.createElement('dialog'); dlg.id = 'onb';
+  dlg.innerHTML = '<h2>Разрешения для VAV</h2><p class="hint">Приложение просит доступ только к тому, что нужно для звонков и сообщений. Каждое разрешение можно выдать позже. <b>Файлы:</b> доступ ко всем файлам не нужен — вложения вы выбираете сами в системном окне, а принятые файлы сохраняются в «Загрузки/VAV».</p><div id="onbList"></div><div class="actions"><button type="button" id="onbDone" class="accent">Готово</button></div>';
+  const list = dlg.querySelector('#onbList');
+  const paint = () => {
+    list.replaceChildren(...PERMS.map(([k, title, why]) => {
+      const row = document.createElement('div'); row.style.cssText = 'margin:12px 0';
+      const b = document.createElement('b'); b.textContent = (st[k] ? '✅ ' : '') + title;
+      const p = document.createElement('p'); p.textContent = why; p.style.cssText = 'margin:4px 0;opacity:.75;font-size:14px';
+      row.append(b, p);
+      if (!st[k]) { const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Разрешить'; btn.className = 'accent'; btn.onclick = () => native.askPerm(k); row.append(btn); }
+      return row;
+    }));
+  };
+  paint();
+  const poll = setInterval(async () => { try { st = await native.permState(); paint(); } catch {} }, 1000);
+  const close = () => { clearInterval(poll); try { localStorage.setItem('vav.onb2', '1'); } catch {} dlg.close(); dlg.remove(); };
+  dlg.querySelector('#onbDone').onclick = close; dlg.oncancel = close;
+  document.body.append(dlg); dlg.showModal();
+}
+$('sPerms').onclick = () => onboard(true);
+(function waitStart(n) {
+  let seen = false; try { seen = localStorage.getItem('vav.onb2') === '1'; } catch {}
+  if (seen) return;
+  if (typeof cfg !== 'undefined' && cfg && $('netState')) return setTimeout(() => onboard(false), 1200);
+  if (n < 100) setTimeout(() => waitStart(n + 1), 300);
+})(0);
